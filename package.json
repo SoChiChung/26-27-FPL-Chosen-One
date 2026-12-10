@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Chosen 1 (FPL Matchday) 多策略 What-If 决策引擎与一键同步前端",
   "scripts": {
+    "build": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('public/index.html')) process.exit(1); console.log('Build OK: public/ verified'); })\"",
     "start": "node src/server.mjs",
     "sync": "node scripts/sync-data.mjs",
     "test": "node --test test/engine.test.mjs"
