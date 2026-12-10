@@ -90,9 +90,9 @@
             <input id="group-size-k" type="number" min="2" max="30" step="1" value="8">
           </label>
 
-          <label class="k-control" for="anti-alpha" title="1.0 为标准二项分布存活概率；调高更偏向冷门稳健，调低更激进">
+          <label class="k-control" for="anti-alpha" title="首波默认 α=3.0 强防撞车，支持 0.4–5.0 自由调节，后续按同组对手样本微调">
             <span>防撞车系数 α</span>
-            <input id="anti-alpha" type="number" min="0.4" max="2.2" step="0.05" value="1.0">
+            <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.1" value="3.0">
           </label>
 
           <span id="pending-hint" class="pending-hint hidden">参数已改动，点击右侧应用生效</span>

@@ -1,8 +1,8 @@
 {
   "source": "fpljoe",
   "season": "2026-27",
-  "retrievedAt": "2026-12-10T14:43:03.215Z",
-  "sourceUpdatedAt": "2026-12-10T14:30:51Z",
+  "retrievedAt": "2026-12-10T15:55:53.892Z",
+  "sourceUpdatedAt": "2026-12-10T15:50:49Z",
   "oddsMarketPeriods": [
     1,
     2,
@@ -6779,8 +6779,8 @@
             {
               "opp": "NEW",
               "venue": "H",
-              "oddsGoals": 1.2897001497591676,
-              "oddsCs": 0.1779,
+              "oddsGoals": 1.2906265821174543,
+              "oddsCs": 0.1781,
               "elevenifyGoals": 1.28,
               "elevenifyCs": 0.18
             }
@@ -6791,8 +6791,8 @@
             {
               "opp": "IPS",
               "venue": "A",
-              "oddsGoals": 1.72671102269506,
-              "oddsCs": 0.2754,
+              "oddsGoals": 1.7253117145003882,
+              "oddsCs": 0.2751,
               "elevenifyGoals": 1.71,
               "elevenifyCs": 0.28
             }
@@ -6803,8 +6803,8 @@
             {
               "opp": "LEE",
               "venue": "H",
-              "oddsGoals": 1.7799320210840586,
-              "oddsCs": 0.3326,
+              "oddsGoals": 1.7790622114150914,
+              "oddsCs": 0.3322,
               "elevenifyGoals": 1.77,
               "elevenifyCs": 0.34
             }
@@ -6815,8 +6815,8 @@
             {
               "opp": "LIV",
               "venue": "A",
-              "oddsGoals": 1.1008114196073455,
-              "oddsCs": 0.1686,
+              "oddsGoals": 1.102051304807497,
+              "oddsCs": 0.1688,
               "elevenifyGoals": 1.07,
               "elevenifyCs": 0.17
             }
@@ -6827,8 +6827,8 @@
             {
               "opp": "CHE",
               "venue": "H",
-              "oddsGoals": 2.247175714264487,
-              "oddsCs": 0.2984,
+              "oddsGoals": 2.2459593593149103,
+              "oddsCs": 0.2987,
               "elevenifyGoals": 2.15,
               "elevenifyCs": 0.28
             }
@@ -6839,8 +6839,8 @@
             {
               "opp": "MCI",
               "venue": "A",
-              "oddsGoals": 1.2091988079859997,
-              "oddsCs": 0.1057,
+              "oddsGoals": 1.2084276387631938,
+              "oddsCs": 0.1058,
               "elevenifyGoals": 1.27,
               "elevenifyCs": 0.12
             }
@@ -6851,7 +6851,7 @@
             {
               "opp": "BOU",
               "venue": "H",
-              "oddsGoals": 1.8750080365630222,
+              "oddsGoals": 1.8752777685683952,
               "oddsCs": 0.3929,
               "elevenifyGoals": 1.82,
               "elevenifyCs": 0.42
@@ -6863,8 +6863,8 @@
             {
               "opp": "ARS",
               "venue": "A",
-              "oddsGoals": 0.9341165458185063,
-              "oddsCs": 0.1534,
+              "oddsGoals": 0.9342673572576459,
+              "oddsCs": 0.1533,
               "elevenifyGoals": 0.88,
               "elevenifyCs": 0.16
             }
@@ -6875,7 +6875,7 @@
             {
               "opp": "EVE",
               "venue": "H",
-              "oddsGoals": 1.8647479705595198,
+              "oddsGoals": 1.8646886487971082,
               "oddsCs": 0.3585,
               "elevenifyGoals": 1.76,
               "elevenifyCs": 0.34
@@ -6887,7 +6887,7 @@
             {
               "opp": "BHA",
               "venue": "A",
-              "oddsGoals": 1.0257042084206573,
+              "oddsGoals": 1.025929013802156,
               "oddsCs": 0.1549,
               "elevenifyGoals": 1.06,
               "elevenifyCs": 0.17
@@ -6899,8 +6899,8 @@
             {
               "opp": "NFO",
               "venue": "H",
-              "oddsGoals": 1.0308967587887115,
-              "oddsCs": 0.2921,
+              "oddsGoals": 1.0301092158428182,
+              "oddsCs": 0.2918,
               "elevenifyGoals": 1.17,
               "elevenifyCs": 0.28
             }
@@ -6911,8 +6911,8 @@
             {
               "opp": "SUN",
               "venue": "A",
-              "oddsGoals": 1.23057325374599,
-              "oddsCs": 0.3567,
+              "oddsGoals": 1.231813895197463,
+              "oddsCs": 0.357,
               "elevenifyGoals": 1.26,
               "elevenifyCs": 0.31
             }
@@ -6923,8 +6923,8 @@
             {
               "opp": "AVL",
               "venue": "H",
-              "oddsGoals": 1.2769981933663832,
-              "oddsCs": 0.1725,
+              "oddsGoals": 1.2769708576441743,
+              "oddsCs": 0.1724,
               "elevenifyGoals": 1.22,
               "elevenifyCs": 0.17
             }
@@ -6935,7 +6935,7 @@
             {
               "opp": "COV",
               "venue": "A",
-              "oddsGoals": 1.7571438061009301,
+              "oddsGoals": 1.757693833043383,
               "oddsCs": 0.2789,
               "elevenifyGoals": 1.79,
               "elevenifyCs": 0.3
@@ -6947,7 +6947,7 @@
             {
               "opp": "MUN",
               "venue": "H",
-              "oddsGoals": 1.4046016506679235,
+              "oddsGoals": 1.4049896924787109,
               "oddsCs": 0.1641,
               "elevenifyGoals": 1.44,
               "elevenifyCs": 0.16
@@ -6959,8 +6959,8 @@
             {
               "opp": "CRY",
               "venue": "A",
-              "oddsGoals": 1.807212012170167,
-              "oddsCs": 0.2455,
+              "oddsGoals": 1.8070000777322925,
+              "oddsCs": 0.2454,
               "elevenifyGoals": 1.83,
               "elevenifyCs": 0.24
             }
@@ -6971,8 +6971,8 @@
             {
               "opp": "TOT",
               "venue": "H",
-              "oddsGoals": 0.966622671226933,
-              "oddsCs": 0.1814,
+              "oddsGoals": 0.9658995847134525,
+              "oddsCs": 0.1816,
               "elevenifyGoals": 0.98,
               "elevenifyCs": 0.19
             }
@@ -6983,8 +6983,8 @@
             {
               "opp": "HUL",
               "venue": "A",
-              "oddsGoals": 1.707049530714009,
-              "oddsCs": 0.3804,
+              "oddsGoals": 1.7060062330900228,
+              "oddsCs": 0.3806,
               "elevenifyGoals": 1.68,
               "elevenifyCs": 0.37
             }
@@ -7020,10 +7020,10 @@
           "away": "NEW",
           "kickoff": "2026-12-12T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.2897001497591676,
-            "awayGoals": 1.72671102269506,
-            "homeCs": 0.1779,
-            "awayCs": 0.2754
+            "homeGoals": 1.2906265821174543,
+            "awayGoals": 1.7253117145003882,
+            "homeCs": 0.1781,
+            "awayCs": 0.2751
           },
           "elevenify": {
             "homeGoals": 1.28,
@@ -7043,10 +7043,10 @@
           "away": "LEE",
           "kickoff": "2026-12-12T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.7799320210840586,
-            "awayGoals": 1.1008114196073455,
-            "homeCs": 0.3326,
-            "awayCs": 0.1686
+            "homeGoals": 1.7790622114150914,
+            "awayGoals": 1.102051304807497,
+            "homeCs": 0.3322,
+            "awayCs": 0.1688
           },
           "elevenify": {
             "homeGoals": 1.77,
@@ -7066,10 +7066,10 @@
           "away": "CHE",
           "kickoff": "2026-12-12T17:30:00.000Z",
           "odds": {
-            "homeGoals": 2.247175714264487,
-            "awayGoals": 1.2091988079859997,
-            "homeCs": 0.2984,
-            "awayCs": 0.1057
+            "homeGoals": 2.2459593593149103,
+            "awayGoals": 1.2084276387631938,
+            "homeCs": 0.2987,
+            "awayCs": 0.1058
           },
           "elevenify": {
             "homeGoals": 2.15,
@@ -7089,10 +7089,10 @@
           "away": "BOU",
           "kickoff": "2026-12-13T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.8750080365630222,
-            "awayGoals": 0.9341165458185063,
+            "homeGoals": 1.8752777685683952,
+            "awayGoals": 0.9342673572576459,
             "homeCs": 0.3929,
-            "awayCs": 0.1534
+            "awayCs": 0.1533
           },
           "elevenify": {
             "homeGoals": 1.82,
@@ -7112,8 +7112,8 @@
           "away": "EVE",
           "kickoff": "2026-12-13T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.8647479705595198,
-            "awayGoals": 1.0257042084206573,
+            "homeGoals": 1.8646886487971082,
+            "awayGoals": 1.025929013802156,
             "homeCs": 0.3585,
             "awayCs": 0.1549
           },
@@ -7135,10 +7135,10 @@
           "away": "NFO",
           "kickoff": "2026-12-13T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.0308967587887115,
-            "awayGoals": 1.23057325374599,
-            "homeCs": 0.2921,
-            "awayCs": 0.3567
+            "homeGoals": 1.0301092158428182,
+            "awayGoals": 1.231813895197463,
+            "homeCs": 0.2918,
+            "awayCs": 0.357
           },
           "elevenify": {
             "homeGoals": 1.17,
@@ -7158,9 +7158,9 @@
           "away": "AVL",
           "kickoff": "2026-12-13T16:30:00.000Z",
           "odds": {
-            "homeGoals": 1.2769981933663832,
-            "awayGoals": 1.7571438061009301,
-            "homeCs": 0.1725,
+            "homeGoals": 1.2769708576441743,
+            "awayGoals": 1.757693833043383,
+            "homeCs": 0.1724,
             "awayCs": 0.2789
           },
           "elevenify": {
@@ -7181,10 +7181,10 @@
           "away": "MUN",
           "kickoff": "2026-12-13T19:00:00.000Z",
           "odds": {
-            "homeGoals": 1.4046016506679235,
-            "awayGoals": 1.807212012170167,
+            "homeGoals": 1.4049896924787109,
+            "awayGoals": 1.8070000777322925,
             "homeCs": 0.1641,
-            "awayCs": 0.2455
+            "awayCs": 0.2454
           },
           "elevenify": {
             "homeGoals": 1.44,
@@ -7204,10 +7204,10 @@
           "away": "TOT",
           "kickoff": "2026-12-14T20:00:00.000Z",
           "odds": {
-            "homeGoals": 0.966622671226933,
-            "awayGoals": 1.707049530714009,
-            "homeCs": 0.1814,
-            "awayCs": 0.3804
+            "homeGoals": 0.9658995847134525,
+            "awayGoals": 1.7060062330900228,
+            "homeCs": 0.1816,
+            "awayCs": 0.3806
           },
           "elevenify": {
             "homeGoals": 0.98,
@@ -7255,8 +7255,8 @@
             {
               "opp": "COV",
               "venue": "H",
-              "oddsGoals": 2.2295550422995207,
-              "oddsCs": 0.3952,
+              "oddsGoals": 2.23028183331303,
+              "oddsCs": 0.3949,
               "elevenifyGoals": 2.21,
               "elevenifyCs": 0.39
             }
@@ -7267,8 +7267,8 @@
             {
               "opp": "BOU",
               "venue": "A",
-              "oddsGoals": 0.9283834673139646,
-              "oddsCs": 0.1076,
+              "oddsGoals": 0.9291353868529084,
+              "oddsCs": 0.1075,
               "elevenifyGoals": 0.93,
               "elevenifyCs": 0.11
             }
@@ -7303,8 +7303,8 @@
             {
               "opp": "HUL",
               "venue": "H",
-              "oddsGoals": 2.9167144789476707,
-              "oddsCs": 0.4853,
+              "oddsGoals": 2.91640956747015,
+              "oddsCs": 0.4852,
               "elevenifyGoals": 2.83,
               "elevenifyCs": 0.45
             }
@@ -7315,7 +7315,7 @@
             {
               "opp": "MCI",
               "venue": "A",
-              "oddsGoals": 0.7229762529463759,
+              "oddsGoals": 0.7232811644238968,
               "oddsCs": 0.0541,
               "elevenifyGoals": 0.81,
               "elevenifyCs": 0.06
@@ -7375,8 +7375,8 @@
             {
               "opp": "EVE",
               "venue": "H",
-              "oddsGoals": 1.4745660868615447,
-              "oddsCs": 0.3535,
+              "oddsGoals": 1.4764803747943889,
+              "oddsCs": 0.3538,
               "elevenifyGoals": 1.41,
               "elevenifyCs": 0.32
             }
@@ -7387,8 +7387,8 @@
             {
               "opp": "NFO",
               "venue": "A",
-              "oddsGoals": 1.0400124842283154,
-              "oddsCs": 0.2289,
+              "oddsGoals": 1.0389857470508659,
+              "oddsCs": 0.2284,
               "elevenifyGoals": 1.13,
               "elevenifyCs": 0.24
             }
@@ -7496,10 +7496,10 @@
           "away": "COV",
           "kickoff": "2026-12-19T15:00:00.000Z",
           "odds": {
-            "homeGoals": 2.2295550422995207,
-            "awayGoals": 0.9283834673139646,
-            "homeCs": 0.3952,
-            "awayCs": 0.1076
+            "homeGoals": 2.23028183331303,
+            "awayGoals": 0.9291353868529084,
+            "homeCs": 0.3949,
+            "awayCs": 0.1075
           },
           "elevenify": {
             "homeGoals": 2.21,
@@ -7542,9 +7542,9 @@
           "away": "HUL",
           "kickoff": "2026-12-19T15:00:00.000Z",
           "odds": {
-            "homeGoals": 2.9167144789476707,
-            "awayGoals": 0.7229762529463759,
-            "homeCs": 0.4853,
+            "homeGoals": 2.91640956747015,
+            "awayGoals": 0.7232811644238968,
+            "homeCs": 0.4852,
             "awayCs": 0.0541
           },
           "elevenify": {
@@ -7611,10 +7611,10 @@
           "away": "EVE",
           "kickoff": "2026-12-20T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.4745660868615447,
-            "awayGoals": 1.0400124842283154,
-            "homeCs": 0.3535,
-            "awayCs": 0.2289
+            "homeGoals": 1.4764803747943889,
+            "awayGoals": 1.0389857470508659,
+            "homeCs": 0.3538,
+            "awayCs": 0.2284
           },
           "elevenify": {
             "homeGoals": 1.41,

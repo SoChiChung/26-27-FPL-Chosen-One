@@ -75,12 +75,32 @@ export async function decryptPrivateDraft(privateDraftBase64, privateKeyBase64, 
   return JSON.parse(decoder.decode(decrypted).trim());
 }
 
+export async function unwrapDraftKey(wrappedDraftKeyBase64, derivedPrivateKeyBase64, userId) {
+  const raw = Buffer.from(wrappedDraftKeyBase64, 'base64');
+  const iv = raw.subarray(0, 12);
+  const ciphertext = raw.subarray(12);
+  const key = await importPrivateAesKey(derivedPrivateKeyBase64);
+  const aad = `fpl-matchday/draft-key/v1/${userId}`;
+  const decrypted = await subtle.decrypt(
+    {
+      name: 'AES-GCM',
+      iv,
+      additionalData: encoder.encode(aad),
+    },
+    key,
+    ciphertext
+  );
+  return Buffer.from(decrypted).toString('base64');
+}
+
 export async function encryptTimelockSubmission(picks, round, userId) {
-  const payload = JSON.stringify({
+  const payloadObj = {
     round: round.id,
     user: userId,
+    ...(round.leagueId ? { league: round.leagueId } : {}),
     picks,
-  });
+  };
+  const payload = JSON.stringify(payloadObj);
   const releaseRound = Number(round.releaseRound);
   const minRound = roundAt(round.deadline, defaultChainInfo) + 1;
   if (payload.length > 1024 || !Number.isSafeInteger(releaseRound) || releaseRound < minRound) {
@@ -131,6 +151,8 @@ export class Chosen1Client {
     if (!res.ok) {
       const err = new Error(data?.error || `Chosen 1 API 请求失败 (${res.status} ${endpoint})`);
       err.status = res.status;
+      err.credentialContext = data?.credentialContext;
+      err.legacy = data?.legacy;
       throw err;
     }
     return data;
@@ -140,24 +162,41 @@ export class Chosen1Client {
     if (!this.isConfigured) {
       throw new Error('未配置 CHOSEN1_USERNAME 或 CHOSEN1_PASSWORD');
     }
-    const { username, credential, privateKey } = await deriveChosen1Keys(this.username, this.password);
+    let derived = await deriveChosen1Keys(this.username, this.password);
+    const basePayload = {
+      username: derived.username,
+      credential: derived.credential,
+      supportsWrappedKey: true,
+      supportsCredentialContext: true,
+    };
+
     let resp;
     try {
-      resp = await this.request('login', 'POST', { username, credential });
+      resp = await this.request('login', 'POST', basePayload);
     } catch (err) {
-      if (err.status === 428) {
+      if (err.status === 412 && typeof err.credentialContext === 'string') {
+        derived = await deriveChosen1Keys(err.credentialContext, this.password);
         resp = await this.request('login', 'POST', {
-          username,
-          credential,
+          ...basePayload,
+          credential: derived.credential,
+          credentialContext: err.credentialContext,
+          ...(err.legacy === true ? { legacyPassword: this.password } : {}),
+        });
+      } else if (err.status === 428) {
+        resp = await this.request('login', 'POST', {
+          ...basePayload,
           legacyPassword: this.password,
         });
       } else {
         throw err;
       }
     }
+
     this.token = resp.token;
-    this.privateKey = privateKey;
     this.user = resp.user;
+    this.privateKey = resp.wrappedDraftKey
+      ? await unwrapDraftKey(resp.wrappedDraftKey, derived.privateKey, resp.user.id)
+      : derived.privateKey;
     return resp.user;
   }
 

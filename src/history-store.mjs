@@ -11,7 +11,7 @@ export const DEFAULT_PREFERENCES = {
   groupSizeK: 8,
   customStrategy: {
     weights: { fpl: 0.35, elevenify: 0.25, odds: 0.15, whoscored: 0.25 },
-    antiCollisionAlpha: 1.0,
+    antiCollisionAlpha: 3.0,
     minStartProb: 0.60,
     superSubMultiplier: 1.0,
   },
