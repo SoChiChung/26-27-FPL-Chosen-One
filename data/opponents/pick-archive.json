@@ -1,0 +1,636 @@
+{
+  "roundsArchived": {
+    "2026-14": {
+      "event": 14,
+      "final": true,
+      "updatedAt": "2026-12-10T09:44:07.018Z"
+    }
+  },
+  "players": {
+    "企鹅_": {
+      "name": "企鹅_",
+      "picks": [
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 134,
+          "matchLabel": "CHE vs LIV",
+          "playerId": 366,
+          "playerName": "Wirtz",
+          "pos": "MID",
+          "ownership": 32,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 131,
+          "matchLabel": "AVL vs CRY",
+          "playerId": 54,
+          "playerName": "Gomes",
+          "pos": "MID",
+          "ownership": 0.2,
+          "collided": false,
+          "points": 1.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 132,
+          "matchLabel": "BOU vs HUL",
+          "playerId": 57,
+          "playerName": "Petrović",
+          "pos": "GKP",
+          "ownership": 3.8,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 136,
+          "matchLabel": "LEE vs IPS",
+          "playerId": 641,
+          "playerName": "Bard",
+          "pos": "DEF",
+          "ownership": 0,
+          "collided": false,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 137,
+          "matchLabel": "MUN vs COV",
+          "playerId": 655,
+          "playerName": "Gboho",
+          "pos": "MID",
+          "ownership": 0,
+          "collided": false,
+          "points": 1
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 139,
+          "matchLabel": "NFO vs BHA",
+          "playerId": 474,
+          "playerName": "Jair Cunha",
+          "pos": "DEF",
+          "ownership": 0.2,
+          "collided": false,
+          "points": 6
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 133,
+          "matchLabel": "BRE vs MCI",
+          "playerId": 95,
+          "playerName": "O.Dango",
+          "pos": "MID",
+          "ownership": 0.8,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 135,
+          "matchLabel": "EVE vs FUL",
+          "playerId": 226,
+          "playerName": "Pickford",
+          "pos": "GKP",
+          "ownership": 8.3,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 138,
+          "matchLabel": "NEW vs SUN",
+          "playerId": 613,
+          "playerName": "Ahoka",
+          "pos": "MID",
+          "ownership": 0.3,
+          "collided": false,
+          "points": 5.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 140,
+          "matchLabel": "TOT vs ARS",
+          "playerId": 515,
+          "playerName": "Maddison",
+          "pos": "MID",
+          "ownership": 1.3,
+          "collided": false,
+          "points": 2.7
+        }
+      ]
+    },
+    "francis": {
+      "name": "francis",
+      "picks": [
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 134,
+          "matchLabel": "CHE vs LIV",
+          "playerId": 372,
+          "playerName": "Mac Allister",
+          "pos": "MID",
+          "ownership": 1.3,
+          "collided": false,
+          "points": 1
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 131,
+          "matchLabel": "AVL vs CRY",
+          "playerId": 45,
+          "playerName": "McGinn",
+          "pos": "MID",
+          "ownership": 4.2,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 132,
+          "matchLabel": "BOU vs HUL",
+          "playerId": 61,
+          "playerName": "Truffert",
+          "pos": "DEF",
+          "ownership": 3.6,
+          "collided": false,
+          "points": 1.3
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 136,
+          "matchLabel": "LEE vs IPS",
+          "playerId": 336,
+          "playerName": "Okafor",
+          "pos": "MID",
+          "ownership": 2.9,
+          "collided": false,
+          "points": 1
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 137,
+          "matchLabel": "MUN vs COV",
+          "playerId": 418,
+          "playerName": "Maguire",
+          "pos": "DEF",
+          "ownership": 4.1,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 139,
+          "matchLabel": "NFO vs BHA",
+          "playerId": 491,
+          "playerName": "Igor Jesus",
+          "pos": "FWD",
+          "ownership": 1.1,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 133,
+          "matchLabel": "BRE vs MCI",
+          "playerId": 237,
+          "playerName": "Ndiaye",
+          "pos": "MID",
+          "ownership": 4.5,
+          "collided": false,
+          "points": 1
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 135,
+          "matchLabel": "EVE vs FUL",
+          "playerId": 239,
+          "playerName": "Garner",
+          "pos": "MID",
+          "ownership": 0.2,
+          "collided": false,
+          "points": 4.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 138,
+          "matchLabel": "NEW vs SUN",
+          "playerId": 459,
+          "playerName": "L.Miley",
+          "pos": "MID",
+          "ownership": 0.1,
+          "collided": false,
+          "points": 2.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 140,
+          "matchLabel": "TOT vs ARS",
+          "playerId": 14,
+          "playerName": "Eze",
+          "pos": "MID",
+          "ownership": 1.3,
+          "collided": true,
+          "points": 0
+        }
+      ]
+    },
+    "lowlikkee3@gmail.com": {
+      "name": "lowlikkee3@gmail.com",
+      "picks": [
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 134,
+          "matchLabel": "CHE vs LIV",
+          "playerId": 154,
+          "playerName": "Palmer",
+          "pos": "MID",
+          "ownership": 17.8,
+          "collided": false,
+          "points": 5
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 131,
+          "matchLabel": "AVL vs CRY",
+          "playerId": 45,
+          "playerName": "McGinn",
+          "pos": "MID",
+          "ownership": 4.2,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 132,
+          "matchLabel": "BOU vs HUL",
+          "playerId": 566,
+          "playerName": "Silva",
+          "pos": "DEF",
+          "ownership": 7.1,
+          "collided": false,
+          "points": 1.3
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 136,
+          "matchLabel": "LEE vs IPS",
+          "playerId": 346,
+          "playerName": "Calvert-Lewin",
+          "pos": "FWD",
+          "ownership": 23.7,
+          "collided": false,
+          "points": 13
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 137,
+          "matchLabel": "MUN vs COV",
+          "playerId": 426,
+          "playerName": "B.Fernandes",
+          "pos": "MID",
+          "ownership": 20.6,
+          "collided": false,
+          "points": 16
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 139,
+          "matchLabel": "NFO vs BHA",
+          "playerId": 115,
+          "playerName": "De Cuyper",
+          "pos": "DEF",
+          "ownership": 51.4,
+          "collided": false,
+          "points": 6
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 133,
+          "matchLabel": "BRE vs MCI",
+          "playerId": 411,
+          "playerName": "Haaland",
+          "pos": "FWD",
+          "ownership": 76.6,
+          "collided": false,
+          "points": 6
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 135,
+          "matchLabel": "EVE vs FUL",
+          "playerId": 249,
+          "playerName": "Barry",
+          "pos": "FWD",
+          "ownership": 10.9,
+          "collided": false,
+          "points": 8.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 138,
+          "matchLabel": "NEW vs SUN",
+          "playerId": 453,
+          "playerName": "Barnes",
+          "pos": "MID",
+          "ownership": 20.9,
+          "collided": false,
+          "points": 2.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 140,
+          "matchLabel": "TOT vs ARS",
+          "playerId": 14,
+          "playerName": "Eze",
+          "pos": "MID",
+          "ownership": 1.3,
+          "collided": true,
+          "points": 0
+        }
+      ]
+    },
+    "Levine": {
+      "name": "Levine",
+      "picks": [
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 134,
+          "matchLabel": "CHE vs LIV",
+          "playerId": 379,
+          "playerName": "Isak",
+          "pos": "FWD",
+          "ownership": 29,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 131,
+          "matchLabel": "AVL vs CRY",
+          "playerId": 630,
+          "playerName": "Harwood-Bellis",
+          "pos": "DEF",
+          "ownership": 0,
+          "collided": false,
+          "points": 1.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 132,
+          "matchLabel": "BOU vs HUL",
+          "playerId": 642,
+          "playerName": "Thomas",
+          "pos": "MID",
+          "ownership": 0,
+          "collided": false,
+          "points": 3.3
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 136,
+          "matchLabel": "LEE vs IPS",
+          "playerId": 331,
+          "playerName": "Gudmundsson",
+          "pos": "DEF",
+          "ownership": 0.1,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 137,
+          "matchLabel": "MUN vs COV",
+          "playerId": 194,
+          "playerName": "Thomas-Asante",
+          "pos": "FWD",
+          "ownership": 1,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 139,
+          "matchLabel": "NFO vs BHA",
+          "playerId": 504,
+          "playerName": "Vuskovic",
+          "pos": "DEF",
+          "ownership": 11.3,
+          "collided": false,
+          "points": 9
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 133,
+          "matchLabel": "BRE vs MCI",
+          "playerId": 86,
+          "playerName": "Lewis-Potter",
+          "pos": "MID",
+          "ownership": 2.3,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 135,
+          "matchLabel": "EVE vs FUL",
+          "playerId": 261,
+          "playerName": "Iwobi",
+          "pos": "MID",
+          "ownership": 1.1,
+          "collided": false,
+          "points": 2.2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 138,
+          "matchLabel": "NEW vs SUN",
+          "playerId": 567,
+          "playerName": "Horníček",
+          "pos": "GKP",
+          "ownership": 1.5,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 140,
+          "matchLabel": "TOT vs ARS",
+          "playerId": 15,
+          "playerName": "Ødegaard",
+          "pos": "MID",
+          "ownership": 14.9,
+          "collided": false,
+          "points": 2.7
+        }
+      ]
+    },
+    "GDKK": {
+      "name": "GDKK",
+      "picks": [
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 134,
+          "matchLabel": "CHE vs LIV",
+          "playerId": 350,
+          "playerName": "A.Becker",
+          "pos": "GKP",
+          "ownership": 4.9,
+          "collided": false,
+          "points": 3
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 131,
+          "matchLabel": "AVL vs CRY",
+          "playerId": 198,
+          "playerName": "Henderson",
+          "pos": "GKP",
+          "ownership": 1,
+          "collided": false,
+          "points": 2.7
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 132,
+          "matchLabel": "BOU vs HUL",
+          "playerId": 57,
+          "playerName": "Petrović",
+          "pos": "GKP",
+          "ownership": 3.8,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 136,
+          "matchLabel": "LEE vs IPS",
+          "playerId": 385,
+          "playerName": "Trafford",
+          "pos": "GKP",
+          "ownership": 11.3,
+          "collided": false,
+          "points": 2
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 137,
+          "matchLabel": "MUN vs COV",
+          "playerId": 110,
+          "playerName": "Rushworth",
+          "pos": "GKP",
+          "ownership": 0.8,
+          "collided": false,
+          "points": 3
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 139,
+          "matchLabel": "NFO vs BHA",
+          "playerId": 109,
+          "playerName": "Verbruggen",
+          "pos": "GKP",
+          "ownership": 26,
+          "collided": false,
+          "points": 9
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 133,
+          "matchLabel": "BRE vs MCI",
+          "playerId": 384,
+          "playerName": "Donnarumma",
+          "pos": "GKP",
+          "ownership": 6.5,
+          "collided": false,
+          "points": 3
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 135,
+          "matchLabel": "EVE vs FUL",
+          "playerId": 226,
+          "playerName": "Pickford",
+          "pos": "GKP",
+          "ownership": 8.3,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 138,
+          "matchLabel": "NEW vs SUN",
+          "playerId": 567,
+          "playerName": "Horníček",
+          "pos": "GKP",
+          "ownership": 1.5,
+          "collided": true,
+          "points": 0
+        },
+        {
+          "roundId": "2026-14",
+          "event": 14,
+          "fixtureId": 140,
+          "matchLabel": "TOT vs ARS",
+          "playerId": 1,
+          "playerName": "Raya",
+          "pos": "GKP",
+          "ownership": 42.3,
+          "collided": false,
+          "points": 3.7
+        }
+      ]
+    }
+  }
+}

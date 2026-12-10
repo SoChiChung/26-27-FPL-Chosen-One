@@ -1,0 +1,15 @@
+{
+  "name": "chosen-one-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chosen 1 (FPL Matchday) 多策略 What-If 决策引擎与一键同步前端",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test test/engine.test.mjs"
+  },
+  "dependencies": {
+    "tlock-js": "^0.9.0"
+  }
+}
