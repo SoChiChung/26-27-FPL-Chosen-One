@@ -66,33 +66,36 @@
         <div id="gw-tabs" class="date-tabs" role="tablist" aria-label="比赛轮次"></div>
         <div class="toolbar-right">
           <span id="round-meta" class="muted"></span>
-          <button id="quick-sync-top" class="button button-accent" type="button">同步本轮到 Chosen 1 <span>→</span></button>
+          <button id="quick-sync-top" class="button button-accent" type="button">一口气同步双联赛方案 <span>→</span></button>
         </div>
       </section>
+
+      <!-- 双联赛方案切换栏：分组赛 (南极组) vs 企鹅大乱斗 -->
+      <section id="league-switcher" class="league-switcher" aria-label="双联赛方案切换"></section>
 
       <section class="decision-toolbar" aria-label="策略与权重控制台">
         <div class="decision-row-primary">
           <label class="mode-select-label">
-            <span>主决策方案</span>
+            <span id="mode-league-prefix">当前联赛方案</span>
             <select id="strategy-mode">
-              <option value="auto">自动择优（按 What-If 历史累计最高分）</option>
-              <option value="balanced_v1">[S1] 均衡基准方案（默认主推）</option>
-              <option value="elevenify_odds">[S2] Elevenify 与赔率主导</option>
+              <option value="auto">自动择优（按本联赛 What-If 历史最高分）</option>
+              <option value="balanced_v1">[S1] 二阶画像均衡方案（分组赛主推）</option>
+              <option value="pool_scavenger">[S2] 分池食腐猎手（大乱斗主推 · 蹲分池）</option>
               <option value="whoscored_lane">[S3] WhoScored 三路专杀</option>
-              <option value="fortress_antichalk">[S4] 高存活食腐稳健流</option>
-              <option value="ceiling_supersub">[S5] 高上限攻击与 1.5x 奇兵</option>
+              <option value="blindspot_sniper">[S4] 次热门盲区狙击（心理真空带）</option>
+              <option value="ceiling_supersub">[S5] 高上限爆点与 1.5x 奇兵</option>
               <option value="custom">[CUS] 自定义四源权重</option>
             </select>
           </label>
 
-          <label class="k-control" for="group-size-k" title="已自动对齐你的官方小组人数 K">
-            <span>小组人数 K</span>
-            <input id="group-size-k" type="number" min="2" max="30" step="1" value="8">
+          <label class="k-control" for="group-size-k" title="当前联赛参与博弈的人数 K">
+            <span>联赛人数 K</span>
+            <input id="group-size-k" type="number" min="2" max="40" step="1" value="12">
           </label>
 
-          <label class="k-control" for="anti-alpha" title="首波默认 α=3.0 强防撞车，支持 0.4–5.0 自由调节，后续按同组对手样本微调">
+          <label class="k-control" for="anti-alpha" title="1.0 为画像异质性客观存活概率；调高更偏向冷门食腐，调低更敢抢中温高分点">
             <span>防撞车系数 α</span>
-            <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.1" value="3.0">
+            <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.05" value="1.12">
           </label>
 
           <span id="pending-hint" class="pending-hint hidden">参数已改动，点击右侧应用生效</span>
@@ -194,9 +197,9 @@
               <span id="kpi-group-k">基于 K=8 小组博弈估算</span>
             </div>
             <div>
-              <small>预期分池红利贡献</small>
+              <small>预期全额分池贡献</small>
               <strong id="kpi-pool-gain">—</strong>
-              <span>热门球星撞车后的平分收益</span>
+              <span>GW16+ 全额吃池（单人上限 10 / 整场上限 20 · 含 ≥10 分结界）</span>
             </div>
           </div>
 
@@ -227,7 +230,7 @@
               <span id="sync-status-text">正在核对 Chosen 1 账号提交状态…</span>
             </div>
             <div class="lineup-sync-actions">
-              <button id="submit-lineup" class="button button-accent" type="button">同步到 Chosen 1 账号 <span>→</span></button>
+              <button id="submit-lineup" class="button button-accent" type="button">一口气同步双联赛方案 <span>→</span></button>
             </div>
           </footer>
         </article>
@@ -322,7 +325,8 @@
               </div>
               <span id="whatif-rounds-badge" class="formation-pill">已追踪 0 轮</span>
             </div>
-            <p class="card-subcopy">每轮截止前自动锁定 S1–S5 各自选人快照；赛后按 Chosen 1 官方规则（含替补 1.5×、撞车归零平分与 20 分封顶）代入真实房间对手算分。</p>
+            <p class="card-subcopy">每轮截止前自动锁定 S1–S5 各自选人快照；赛后按 Chosen 1 官方规则代入当前联赛真实房间算分，并统计后悔值 Regret Loss 与四源预测 MAE/RMSE。</p>
+            <div id="expert-loss-banner" class="expert-loss-banner hidden"></div>
             <div class="table-wrap">
               <table class="whatif-table">
                 <thead>
@@ -332,7 +336,8 @@
                     <th>已测轮次</th>
                     <th>累计总分</th>
                     <th>轮均分</th>
-                    <th>小组第一</th>
+                    <th>轮均后悔 Loss</th>
+                    <th>榜首次数</th>
                     <th>独选命中率</th>
                     <th>本轮预期 EV</th>
                     <th>操作</th>

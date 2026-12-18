@@ -11,5 +11,14 @@
 - [x] **位置偏好分析**：已在 `src/history-store.mjs` 与侧栏对手画像卡片上线，统计每位对手在 `GKP / DEF / MID / FWD` 的占比与固定位置癖好标签。
 - [x] **价格偏好分析**：已上线均价与高/中/低价位占比统计（支持新轮次快照落盘 + 历史样本回填）。
 - [x] **过往得分倾向（追高 vs 抄底）**：已按选中当轮的 `form` / `total_points` 区分「追高状态型 / 中性得分型 / 抄底低分型」。
-- [x] **提交时间习惯（早交型 vs 晚交型）**：已调研 Chosen 1 接口（`GET /api/rounds/<id>` 与 `results`）——因站内采用 `drand` 时间锁保护，**公开接口不返回其他用户的提交时间戳**；代码已预留 `submittedAt` / `hoursBeforeDeadline` 自动识别逻辑，并在前端显式标注「站内未公开提交时间（时间锁保护）」。
-- [x] **数据字段前置落盘**：`data/opponents/pick-archive.json` 归档已补全 `price`、`form`、`ppg`、`totalPoints`、`submittedAt`、`hoursBeforeDeadline` 字段，并自动识别官方 8 人分组同组对手。
+- [x] **提交时间习惯（早交型 vs 晚交型）**：2026-12-18 更新——Chosen 1 赛果接口新增了 `submissionRank`（交卷顺位），已在 `src/history-store.mjs` 自动采集并按交卷分位数精准区分「早鸟提交型 / 中段常规交卷 / 压哨晚交型」，同时支持按 `memberId` 自动追踪改名对手（如 `dadaxiao321 → Pluto`）与双榜换阵习惯。
+- [x] **数据字段前置落盘**：`data/opponents/pick-archive.json` 归档已补全 `price`、`form`、`ppg`、`totalPoints`、`submissionRank` 与跨联赛归档字段。
+
+### 2. v2.0 二阶心理博弈、分池食腐猎手与双联赛一键双同步（2026-12-18 已上线）
+- [x] **双峰群体心理 + 贝叶斯对手画像预测**：基于 GW15 全站 362 条真实选人校准，识别 `<1% 网红冷门踩踏区` 与 `2%–20% 次热门心理盲区`，将每位同组对手的位置/价格/热门区间/Form 偏好实时投射到单场撞车概率 $P_m(i)$。
+- [x] **分池食腐猎手 (`S2 pool_scavenger`)**：在高撞车富矿局与企鹅大乱斗中，故意挑选极低持有率但避开网红踩踏点的静默铁打首发，稳分热门球星撞车池。
+- [x] **双联赛双方案与一口气双同步**：自动为「南极组（分组赛）」与「企鹅大乱斗」独立生成两套差异化方案，支持弹窗一键同时完成双联赛 `drand` 时间锁加密提交与回读校验。
+
+### 3. GW16 新规则「撞选分结界 + 全额吃池」引擎适配（2026-12-18 已上线）
+- [x] **GW16+ 全额分池与 3×3 凹函数 20 分截断模型**：在 `src/engine.mjs` 取消分池除以独选人数，按每名撞选球员单人上限 10 分（负分照扣）全额累计，并用确定性 3×3 积分计算 20 分上限期望与 20 分闪卡概率 `flashCardPct`。
+- [x] **≥10 分撞选分结界（`barrierBroken`）建模与按轮分流回测**：在 `evaluateRoundAllStrategies` 中纳入撞选破结界回血期望，在 `simulateWhatIfOnSettledRound` 中按 `event >= 16` 分流新旧规则（GW14–15 严格保持旧规则），并在 `src/history-store.mjs` 归档 `barrierBroken`。

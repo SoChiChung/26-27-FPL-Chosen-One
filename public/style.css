@@ -1295,6 +1295,90 @@ dialog::backdrop { background: rgba(10, 4, 34, 0.72); backdrop-filter: blur(4px)
 }
 :root[data-theme="butter"] dialog::backdrop { background: rgba(66, 17, 1, 0.38); }
 
+/* Dual-League Switcher Cards */
+.league-switcher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.league-switch-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, transform 0.12s, background 0.15s;
+}
+.league-switch-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+.league-switch-card.active {
+  border-color: var(--accent);
+  background: var(--card-hover);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+}
+.league-switch-left b { font-size: 1.02rem; display: flex; align-items: center; gap: 8px; }
+.league-switch-left small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+.league-switch-right { text-align: right; }
+.league-switch-right strong { display: block; color: var(--accent); font-size: 1.1rem; }
+.league-switch-right small { font-size: 0.75rem; color: var(--muted); }
+
+/* Expert Loss Banner & Dual Sync Columns */
+.expert-loss-banner {
+  margin: 0 22px 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.expert-loss-banner b { color: var(--accent); }
+
+.dual-sync-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.dual-sync-col {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.dual-sync-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.dual-sync-head label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dual-sync-list { font-size: 0.8rem; display: grid; gap: 4px; }
+.dual-diff-mark {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
 @media (max-width: 1220px) {
   .rec-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

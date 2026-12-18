@@ -15,6 +15,16 @@ function bytesToHex(uint8) {
   return Buffer.from(uint8).toString('hex');
 }
 
+export function buildDraftAad(userId, round, { legacy = false } = {}) {
+  const effLeagueId = round?.receipt?.origin_league_id ?? round?.leagueId;
+  return `${SESSION_NAMESPACE}:${userId}:${round.id}${effLeagueId && !legacy ? `:${effLeagueId}` : ''}`;
+}
+
+function withLeagueQuery(endpoint, leagueId = null) {
+  if (leagueId == null || leagueId === '') return endpoint;
+  return `${endpoint}${endpoint.includes('?') ? '&' : '?'}league=${encodeURIComponent(leagueId)}`;
+}
+
 export async function deriveChosen1Keys(username, password) {
   const cleanUser = normalizeUsername(username);
   const lower = cleanUser.replace(/[A-Z]/g, ch => ch.toLowerCase());
@@ -217,20 +227,29 @@ export class Chosen1Client {
     return res;
   }
 
-  async getRound(roundId) {
+  async getRound(roundId, leagueId = null) {
     await this.ensureLoggedIn();
-    const round = await this.request(`rounds/${encodeURIComponent(roundId)}`, 'GET');
+    const endpoint = withLeagueQuery(`rounds/${encodeURIComponent(roundId)}`, leagueId);
+    const round = await this.request(endpoint, 'GET');
     let submittedPicks = {};
     let draftKnown = !round.receipt;
     let draftError = null;
 
     if (round.receipt?.private_draft && this.privateKey && this.user?.id) {
-      const aad = `${SESSION_NAMESPACE}:${this.user.id}:${round.id}`;
+      const primaryAad = buildDraftAad(this.user.id, round, {
+        legacy: Boolean(round.receipt?.legacy),
+      });
+      const fallbackAad = `${SESSION_NAMESPACE}:${this.user.id}:${round.id}`;
       try {
-        submittedPicks = await decryptPrivateDraft(round.receipt.private_draft, this.privateKey, aad);
+        submittedPicks = await decryptPrivateDraft(round.receipt.private_draft, this.privateKey, primaryAad);
         draftKnown = true;
-      } catch (err) {
-        draftError = `无法解密已保存草稿: ${err.message}`;
+      } catch (err1) {
+        try {
+          submittedPicks = await decryptPrivateDraft(round.receipt.private_draft, this.privateKey, fallbackAad);
+          draftKnown = true;
+        } catch (err2) {
+          draftError = `无法解密已保存草稿: ${err1.message || err2.message}`;
+        }
       }
     }
 
@@ -242,22 +261,21 @@ export class Chosen1Client {
     };
   }
 
-  async getStandings(season = '2026') {
+  async getStandings(season = '2026', leagueId = null) {
     await this.ensureLoggedIn();
-    return this.request(`standings/${encodeURIComponent(season)}`, 'GET');
+    return this.request(withLeagueQuery(`standings/${encodeURIComponent(season)}`, leagueId), 'GET');
   }
 
   /**
-   * 加密并同步提交整轮 picks: { [fixtureId]: playerId }
+   * 加密并同步提交指定联赛的整轮 picks: { [fixtureId]: playerId }
    */
-  async submitRoundPicks(roundId, picksMap) {
+  async submitRoundPicks(roundId, picksMap, leagueId = null) {
     await this.ensureLoggedIn();
-    const { round } = await this.getRound(roundId);
+    const { round } = await this.getRound(roundId, leagueId);
     if (round.cutoffPassed || Date.now() + this.timeOffset >= Number(round.deadline)) {
       throw new Error(`GW${round.event} 已过截止时间，无法提交`);
     }
 
-    // Validate every pick belongs to the fixture's two teams
     const fixtureById = new Map((round.snapshot?.fixtures || []).map(f => [String(f.id), f]));
     const playerById = new Map((round.snapshot?.players || []).map(p => [Number(p.id), p]));
     const cleanPicks = {};
@@ -279,14 +297,18 @@ export class Chosen1Client {
       throw new Error('至少需要包含 1 项有效球员选择才能提交');
     }
 
-    const aad = `${SESSION_NAMESPACE}:${this.user.id}:${round.id}`;
+    const effLeagueId = leagueId ?? round.leagueId ?? null;
+    const roundForEncrypt = effLeagueId != null ? { ...round, leagueId: effLeagueId } : round;
+    // Saving a fresh draft always uses non-legacy AAD (`matchday-v1:userId:roundId[:leagueId]`)
+    const aad = `${SESSION_NAMESPACE}:${this.user.id}:${round.id}${effLeagueId ? `:${effLeagueId}` : ''}`;
+
     const [ciphertext, privateDraft] = await Promise.all([
-      encryptTimelockSubmission(cleanPicks, round, this.user.id),
+      encryptTimelockSubmission(cleanPicks, roundForEncrypt, this.user.id),
       encryptPrivateDraft(cleanPicks, this.privateKey, aad),
     ]);
 
     const previousReceipt = round.receipt?.receipt ?? null;
-    const endpoint = `rounds/${encodeURIComponent(round.id)}/submission`;
+    const endpoint = withLeagueQuery(`rounds/${encodeURIComponent(round.id)}/submission`, effLeagueId);
     const putResult = await this.request(
       endpoint,
       'PUT',
@@ -304,16 +326,17 @@ export class Chosen1Client {
       throw new Error('服务端返回的回执哈希不一致');
     }
 
-    // Readback verification: fetch round again and decrypt private_draft
-    const verify = await this.getRound(round.id);
+    // Readback verification for this specific league
+    const verify = await this.getRound(round.id, effLeagueId);
     for (const [fxId, pid] of Object.entries(cleanPicks)) {
       if (Number(verify.submittedPicks?.[fxId]) !== Number(pid)) {
-        throw new Error(`提交后回读校验不一致 (场次 ${fxId})`);
+        throw new Error(`提交后回读校验不一致 (联赛 ${effLeagueId ?? 'default'}, 场次 ${fxId})`);
       }
     }
 
     return {
       ok: true,
+      leagueId: effLeagueId,
       roundId: round.id,
       event: round.event,
       pickCount,
@@ -321,9 +344,24 @@ export class Chosen1Client {
       submittedPicks: verify.submittedPicks,
     };
   }
+
+  /**
+   * 一口气同时同步多个联赛（如：分组赛 + 企鹅大乱斗）的差异化选人方案
+   */
+  async submitMultiLeaguePicks(roundId, targets = []) {
+    const results = [];
+    for (const t of targets) {
+      const res = await this.submitRoundPicks(roundId, t.picks, t.leagueId);
+      results.push({
+        ...res,
+        leagueName: t.leagueName || `League ${t.leagueId}`,
+        strategyId: t.strategyId || 'manual',
+      });
+    }
+    return results;
+  }
 }
 
-// Shared singleton session cache (20 min TTL) to avoid repeating 600k PBKDF2 on every API hit
 let sharedClient = null;
 let sharedClientAt = 0;
 

@@ -1,23 +1,21 @@
 const state = {
   dashboard: null,
   activeRoundId: null,
+  activeLeagueId: null,
   activeViewTab: 'recommended',
   pendingPrefs: false,
   mustHaveIds: [],
   excludeIds: [],
 
-  // Recommended Strategy 5-per-page Carousel
   recPage: 0,
   recHovered: false,
   recTimer: null,
 
-  // Per-Match Expected Score Top 5 Dual-Match Carousel
   top5Page: 0,
   top5FilterFixtureId: '',
   top5Hovered: false,
   top5Timer: null,
 
-  // Candidate Pool Sorting & Pagination
   sortKey: 'ev',
   sortDir: 'desc',
   candidatePage: 1,
@@ -38,7 +36,7 @@ function escapeHtml(val) {
   }[ch]));
 }
 
-function showToast(msg, ms = 3200) {
+function showToast(msg, ms = 3400) {
   const el = $('toast');
   el.textContent = msg;
   el.classList.add('show');
@@ -59,7 +57,6 @@ function formatDateShort(ts) {
   }).format(d);
 }
 
-/* FPL Official Portrait Helper with automatic secondary URL & initials fallback */
 function playerAvatarHtml(player, sizeClass = 'avatar-sm') {
   const code = Number(player?.code);
   const initials = escapeHtml((player?.name || '?').slice(0, 2).toUpperCase());
@@ -83,7 +80,6 @@ function playerAvatarHtml(player, sizeClass = 'avatar-sm') {
   `;
 }
 
-// Global portrait fallback handler (primary -> legacy p{code}.png -> initials badge)
 document.addEventListener(
   'error',
   e => {
@@ -141,17 +137,25 @@ function initAppearance() {
   });
 }
 
-/* Fetch Dashboard */
-async function fetchDashboard({ roundId = null, refresh = false } = {}) {
+/* Return active league bundle instantaneously from state.dashboard.leagueBundles */
+function getActiveBundle() {
+  const d = state.dashboard;
+  if (!d) return null;
+  const lid = state.activeLeagueId ?? d.activeLeagueId;
+  return d.leagueBundles?.[String(lid)] || d;
+}
+
+async function fetchDashboard({ roundId = null, leagueId = null, refresh = false } = {}) {
   $('loading-card').classList.remove('hidden');
   const params = new URLSearchParams();
   if (roundId) params.set('round', roundId);
+  if (leagueId != null) params.set('league', String(leagueId));
   if (refresh) params.set('refresh', '1');
   try {
     const res = await fetch(`/api/dashboard?${params.toString()}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `加载失败 (${res.status})`);
-    setDashboardData(data);
+    setDashboardData(data, leagueId);
   } catch (err) {
     $('live-state').textContent = '数据连接异常';
     $('live-detail').textContent = err.message;
@@ -161,11 +165,24 @@ async function fetchDashboard({ roundId = null, refresh = false } = {}) {
   }
 }
 
-function setDashboardData(data) {
+function setDashboardData(data, preferredLeagueId = null) {
   state.dashboard = data;
   state.activeRoundId = data.activeRound.id;
-  state.mustHaveIds = [...(data.roundConstraints?.mustHaveIds || [])];
-  state.excludeIds = [...(data.roundConstraints?.excludeIds || [])];
+  if (preferredLeagueId != null && data.leagueBundles?.[String(preferredLeagueId)]) {
+    state.activeLeagueId = Number(preferredLeagueId);
+  } else if (state.activeLeagueId == null || !data.leagueBundles?.[String(state.activeLeagueId)]) {
+    state.activeLeagueId = data.activeLeagueId;
+  }
+  applyActiveLeagueBundle();
+}
+
+function applyActiveLeagueBundle() {
+  const data = state.dashboard;
+  const bundle = getActiveBundle();
+  if (!data || !bundle) return;
+
+  state.mustHaveIds = [...(bundle.roundConstraints?.mustHaveIds || [])];
+  state.excludeIds = [...(bundle.roundConstraints?.excludeIds || [])];
   state.pendingPrefs = false;
   state.recPage = 0;
   state.top5Page = 0;
@@ -173,31 +190,32 @@ function setDashboardData(data) {
   $('apply-prefs').classList.remove('is-pending');
 
   $('dashboard').classList.remove('hidden');
-  renderHeaderAndSources(data);
-  renderGwTabs(data);
-  syncDecisionToolbarControls(data);
-  renderMainStrategyCard(data);
-  renderTop5Section(data);
-  populatePoolFilters(data);
+  renderHeaderAndSources(data, bundle);
+  renderGwTabs(data, bundle);
+  renderLeagueSwitcher(data);
+  syncDecisionToolbarControls(data, bundle);
+  renderMainStrategyCard(data, bundle);
+  renderTop5Section(bundle);
+  populatePoolFilters(data, bundle);
   renderCandidateTable();
-  renderWhatIfLeaderboard(data);
-  renderSidebar(data);
-  startDdlCountdown(data.activeRound.deadline, data.activeRound.isDeadlinePassed);
+  renderWhatIfLeaderboard(bundle);
+  renderSidebar(bundle);
+  startDdlCountdown(bundle.activeRound.deadline, bundle.activeRound.isDeadlinePassed);
   startRecAutoplay();
   startTop5Autoplay();
 }
 
-function renderHeaderAndSources(data) {
+function renderHeaderAndSources(data, bundle) {
   $('account-name').textContent = data.account?.name || 'CHOSEN ONE';
   $('generated-at').textContent = formatDateShort(data.generatedAt);
-  const gSize = data.group?.size || data.preferences?.groupSizeK || 8;
-  $('group-badge').innerHTML = `<i></i> 官方 ${gSize} 人分组 · What-If 5 方案并行`;
+  const leagueCount = (data.joinedLeagues || []).length;
+  $('group-badge').innerHTML = `<i></i> 双联赛联动 (${leagueCount} 个参赛榜) · 当前：${escapeHtml(bundle.group?.name || '默认分组')} (K=${bundle.group?.effectiveK || 12})`;
 
   const s = data.sources || {};
-  $('live-state').textContent = `账号已连接 · GW${data.activeRound.event}`;
-  $('live-detail').textContent = data.activeRound.isDeadlinePassed
-    ? '当前轮次已截止锁定，可复盘 What-If 表现'
-    : '截止前可随时调整策略并一键加密同步';
+  $('live-state').textContent = `${data.account?.name || ''} · GW${bundle.activeRound.event}`;
+  $('live-detail').textContent = bundle.activeRound.isDeadlinePassed
+    ? '当前轮次已截止锁定，可复盘双联赛成绩与 Loss'
+    : '双联赛独立生成最优解，支持一口气同时加密同步';
 
   $('fresh-fpl').textContent = s.fpl?.ok ? `${s.fpl.playerCount} 名球员就绪` : '未就绪';
   const oddsParts = [];
@@ -209,11 +227,60 @@ function renderHeaderAndSources(data) {
     : '未加载';
 }
 
-function renderGwTabs(data) {
+function renderLeagueSwitcher(data) {
+  const wrap = $('league-switcher');
+  const leagues = data.joinedLeagues || [];
+  if (leagues.length <= 1) {
+    wrap.classList.add('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  wrap.innerHTML = leagues
+    .map(lg => {
+      const b = data.leagueBundles?.[String(lg.id)];
+      const active = Number(lg.id) === Number(state.activeLeagueId) ? 'active' : '';
+      const strat = b?.activeStrategy;
+      const comp = b?.submitted?.comparison;
+      const syncPill = comp?.isSynced
+        ? `<span class="synced-tag">✓ 已同步 (${comp.submittedCount}/${comp.totalFixtures})</span>`
+        : comp?.submittedCount > 0
+          ? `<span class="ws-tag">待更新 (${comp.diffs?.length || 0}场差异)</span>`
+          : `<span class="pos-tag">待提交</span>`;
+      const roleDesc = lg.isBrawl
+        ? `大盘混战 (K=${b?.group?.effectiveK || lg.memberCount}) · 专攻高分池食腐`
+        : `小组出线战 (K=${b?.group?.effectiveK || lg.memberCount}) · 同组对手画像定制`;
+      return `
+        <div class="league-switch-card ${active}" data-switch-league="${lg.id}">
+          <div class="league-switch-left">
+            <b>${lg.isBrawl ? '⚔️' : '🐧'} ${escapeHtml(lg.name)} ${syncPill}</b>
+            <small>${escapeHtml(roleDesc)} · 当前启用 <b>[${escapeHtml(strat?.code || 'S1')}] ${escapeHtml(strat?.name || '')}</b></small>
+          </div>
+          <div class="league-switch-right">
+            <strong>${strat ? strat.summary.totalEv.toFixed(1) : '—'} EV</strong>
+            <small>存活率 ${strat ? strat.summary.avgSurvivalPct : '—'}%</small>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  wrap.querySelectorAll('[data-switch-league]').forEach(card => {
+    card.addEventListener('click', () => {
+      const lid = Number(card.dataset.switchLeague);
+      if (lid !== Number(state.activeLeagueId)) {
+        state.activeLeagueId = lid;
+        state.candidatePage = 1;
+        applyActiveLeagueBundle();
+      }
+    });
+  });
+}
+
+function renderGwTabs(data, bundle) {
   const wrap = $('gw-tabs');
   wrap.innerHTML = (data.rounds || [])
     .map(r => {
-      const active = r.id === data.activeRound.id ? 'active' : '';
+      const active = r.id === bundle.activeRound.id ? 'active' : '';
       const tag = r.final ? '已结算' : r.isUpcoming ? '待提交' : '进行中';
       return `<button type="button" class="date-tab ${active}" data-round="${escapeHtml(r.id)}">GW${r.event} <small>(${tag})</small></button>`;
     })
@@ -225,29 +292,40 @@ function renderGwTabs(data) {
       if (rid && rid !== state.activeRoundId) {
         state.candidatePage = 1;
         state.top5FilterFixtureId = '';
-        fetchDashboard({ roundId: rid });
+        fetchDashboard({ roundId: rid, leagueId: state.activeLeagueId });
       }
     });
   });
 
-  $('round-meta').textContent = `GW${data.activeRound.event} · 共 ${data.activeRound.fixtureCount} 场比赛 · 截止 ${formatDateShort(data.activeRound.deadline)}`;
+  const syncLabel = (data.joinedLeagues || []).length >= 2 ? '一口气同步双联赛方案 →' : '同步到 Chosen 1 账号 →';
+  $('quick-sync-top').innerHTML = `${syncLabel}`;
+  $('submit-lineup').innerHTML = `${syncLabel}`;
+  $('round-meta').textContent = `GW${bundle.activeRound.event} · 共 ${bundle.activeRound.fixtureCount} 场 · 截止 ${formatDateShort(bundle.activeRound.deadline)}`;
 }
 
-function syncDecisionToolbarControls(data) {
-  const prefs = data.preferences || {};
-  const activeStrat = data.activeStrategy || {};
-  $('strategy-mode').value = prefs.selectedMode || 'balanced_v1';
-  $('group-size-k').value = prefs.groupSizeK ?? data.group?.size ?? 8;
+function syncDecisionToolbarControls(data, bundle) {
+  const activeStrat = bundle.activeStrategy || {};
+  const leagueName = bundle.group?.name || '当前联赛';
+  $('mode-league-prefix').textContent = `${leagueName}方案`;
+
+  const selectedMode = bundle.league?.selectedMode || bundle.activeStrategyId || 'balanced_v1';
+  if ([...$('strategy-mode').options].some(o => o.value === selectedMode)) {
+    $('strategy-mode').value = selectedMode;
+  } else {
+    $('strategy-mode').value = bundle.activeStrategyId || 'balanced_v1';
+  }
+
+  $('group-size-k').value = bundle.group?.effectiveK ?? 12;
 
   const w =
-    prefs.selectedMode === 'custom'
-      ? prefs.customStrategy?.weights || activeStrat.weights
-      : activeStrat.weights || { fpl: 0.35, elevenify: 0.25, odds: 0.15, whoscored: 0.25 };
+    selectedMode === 'custom'
+      ? bundle.customStrategy?.weights || activeStrat.weights
+      : activeStrat.weights || { fpl: 0.42, elevenify: 0.18, odds: 0.12, whoscored: 0.28 };
 
   const alpha =
-    prefs.selectedMode === 'custom'
-      ? prefs.customStrategy?.antiCollisionAlpha ?? 1.0
-      : activeStrat.antiCollisionAlpha ?? 1.0;
+    selectedMode === 'custom'
+      ? bundle.customStrategy?.antiCollisionAlpha ?? 1.12
+      : activeStrat.antiCollisionAlpha ?? 1.12;
 
   $('anti-alpha').value = alpha;
   setWeightInputs('fpl', Math.round((w.fpl || 0) * 100));
@@ -275,7 +353,7 @@ function markPrefsPending(switchToCustom = false) {
 
 function getAllRoundCandidatesMap() {
   const map = new Map();
-  const strat = state.dashboard?.activeStrategy;
+  const strat = getActiveBundle()?.activeStrategy;
   if (!strat) return map;
   for (const mp of strat.matchPicks || []) {
     const matchLabel = `${mp.homeTeam.abbr} vs ${mp.awayTeam.abbr}`;
@@ -326,15 +404,14 @@ function renderConstraintChips() {
   });
 }
 
-/* ============================================================
- * 1. Main Recommended Strategy Card (5 Players / Page Carousel)
- * ============================================================ */
-function renderMainStrategyCard(data) {
-  const strat = data.activeStrategy;
-  const subComp = data.submitted?.comparison || {};
-  $('active-strat-code').textContent = `${strat.code} · ${strat.id.toUpperCase()}`;
-  $('active-gw-label').textContent = `GW${data.activeRound.event}`;
-  $('active-strat-title').textContent = `GW${data.activeRound.event} · ${strat.name}`;
+/* 1. Main Recommended Strategy Card */
+function renderMainStrategyCard(data, bundle) {
+  const strat = bundle.activeStrategy;
+  const subComp = bundle.submitted?.comparison || {};
+  const lgName = bundle.group?.name || '当前联赛';
+  $('active-strat-code').textContent = `${lgName} · ${strat.code}`;
+  $('active-gw-label').textContent = `GW${bundle.activeRound.event}`;
+  $('active-strat-title').textContent = `${lgName} · GW${bundle.activeRound.event} ${strat.name}`;
   $('active-strat-badge').textContent = strat.badge;
   $('active-strat-desc').textContent = strat.description;
   $('submitted-count-badge').textContent = `${subComp.submittedCount || 0}/${subComp.totalFixtures || 0}`;
@@ -342,7 +419,7 @@ function renderMainStrategyCard(data) {
   $('kpi-total-ev').textContent = `${strat.summary.totalEv.toFixed(1)} 分`;
   $('kpi-base-xp').textContent = `自身期望合计 ${strat.summary.totalBaseXp.toFixed(1)} 分 · 单场上限 20`;
   $('kpi-survival').textContent = `${strat.summary.avgSurvivalPct.toFixed(1)}%`;
-  $('kpi-group-k').textContent = `按 K=${data.preferences.groupSizeK || data.group?.size || 8} 人小组博弈估算`;
+  $('kpi-group-k').textContent = `基于 ${lgName} K=${bundle.group?.effectiveK || 12} 人异质画像模拟`;
   $('kpi-pool-gain').textContent = `+${strat.summary.expectedCollisionGain.toFixed(1)} 分`;
 
   const banner = $('sync-diff-banner');
@@ -351,42 +428,46 @@ function renderMainStrategyCard(data) {
   const submitBtn = $('submit-lineup');
   const topQuickBtn = $('quick-sync-top');
 
-  const ddlPassed = data.activeRound.isDeadlinePassed;
+  const ddlPassed = bundle.activeRound.isDeadlinePassed;
   submitBtn.disabled = ddlPassed;
   topQuickBtn.disabled = ddlPassed;
 
+  // Summarize sync status across ALL joined leagues
+  const allJoined = data.joinedLeagues || [];
+  const allSynced = allJoined.length > 0 && allJoined.every(l => data.leagueBundles?.[String(l.id)]?.submitted?.comparison?.isSynced);
+
   if (subComp.isSynced) {
     banner.className = 'sync-diff-banner is-synced';
-    banner.textContent = `✓ 当前 Chosen 1 账号已提交选人与 [${strat.code}] ${strat.name} 完全一致（${subComp.submittedCount}/${subComp.totalFixtures} 场）。`;
-    dot.className = 'confidence-dot is-synced';
-    statusText.textContent = `已同步 (${subComp.submittedCount}/${subComp.totalFixtures} 场一致)`;
+    banner.textContent = `✓ 【${lgName}】已提交选人与当前 [${strat.code}] ${strat.name} 完全一致（${subComp.submittedCount}/${subComp.totalFixtures} 场）。${allSynced ? ' 双联赛均已同步就绪！' : ' 另一联赛仍有待同步方案，点击右下角可一口气补齐。'}`;
+    dot.className = allSynced ? 'confidence-dot is-synced' : 'confidence-dot';
+    statusText.textContent = allSynced ? '双联赛均已完全同步 ✓' : `${lgName}已同步（另一联赛待同步）`;
   } else if (subComp.submittedCount > 0) {
     banner.className = 'sync-diff-banner';
     const diffPreview = (subComp.diffs || [])
       .slice(0, 4)
       .map(d => `${d.matchLabel}: 账号「${d.submittedName}」→ 推荐「${d.recommendedName}」`)
       .join('；');
-    banner.textContent = `账号已存 ${subComp.submittedCount} 场，与当前 [${strat.code}] 方案有 ${subComp.diffs.length} 场差异（${diffPreview}${subComp.diffs.length > 4 ? '…' : ''}）。`;
+    banner.textContent = `【${lgName}】账号已存 ${subComp.submittedCount} 场，与当前 [${strat.code}] 方案有 ${subComp.diffs.length} 场差异（${diffPreview}${subComp.diffs.length > 4 ? '…' : ''}）。`;
     dot.className = 'confidence-dot';
-    statusText.textContent = `待更新同步（${subComp.diffs.length} 场与当前推荐不同）`;
+    statusText.textContent = `${lgName}待更新同步（${subComp.diffs.length} 场不同）`;
   } else {
     banner.className = 'sync-diff-banner';
     banner.textContent = ddlPassed
-      ? `GW${data.activeRound.event} 已过截止时间（账号本轮未提交选人）。`
-      : `Chosen 1 账号本轮尚未保存任何选人，确认无误后点击「同步到 Chosen 1 账号」即可加密同步。`;
+      ? `【${lgName}】GW${bundle.activeRound.event} 已过截止时间。`
+      : `【${lgName}】本轮尚未提交选人，点击右下角「一口气同步双联赛方案」可同时完成分组赛与企鹅大乱斗加密提交。`;
     dot.className = 'confidence-dot';
-    statusText.textContent = ddlPassed ? '本轮已截止' : '尚未提交到 Chosen 1 账号';
+    statusText.textContent = ddlPassed ? '本轮已截止' : `${lgName}尚未提交`;
   }
 
   renderRecommendedCarouselPage();
-  renderSubmittedView(data);
-  renderMatrixView(data);
+  renderSubmittedView(bundle);
+  renderMatrixView(bundle);
   switchLineupTab(state.activeViewTab);
 }
 
 function renderRecommendedCarouselPage() {
-  const data = state.dashboard;
-  const picks = data?.activeStrategy?.matchPicks || [];
+  const bundle = getActiveBundle();
+  const picks = bundle?.activeStrategy?.matchPicks || [];
   const pageSize = 5;
   const totalPages = Math.max(1, Math.ceil(picks.length / pageSize));
   state.recPage = ((state.recPage % totalPages) + totalPages) % totalPages;
@@ -410,12 +491,15 @@ function renderRecommendedCarouselPage() {
   $('rec-cards-grid').innerHTML = slice
     .map(mp => {
       const p = mp.pick;
-      const subId = data.submitted?.picks?.[mp.fixtureId];
+      const subId = bundle.submitted?.picks?.[mp.fixtureId];
       const isSynced = subId != null && Number(subId) === Number(p.id);
       const chalk = (mp.topChalkPlayers || [])
         .slice(0, 2)
-        .map(c => `${c.name} ${c.oppPickProbPct}%`)
+        .map(c => `${c.name}(撞${c.collideProbPct ?? c.oppPickProbPct}%)`)
         .join(' / ');
+      const warnOpp = (p.likelyOpponents || []).length
+        ? `易撞: ${p.likelyOpponents.join(', ')}`
+        : `避撞点: ${chalk || '分散'}`;
       return `
         <div class="rec-player-card" data-fixture-detail="${mp.fixtureId}">
           <div class="rec-card-top">
@@ -447,12 +531,12 @@ function renderRecommendedCarouselPage() {
               <b>${p.expectedOwnPts.toFixed(2)}</b>
             </div>
             <div class="rec-kpi">
-              <small>分池红利</small>
-              <b>+${p.expectedPoolShare.toFixed(2)}</b>
+              <small>全额蹲池</small>
+              <b>+${p.expectedPoolShare.toFixed(1)}</b>
             </div>
           </div>
-          <div class="rec-card-foot" title="避开热门: ${escapeHtml(chalk)} · 备选: ${escapeHtml(mp.backup?.name || '—')}">
-            持有 ${p.ownership}% · 避热 ${escapeHtml(chalk || '—')}
+          <div class="rec-card-foot" title="持有率 ${p.ownership}% · ${escapeHtml(warnOpp)} · 备选: ${escapeHtml(mp.backup?.name || '—')}${p.flashCardPct >= 5 ? ` · 20分闪卡率 ${p.flashCardPct}%` : ''}">
+            持有 ${p.ownership}%${p.flashCardPct >= 10 ? ` · ⚡闪卡${p.flashCardPct}%` : ''} · ${escapeHtml(warnOpp)}
           </div>
         </div>
       `;
@@ -479,16 +563,16 @@ function startRecAutoplay() {
   clearInterval(state.recTimer);
   state.recTimer = setInterval(() => {
     if (state.recHovered || state.activeViewTab !== 'recommended' || !state.dashboard) return;
-    const picks = state.dashboard.activeStrategy?.matchPicks || [];
+    const picks = getActiveBundle()?.activeStrategy?.matchPicks || [];
     if (picks.length <= 5) return;
     state.recPage++;
     renderRecommendedCarouselPage();
   }, 5500);
 }
 
-function renderSubmittedView(data) {
-  const strat = data.activeStrategy;
-  const subRows = data.submitted?.matchPicks || [];
+function renderSubmittedView(bundle) {
+  const strat = bundle.activeStrategy;
+  const subRows = bundle.submitted?.matchPicks || [];
   $('picks-view-submitted').innerHTML = subRows
     .map(row => {
       const sp = row.pickedPlayer;
@@ -523,23 +607,23 @@ function renderSubmittedView(data) {
   });
 }
 
-function renderMatrixView(data) {
-  const sKeys = ['balanced_v1', 'elevenify_odds', 'whoscored_lane', 'fortress_antichalk', 'ceiling_supersub'].filter(
-    k => data.allStrategies?.[k]
+function renderMatrixView(bundle) {
+  const sKeys = ['balanced_v1', 'pool_scavenger', 'whoscored_lane', 'blindspot_sniper', 'ceiling_supersub'].filter(
+    k => bundle.allStrategies?.[k]
   );
-  const baseMatches = data.activeStrategy?.matchPicks || [];
+  const baseMatches = bundle.activeStrategy?.matchPicks || [];
   $('picks-view-matrix').innerHTML = `
     <table class="matrix-table">
       <thead>
         <tr>
           <th>场次对阵</th>
-          ${sKeys.map(k => `<th>[${escapeHtml(data.allStrategies[k].code)}] ${escapeHtml(data.allStrategies[k].name)}</th>`).join('')}
+          ${sKeys.map(k => `<th>[${escapeHtml(bundle.allStrategies[k].code)}] ${escapeHtml(bundle.allStrategies[k].name)}</th>`).join('')}
         </tr>
       </thead>
       <tbody>
         ${baseMatches
           .map(mp => {
-            const picks = sKeys.map(k => data.allStrategies[k].matchPicks.find(x => x.fixtureId === mp.fixtureId)?.pick);
+            const picks = sKeys.map(k => bundle.allStrategies[k].matchPicks.find(x => x.fixtureId === mp.fixtureId)?.pick);
             const consensus = new Set(picks.map(p => p?.id)).size <= 2;
             return `
               <tr>
@@ -547,7 +631,7 @@ function renderMatrixView(data) {
                 ${picks
                   .map(
                     p => `<td class="${consensus ? 'is-same' : ''}">
-                      <b>${escapeHtml(p?.name || '—')}</b> <small class="muted">${escapeHtml(p?.teamAbbr || '')}/${escapeHtml(p?.pos || '')}</small><br>
+                      <b>${escapeHtml(p?.name || '—')}</b> <small class="muted">${escapeHtml(p?.teamAbbr || '')}/${escapeHtml(p?.pos || '')} (${p?.ownership ?? 0}%)</small><br>
                       <small class="muted">EV ${p ? p.ev.toFixed(2) : '—'} · 存 ${p ? p.survivalPct : '—'}%</small>
                     </td>`
                   )
@@ -571,11 +655,9 @@ function switchLineupTab(tab) {
   $('picks-view-matrix').classList.toggle('hidden', tab !== 'matrix');
 }
 
-/* ============================================================
- * 2. Per-Match Expected Score TOP 5 (Dual-Fixture Marquee)
- * ============================================================ */
-function renderTop5Section(data) {
-  const picks = data.activeStrategy?.matchPicks || [];
+/* 2. Per-Match Expected Score TOP 5 */
+function renderTop5Section(bundle) {
+  const picks = bundle.activeStrategy?.matchPicks || [];
   const sel = $('top5-fixture-filter');
   sel.innerHTML = [
     '<option value="">全部场次（双场自动轮播）</option>',
@@ -589,7 +671,7 @@ function renderTop5Section(data) {
 }
 
 function renderTop5DualSlide() {
-  const picks = state.dashboard?.activeStrategy?.matchPicks || [];
+  const picks = getActiveBundle()?.activeStrategy?.matchPicks || [];
   const filtered = state.top5FilterFixtureId
     ? picks.filter(m => String(m.fixtureId) === String(state.top5FilterFixtureId))
     : picks;
@@ -682,18 +764,15 @@ function startTop5Autoplay() {
   clearInterval(state.top5Timer);
   state.top5Timer = setInterval(() => {
     if (state.top5Hovered || state.top5FilterFixtureId || !state.dashboard) return;
-    const picks = state.dashboard.activeStrategy?.matchPicks || [];
+    const picks = getActiveBundle()?.activeStrategy?.matchPicks || [];
     if (picks.length <= 2) return;
     state.top5Page++;
     renderTop5DualSlide();
   }, 6000);
 }
 
-/* ============================================================
- * 3. Candidate Pool (Team Filter + Clickable Column Sorting + Portraits)
- * ============================================================ */
-function populatePoolFilters(data) {
-  // Team filter
+/* 3. Candidate Pool */
+function populatePoolFilters(data, bundle) {
   const teamSel = $('filter-team');
   const prevTeam = teamSel.value;
   teamSel.innerHTML = [
@@ -704,12 +783,11 @@ function populatePoolFilters(data) {
   ].join('');
   if ([...teamSel.options].some(o => o.value === prevTeam)) teamSel.value = prevTeam;
 
-  // Fixture filter
   const fxSel = $('filter-fixture');
   const prevFx = fxSel.value;
   fxSel.innerHTML = [
     '<option value="">全部场次</option>',
-    ...(data.activeStrategy?.matchPicks || []).map(
+    ...(bundle.activeStrategy?.matchPicks || []).map(
       mp => `<option value="${mp.fixtureId}">${escapeHtml(mp.homeTeam.abbr)} vs ${escapeHtml(mp.awayTeam.abbr)}</option>`
     ),
   ].join('');
@@ -746,7 +824,7 @@ function updateSortHeaderIndicators() {
 }
 
 function renderCandidateTable() {
-  const strat = state.dashboard?.activeStrategy;
+  const strat = getActiveBundle()?.activeStrategy;
   if (!strat) return;
   const teamFilter = $('filter-team').value;
   const fxFilter = $('filter-fixture').value;
@@ -790,7 +868,8 @@ function renderCandidateTable() {
               <div>
                 <b>${escapeHtml(c.name)}</b>
                 <span class="pos-tag">${escapeHtml(c.teamAbbr)}·${escapeHtml(c.pos)}</span>
-                ${c.isPicked ? '<span class="synced-tag">本轮推荐</span>' : ''}
+                ${c.isPicked ? '<span class="synced-tag">当前推荐</span>' : ''}
+                ${c.isHipsterMagnet ? '<span class="pos-tag" title="0.1%–1.2% 区间内最显眼的网红冷门，极客玩家易在此互撞">冷门踩踏点</span>' : ''}
                 ${c.tacticalTag ? `<span class="ws-tag">${escapeHtml(c.tacticalTag)}</span>` : ''}
               </div>
             </div>
@@ -818,18 +897,34 @@ function renderCandidateTable() {
   $('cand-next').disabled = state.candidatePage >= totalPages;
 }
 
-/* ============================================================
- * 4. What-If 5-Strategy Leaderboard
- * ============================================================ */
-function renderWhatIfLeaderboard(data) {
-  const wf = data.whatIf || {};
-  $('whatif-rounds-badge').textContent = `已锁定 ${wf.totalRoundsTracked || 0} 轮 · 已结算 ${wf.totalRoundsScored || 0} 轮`;
+/* 4. What-If 5-Strategy Leaderboard & Expert Loss Banner */
+function renderWhatIfLeaderboard(bundle) {
+  const wf = bundle.whatIf || {};
+  const lgName = bundle.group?.name || '当前联赛';
+  $('whatif-rounds-badge').textContent = `${lgName} · 已锁定 ${wf.totalRoundsTracked || 0} 轮 · 已结算 ${wf.totalRoundsScored || 0} 轮`;
+
+  const lossBanner = $('expert-loss-banner');
+  const loss = wf.latestExpertLoss;
+  if (loss?.metrics) {
+    const m = loss.metrics;
+    lossBanner.classList.remove('hidden');
+    lossBanner.innerHTML = `
+      <b>GW${loss.event} 四源首发预测误差校准 (N=${loss.sampleCount} 名首发 ≥60')：</b>
+      FPL 统计 MAE <b>${m.fpl?.mae}</b> (RMSE ${m.fpl?.rmse}) ·
+      WhoScored 三路 MAE <b>${m.whoscored?.mae}</b> (Bias ${m.whoscored?.bias >= 0 ? '+' : ''}${m.whoscored?.bias}) ·
+      Elevenify MAE <b>${m.elevenify?.mae}</b> ·
+      盘口赔率 MAE <b>${m.odds?.mae}</b> ·
+      <b>v2.0 融合 MAE ${m.ensemble?.mae} (Bias ${m.ensemble?.bias >= 0 ? '+' : ''}${m.ensemble?.bias})</b>
+    `;
+  } else {
+    lossBanner.classList.add('hidden');
+  }
 
   const rows = wf.leaderboard || [];
   $('whatif-leaderboard-rows').innerHTML = rows
     .map((r, idx) => {
-      const currEv = data.allStrategies?.[r.id]?.summary?.totalEv;
-      const isCurrent = data.activeStrategyId === r.id;
+      const currEv = bundle.allStrategies?.[r.id]?.summary?.totalEv;
+      const isCurrent = bundle.activeStrategyId === r.id;
       return `
         <tr>
           <td><b>#${idx + 1}</b></td>
@@ -840,14 +935,15 @@ function renderWhatIfLeaderboard(data) {
           <td>${r.roundsEvaluated} 轮</td>
           <td><b style="color:var(--accent);font-size:1rem">${r.totalPoints.toFixed(1)}</b></td>
           <td>${r.avgPoints.toFixed(1)}</td>
+          <td>-${(r.avgRegretLoss ?? 0).toFixed(1)}</td>
           <td><b>${r.firstPlaceCount}</b> 次</td>
           <td>${r.uniqueRatePct}% <small class="muted">(${r.uniqueHits}独/${r.collisions}撞)</small></td>
           <td>${currEv != null ? `${currEv.toFixed(1)} EV` : '—'}</td>
           <td>
             ${
               isCurrent
-                ? '<span class="formation-pill">当前启用</span>'
-                : `<button type="button" class="button button-subtle" style="padding:5px 10px;font-size:0.78rem" data-use-strat="${escapeHtml(r.id)}">设为当前</button>`
+                ? `<span class="formation-pill">${escapeHtml(lgName)}启用中</span>`
+                : `<button type="button" class="button button-subtle" style="padding:5px 10px;font-size:0.78rem" data-use-strat="${escapeHtml(r.id)}">用于${escapeHtml(lgName)}</button>`
             }
           </td>
         </tr>
@@ -864,17 +960,20 @@ function renderWhatIfLeaderboard(data) {
 
   const scoredRounds = (wf.rounds || []).filter(r => r.outcomes);
   if (!scoredRounds.length) {
-    $('whatif-round-details').innerHTML = '<small class="muted">待新分组首轮结算后，此处将自动展开 S1–S5 逐场得分复盘。</small>';
+    $('whatif-round-details').innerHTML = '<small class="muted">待首轮结算后自动展开本联赛 S1–S5 逐场复盘。</small>';
     return;
   }
 
   $('whatif-round-details').innerHTML = scoredRounds
     .map(r => {
-      const modeTag = r.mode === 'live_locked' ? '赛前锁定快照' : '历史真实房间回测';
+      const modeTag = r.mode === 'live_locked' ? '赛前锁定快照' : 'v2.0 真实房间回测';
+      const firstOut = Object.values(r.outcomes || {})[0];
+      const actualNote =
+        firstOut?.myActualPoints != null ? ` · 我方实战得分 ${firstOut.myActualPoints} 分` : '';
       const cards = Object.entries(r.outcomes || {})
         .sort(([, a], [, b]) => b.totalPoints - a.totalPoints)
         .map(([sid, out]) => {
-          const meta = data.allStrategies?.[sid] || { code: sid, name: sid };
+          const meta = bundle.allStrategies?.[sid] || { code: sid, name: sid };
           const topHits = (out.matchBreakdowns || [])
             .filter(m => m.points > 0)
             .sort((a, b) => b.points - a.points)
@@ -896,8 +995,8 @@ function renderWhatIfLeaderboard(data) {
         })
         .join('');
       return `
-        <details class="whatif-gw-detail">
-          <summary>GW${r.event} (${escapeHtml(modeTag)}) — 5 套方案真实房间回测明细</summary>
+        <details class="whatif-gw-detail" open>
+          <summary>GW${r.event} · ${escapeHtml(lgName)} (${escapeHtml(modeTag)}${escapeHtml(actualNote)})</summary>
           <div class="whatif-gw-grid">${cards}</div>
         </details>
       `;
@@ -905,30 +1004,34 @@ function renderWhatIfLeaderboard(data) {
     .join('');
 }
 
-/* ============================================================
- * 5. Sidebar: Enhanced Opponent Profiling + Group Standings
- * ============================================================ */
-function renderSidebar(data) {
-  const opp = data.opponents || {};
-  $('opponent-status-note').textContent = `${opp.statusNote || ''}（已归档 ${opp.archivedRoundsCount || 0} 轮历史样本）`;
+/* 5. Sidebar: Opponent Profiling + League Standings */
+function renderSidebar(bundle) {
+  const opp = bundle.opponents || {};
+  const lgName = bundle.group?.name || '当前联赛';
+  $('opponent-status-note').textContent = `【${lgName}】${opp.statusNote || ''}`;
   const profiles = opp.profiles || [];
 
-  $('opponent-profiles-list').innerHTML = profiles.length
-    ? profiles
+  // Show active league opponents first (and limit non-league historical players to keep sidebar clean)
+  const inLeague = profiles.filter(p => p.isInActiveLeague);
+  const displayProfiles = inLeague.length ? inLeague : profiles.slice(0, 15);
+
+  $('opponent-profiles-list').innerHTML = displayProfiles.length
+    ? displayProfiles
         .map(p => {
-          const groupTag = p.isInMyGroup
-            ? '<span class="opp-pill is-accent">同组对手</span>'
-            : '<span class="opp-pill">跨组/历史样本</span>';
+          const groupTag = p.isInActiveLeague
+            ? `<span class="opp-pill is-accent">${escapeHtml(lgName)}对手</span>`
+            : '<span class="opp-pill">跨组样本</span>';
+          const aliasText = p.aliases?.length ? ` <small class="muted">(曾用名: ${escapeHtml(p.aliases.join('/'))})</small>` : '';
           if (!p.hasSamples) {
             return `
-              <div class="opp-card ${p.isInMyGroup ? 'is-groupmate' : ''}">
+              <div class="opp-card is-groupmate">
                 <div class="opp-head">
-                  <b>${escapeHtml(p.name)}</b>
+                  <b>${escapeHtml(p.name)}${aliasText}</b>
                   ${groupTag}
                 </div>
                 <div class="opp-meta-lines">
                   <span>状态：<b>${escapeHtml(p.styleTag)}</b></span>
-                  <span>提交时间：${escapeHtml(p.timingTag)}</span>
+                  <span>博弈预设：${escapeHtml(p.tacticalRead || '')}</span>
                 </div>
               </div>
             `;
@@ -937,21 +1040,21 @@ function renderSidebar(data) {
             ? `GK ${p.posBreakdown.GKP}% · DEF ${p.posBreakdown.DEF}% · MID ${p.posBreakdown.MID}% · FWD ${p.posBreakdown.FWD}%`
             : '—';
           return `
-            <div class="opp-card ${p.isInMyGroup ? 'is-groupmate' : ''}">
+            <div class="opp-card ${p.isInActiveLeague ? 'is-groupmate' : ''}">
               <div class="opp-head">
-                <b>${escapeHtml(p.name)}</b>
+                <b>${escapeHtml(p.name)}${aliasText}</b>
                 ${groupTag}
               </div>
               <div class="opp-tags">
                 <span class="opp-pill">${escapeHtml(p.styleTag)}</span>
                 <span class="opp-pill">均持有 ${p.avgOwnershipPct}%</span>
-                <span class="opp-pill">撞车率 ${p.collisionRatePct}%</span>
+                <span class="opp-pill">&lt;1%占 ${p.ultraColdRatePct ?? 0}%</span>
+                ${p.dualLeagueTag ? `<span class="opp-pill">${escapeHtml(p.dualLeagueTag)}</span>` : ''}
               </div>
               <div class="opp-meta-lines">
-                <span>位置偏好：<b>${escapeHtml(p.posTag)}</b>（${posDist}）</span>
-                <span>价格偏好：<b>${escapeHtml(p.priceTag)}</b></span>
-                <span>历史得分倾向：<b>${escapeHtml(p.pastScoreTag)}</b></span>
-                <span>提交时间：${escapeHtml(p.timingTag)}</span>
+                <span>位置与价格：<b>${escapeHtml(p.posTag)}</b>（${posDist}） · <b>${escapeHtml(p.priceTag)}</b></span>
+                <span>得分与交卷：<b>${escapeHtml(p.pastScoreTag)}</b> · <b>${escapeHtml(p.timingTag)}</b></span>
+                <span>应对策略：<b style="color:var(--accent)">${escapeHtml(p.tacticalRead || '')}</b></span>
               </div>
             </div>
           `;
@@ -959,7 +1062,7 @@ function renderSidebar(data) {
         .join('')
     : '<small class="muted">暂无对手样本</small>';
 
-  const st = data.standings || [];
+  const st = bundle.standings || [];
   $('standings-list').innerHTML = st.length
     ? st
         .map(
@@ -974,16 +1077,15 @@ function renderSidebar(data) {
     : '<small class="muted">暂无总榜数据</small>';
 }
 
-/* ============================================================
- * 6. Fixture Detail Modal, Preferences, & Timelock Sync Submit
- * ============================================================ */
+/* 6. Fixture Detail Modal, Preferences, & One-Click Dual-League Sync */
 function openFixtureDetailModal(fixtureId) {
-  const strat = state.dashboard?.activeStrategy;
+  const bundle = getActiveBundle();
+  const strat = bundle?.activeStrategy;
   const mp = strat?.matchPicks?.find(m => Number(m.fixtureId) === Number(fixtureId));
   if (!mp) return;
 
   const p = mp.pick;
-  $('detail-eyebrow').textContent = `${mp.homeTeam.name} vs ${mp.awayTeam.name} · ${mp.archetypeLabel}`;
+  $('detail-eyebrow').textContent = `${bundle.group?.name || ''} · ${mp.homeTeam.name} vs ${mp.awayTeam.name} · ${mp.archetypeLabel}`;
   $('detail-title').textContent = `推荐选人：${p.name} (${p.teamAbbr} / ${p.pos}) · 综合 EV ${p.ev.toFixed(2)}`;
 
   const macro = p.macroContext || {};
@@ -996,7 +1098,9 @@ function openFixtureDetailModal(fixtureId) {
             ${playerAvatarHtml(c, 'avatar-sm')}
             <div>
               <b>#${i + 1} ${escapeHtml(c.name)}</b> <small class="muted">(${c.teamAbbr}/${c.pos})</small>
+              ${c.isHipsterMagnet ? '<span class="pos-tag">网红冷门</span>' : ''}
               ${c.tacticalTag ? `<span class="ws-tag">${escapeHtml(c.tacticalTag)}</span>` : ''}
+              ${c.likelyOpponents?.length ? `<small class="muted" style="display:block">易撞: ${escapeHtml(c.likelyOpponents.join(', '))}</small>` : ''}
             </div>
           </div>
         </td>
@@ -1005,7 +1109,7 @@ function openFixtureDetailModal(fixtureId) {
         <td>${c.experts90.fpl} / ${c.experts90.elevenify} / ${c.experts90.odds} / ${c.experts90.whoscored}</td>
         <td><b style="color:var(--accent)">${c.ev.toFixed(2)}</b></td>
         <td>
-          <button type="button" class="button button-outline" style="padding:4px 9px;font-size:0.75rem" data-lock-player="${c.id}">锁定必选</button>
+          <button type="button" class="button button-outline" style="padding:4px 9px;font-size:0.75rem" data-lock-player="${c.id}">锁定本榜必选</button>
         </td>
       </tr>
     `
@@ -1050,8 +1154,8 @@ function openFixtureDetailModal(fixtureId) {
 
 async function saveUserPreferences() {
   const mode = $('strategy-mode').value;
-  const groupSizeK = Number($('group-size-k').value) || 8;
-  const antiCollisionAlpha = Number($('anti-alpha').value) || 1.0;
+  const groupSizeK = Number($('group-size-k').value) || 12;
+  const antiCollisionAlpha = Number($('anti-alpha').value) || 1.12;
   const weights = {
     fpl: Number($('w-fpl-num').value) || 0,
     elevenify: Number($('w-elevenify-num').value) || 0,
@@ -1066,6 +1170,7 @@ async function saveUserPreferences() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         roundId: state.activeRoundId,
+        leagueId: state.activeLeagueId,
         selectedMode: mode,
         groupSizeK,
         customStrategy: { weights, antiCollisionAlpha },
@@ -1077,8 +1182,8 @@ async function saveUserPreferences() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '保存失败');
-    setDashboardData(data);
-    showToast('策略参数已应用并完成重算');
+    setDashboardData(data, state.activeLeagueId);
+    showToast(`【${getActiveBundle()?.group?.name || '当前联赛'}】策略参数已应用并重算`);
   } catch (err) {
     showToast(`重算失败: ${err.message}`, 4000);
   } finally {
@@ -1086,21 +1191,46 @@ async function saveUserPreferences() {
   }
 }
 
+/* One-Click Dual-League Submit Dialog */
 function openSubmitDialog() {
   const data = state.dashboard;
-  if (!data || data.activeRound.isDeadlinePassed) return;
-  const strat = data.activeStrategy;
-  const listHtml = (strat.matchPicks || [])
-    .map(
-      mp =>
-        `<div>• <b>${escapeHtml(mp.homeTeam.abbr)} vs ${escapeHtml(mp.awayTeam.abbr)}</b> → <b style="color:var(--accent)">${escapeHtml(mp.pick.name)}</b> <small class="muted">(${escapeHtml(mp.pick.teamAbbr)}/${escapeHtml(mp.pick.pos)} · EV ${mp.pick.ev.toFixed(2)})</small></div>`
-    )
+  const bundle = getActiveBundle();
+  if (!data || !bundle || bundle.activeRound.isDeadlinePassed) return;
+
+  const leagues = data.joinedLeagues || [];
+  const firstPicks = data.leagueBundles?.[String(leagues[0]?.id)]?.activeStrategy?.picks || {};
+
+  const colsHtml = leagues
+    .map((lg, idx) => {
+      const b = data.leagueBundles?.[String(lg.id)];
+      if (!b) return '';
+      const st = b.activeStrategy;
+      const rows = (st.matchPicks || [])
+        .map(mp => {
+          const differsFromFirst = idx > 0 && Number(firstPicks[mp.fixtureId]) !== Number(mp.pick.id);
+          return `<div>• <b>${escapeHtml(mp.homeTeam.abbr)}v${escapeHtml(mp.awayTeam.abbr)}</b> → <b style="color:var(--accent)">${escapeHtml(mp.pick.name)}</b> <small class="muted">(${mp.pick.ownership}% · EV ${mp.pick.ev.toFixed(1)})</small>${differsFromFirst ? '<span class="dual-diff-mark">差异定制</span>' : ''}</div>`;
+        })
+        .join('');
+
+      return `
+        <div class="dual-sync-col">
+          <div class="dual-sync-head">
+            <label>
+              <input type="checkbox" class="sync-league-check" value="${lg.id}" checked>
+              <span>${lg.isBrawl ? '⚔️' : '🐧'} ${escapeHtml(lg.name)}</span>
+            </label>
+            <span class="ws-tag">[${escapeHtml(st.code)}] ${st.summary.totalEv.toFixed(1)} EV</span>
+          </div>
+          <div class="dual-sync-list">${rows}</div>
+        </div>
+      `;
+    })
     .join('');
 
-  $('submit-confirm-title').textContent = `确认同步 GW${data.activeRound.event} 到 Chosen 1`;
+  $('submit-confirm-title').textContent = `确认一口气同步 GW${bundle.activeRound.event} 双联赛方案`;
   $('submit-confirm-summary').innerHTML = `
-    <div style="margin-bottom:6px">即将把 <b>[${escapeHtml(strat.code)}] ${escapeHtml(strat.name)}</b> 的 <b>${strat.matchPicks.length} 场</b>选人，经 <b>drand 时间锁加密</b>后写入账号 <b>${escapeHtml(data.account?.name || '')}</b>：</div>
-    ${listHtml}
+    <div>勾选要同步的联赛（默认同时加密提交 <b>分组赛 + 企鹅大乱斗</b> 两套差异化方案到账号 <b>${escapeHtml(data.account?.name || '')}</b>）：</div>
+    <div class="dual-sync-grid">${colsHtml}</div>
   `;
 
   $('submit-token-wrap').classList.toggle('hidden', !data.requiresSubmitToken);
@@ -1110,11 +1240,32 @@ function openSubmitDialog() {
 
 async function executeSubmitToChosen1() {
   const data = state.dashboard;
-  if (!data) return;
+  const bundle = getActiveBundle();
+  if (!data || !bundle) return;
+
+  const checkedIds = [...document.querySelectorAll('.sync-league-check:checked')].map(el => Number(el.value));
+  if (!checkedIds.length) {
+    $('submit-error').textContent = '请至少勾选一个要同步的联赛';
+    return;
+  }
+
+  const targets = checkedIds
+    .map(lid => {
+      const b = data.leagueBundles?.[String(lid)];
+      if (!b) return null;
+      return {
+        leagueId: lid,
+        leagueName: b.group?.name || `联赛 ${lid}`,
+        strategyId: b.activeStrategy.id,
+        picks: b.activeStrategy.picks,
+      };
+    })
+    .filter(Boolean);
+
   const btn = $('confirm-submit-lineup');
   btn.disabled = true;
   const origText = btn.textContent;
-  btn.textContent = '正在执行时间锁加密并提交…';
+  btn.textContent = `正在为 ${targets.length} 个联赛执行 drand 时间锁加密并同步…`;
   $('submit-error').textContent = '';
 
   try {
@@ -1122,9 +1273,9 @@ async function executeSubmitToChosen1() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        roundId: data.activeRound.id,
-        strategyId: data.activeStrategy.id,
-        picks: data.activeStrategy.picks,
+        roundId: bundle.activeRound.id,
+        activeLeagueId: state.activeLeagueId,
+        targets,
         submitToken: $('submit-token').value.trim(),
       }),
     });
@@ -1132,9 +1283,9 @@ async function executeSubmitToChosen1() {
     if (!res.ok) throw new Error(payload.error || `提交失败 (${res.status})`);
     $('submit-confirm-dialog').close();
     if (payload.dashboard) {
-      setDashboardData(payload.dashboard);
+      setDashboardData(payload.dashboard, state.activeLeagueId);
     }
-    showToast(payload.message || '已成功同步到 Chosen 1 账号！', 4500);
+    showToast(payload.message || '双联赛方案已成功同步到 Chosen 1！', 4800);
   } catch (err) {
     $('submit-error').textContent = err.message;
   } finally {
@@ -1195,22 +1346,20 @@ function bindConstraintSearch(inputId, resultsId, onPick) {
 
 function bindEvents() {
   $('refresh-btn').addEventListener('click', () => {
-    showToast('正在刷新 FPL、Elevenify、WhoScored 与 Chosen 1 实时数据…');
-    fetchDashboard({ roundId: state.activeRoundId, refresh: true });
+    showToast('正在刷新 FPL、Elevenify、WhoScored 与 Chosen 1 双联赛实时数据…');
+    fetchDashboard({ roundId: state.activeRoundId, leagueId: state.activeLeagueId, refresh: true });
   });
 
   document.querySelectorAll('.lineup-view-tab').forEach(btn => {
     btn.addEventListener('click', () => switchLineupTab(btn.dataset.tab));
   });
 
-  // Recommended 5-per-page carousel arrows & hover pause
   $('rec-prev').addEventListener('click', () => { state.recPage--; renderRecommendedCarouselPage(); });
   $('rec-next').addEventListener('click', () => { state.recPage++; renderRecommendedCarouselPage(); });
   const recShell = $('picks-view-recommended');
   recShell.addEventListener('mouseenter', () => { state.recHovered = true; updateRecAutoplayBadge(); });
   recShell.addEventListener('mouseleave', () => { state.recHovered = false; updateRecAutoplayBadge(); });
 
-  // Top 5 dual-fixture marquee controls, fixture filter & hover pause
   $('top5-prev').addEventListener('click', () => { state.top5Page--; renderTop5DualSlide(); });
   $('top5-next').addEventListener('click', () => { state.top5Page++; renderTop5DualSlide(); });
   $('top5-fixture-filter').addEventListener('change', e => {
@@ -1223,7 +1372,6 @@ function bindEvents() {
   top5Shell.addEventListener('mouseenter', () => { state.top5Hovered = true; updateTop5AutoplayBadge(); });
   top5Shell.addEventListener('mouseleave', () => { state.top5Hovered = false; updateTop5AutoplayBadge(); });
 
-  // Candidate pool filters & clickable column header sorting
   for (const fid of ['filter-team', 'filter-fixture', 'filter-pos']) {
     $(fid).addEventListener('change', () => { state.candidatePage = 1; renderCandidateTable(); });
   }
@@ -1248,7 +1396,6 @@ function bindEvents() {
   });
   $('cand-next').addEventListener('click', () => { state.candidatePage++; renderCandidateTable(); });
 
-  // Decision controls
   $('strategy-mode').addEventListener('change', () => markPrefsPending(false));
   $('group-size-k').addEventListener('input', () => markPrefsPending(false));
   $('anti-alpha').addEventListener('input', () => markPrefsPending(true));

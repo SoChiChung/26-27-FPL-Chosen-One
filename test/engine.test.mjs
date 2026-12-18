@@ -6,6 +6,7 @@ import {
   simulateWhatIfOnSettledRound,
 } from '../src/engine.mjs';
 import {
+  buildDraftAad,
   decryptPrivateDraft,
   deriveChosen1Keys,
   encryptPrivateDraft,
@@ -83,6 +84,113 @@ test('Chosen 1 official rule example & 2+2 zero-unique edge case', () => {
   assert.equal(zeroUniqueOut.collide_with_opp3.totalPoints, 0.0);
 });
 
+test('GW16+ barrier rule: >=10 split, full-pool capped at 10/player, 20-pt cap & flashCard, negative deduction, zero-unique', () => {
+  const makeGw16Round = (entries, extraPlayers = []) => ({
+    id: '2026-16',
+    event: 16,
+    snapshot: {
+      teams: [
+        { id: 15, name: 'Man City', short: 'MCI' },
+        { id: 1, name: 'Arsenal', short: 'ARS' },
+      ],
+      players: [
+        { id: 101, name: 'Haaland', team: 15, position: 4 },
+        { id: 102, name: 'Cherki', team: 15, position: 3 },
+        { id: 103, name: 'Saka', team: 1, position: 3 },
+        { id: 104, name: 'Rice', team: 1, position: 3 },
+        ...extraPlayers,
+      ],
+      fixtures: [{ id: 9101, teams: [15, 1] }],
+    },
+    results: {
+      matches: [
+        {
+          fixture: 9101,
+          scored: true,
+          void: false,
+          entries,
+        },
+      ],
+    },
+  });
+
+  // Case 1 (Official example 1): 3 pick Haaland sub 8 * 1.5 = 12 (q=48 >= 40 barrierBroken!)
+  // -> 3 colliders each get 12/3 = 4.0; each unique gets full +10.0 (capped at 10/player), total capped at 20.0 + flashCard!
+  const roundBreak = makeGw16Round([
+    { name: 'opp1', player: 101, choice: { count: 2, points: 48, boosted: true } }, // Haaland 12.0
+    { name: 'opp2', player: 101, choice: { count: 2, points: 48, boosted: true } },
+    { name: 'opp3', player: 102, choice: { count: 1, points: 24, boosted: false } }, // Cherki 6.0
+  ]);
+  const fplLive1 = {
+    '103': { stats: { total_points: 11, minutes: 90, starts: 1 } }, // Saka 11 + 10 = 21 -> capped at 20.0 (flashCard!)
+    '104': { stats: { total_points: 5, minutes: 90, starts: 1 } },  // Rice 5 + 10 = 15.0
+  };
+  const out1 = simulateWhatIfOnSettledRound({
+    round: roundBreak,
+    strategyPicksById: {
+      collide_haaland: { 9101: 101 }, // 3rd Haaland picker -> 12/3 = 4.0
+      unique_saka_cap: { 9101: 103 }, // 11 + 10 = 21 -> capped 20.0 + flashCard
+      unique_rice: { 9101: 104 },     // 5 + 10 = 15.0 (no division by nUnique=2!)
+    },
+    fplLiveElements: fplLive1,
+    myAccountName: 'me',
+  });
+  assert.equal(out1.collide_haaland.totalPoints, 4.0);
+  assert.equal(out1.collide_haaland.matchBreakdowns[0].status, 'barrier_split');
+  assert.equal(out1.collide_haaland.matchBreakdowns[0].barrierBroken, true);
+  assert.equal(out1.unique_saka_cap.totalPoints, 20.0);
+  assert.equal(out1.unique_saka_cap.matchBreakdowns[0].flashCard, true);
+  assert.equal(out1.unique_rice.totalPoints, 15.0);
+  assert.equal(out1.unique_rice.matchBreakdowns[0].flashCard, false);
+
+  // Case 2 (Official example 2): Haaland gets 9 pts (q=36 < 40) -> colliders get 0.0; each unique gets full +9.0
+  const roundBelow = makeGw16Round([
+    { name: 'opp1', player: 101, choice: { count: 2, points: 36, boosted: false } }, // Haaland 9.0
+    { name: 'opp2', player: 101, choice: { count: 2, points: 36, boosted: false } },
+    { name: 'opp3', player: 102, choice: { count: 1, points: 8, boosted: false } },
+  ]);
+  const out2 = simulateWhatIfOnSettledRound({
+    round: roundBelow,
+    strategyPicksById: {
+      collide_haaland: { 9101: 101 }, // 9 < 10 -> 0.0
+      unique_rice: { 9101: 104 },     // 5 + 9 = 14.0
+    },
+    fplLiveElements: fplLive1,
+    myAccountName: 'me',
+  });
+  assert.equal(out2.collide_haaland.totalPoints, 0.0);
+  assert.equal(out2.unique_rice.totalPoints, 14.0);
+
+  // Case 3: Collided player gets -2 pts (q=-8) -> colliders get 0.0; unique loses full -2.0!
+  const roundNeg = makeGw16Round([
+    { name: 'opp1', player: 101, choice: { count: 2, points: -8, boosted: false } }, // -2.0
+    { name: 'opp2', player: 101, choice: { count: 2, points: -8, boosted: false } },
+  ]);
+  const out3 = simulateWhatIfOnSettledRound({
+    round: roundNeg,
+    strategyPicksById: {
+      collide_neg: { 9101: 101 },
+      unique_rice: { 9101: 104 }, // 5 + (-2) = 3.0
+    },
+    fplLiveElements: fplLive1,
+    myAccountName: 'me',
+  });
+  assert.equal(out3.collide_neg.totalPoints, 0.0);
+  assert.equal(out3.unique_rice.totalPoints, 3.0);
+
+  // Case 4: Zero unique pickers -> colliders still split >= 10 pts (12/2 = 6.0)
+  const roundZeroUnique = makeGw16Round([
+    { name: 'opp1', player: 101, choice: { count: 1, points: 48, boosted: true } }, // Haaland 12.0
+  ]);
+  const out4 = simulateWhatIfOnSettledRound({
+    round: roundZeroUnique,
+    strategyPicksById: { collide_two: { 9101: 101 } },
+    fplLiveElements: fplLive1,
+    myAccountName: 'me',
+  });
+  assert.equal(out4.collide_two.totalPoints, 6.0);
+});
+
 test('Market value (price) has 0% effect on expected 90-min scores across all 5 strategies', () => {
   const baseRound = {
     id: '2026-15',
@@ -141,15 +249,19 @@ test('AES-GCM privateDraft and tlock-js timelock encryption roundtrip', async ()
   assert.equal(keys.credential.length, 64);
 
   const picks = { '141': 328, '142': 17 };
-  const aad = 'matchday-v1:u_123:2026-15';
-  const draft = await encryptPrivateDraft(picks, keys.privateKey, aad);
-  const opened = await decryptPrivateDraft(draft, keys.privateKey, aad);
+  const aadGroup = buildDraftAad('u_123', { id: '2026-16', leagueId: 1 });
+  const aadBrawl = buildDraftAad('u_123', { id: '2026-16', leagueId: 4 });
+  assert.equal(aadGroup, 'matchday-v1:u_123:2026-16:1');
+  assert.equal(aadBrawl, 'matchday-v1:u_123:2026-16:4');
+
+  const draft = await encryptPrivateDraft(picks, keys.privateKey, aadGroup);
+  const opened = await decryptPrivateDraft(draft, keys.privateKey, aadGroup);
   assert.deepEqual(opened, picks);
 
   const futureDeadline = Date.now() + 3600_000;
   const ct = await encryptTimelockSubmission(
     picks,
-    { id: '2026-15', deadline: futureDeadline, releaseRound: 999_999_999 },
+    { id: '2026-16', leagueId: 4, deadline: futureDeadline, releaseRound: 999_999_999 },
     'u_123'
   );
   assert.ok(ct.includes('BEGIN AGE ENCRYPTED FILE'));
