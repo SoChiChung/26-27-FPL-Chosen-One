@@ -1,6 +1,6 @@
 {
   "source": "fpl_official",
-  "retrievedAt": "2026-12-18T04:44:18.744Z",
+  "retrievedAt": "2026-12-18T05:03:15.977Z",
   "teams": [
     {
       "id": 1,
@@ -541,8 +541,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 32450,
-      "transfers_out_event": 45799
+      "transfers_in_event": 32486,
+      "transfers_out_event": 45837
     },
     {
       "id": 2,
@@ -643,8 +643,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 96094,
-      "transfers_out_event": 26085
+      "transfers_in_event": 96179,
+      "transfers_out_event": 26108
     },
     {
       "id": 5,
@@ -677,8 +677,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 11014,
-      "transfers_out_event": 14894
+      "transfers_in_event": 11019,
+      "transfers_out_event": 14906
     },
     {
       "id": 6,
@@ -711,8 +711,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 32270,
-      "transfers_out_event": 4344
+      "transfers_in_event": 32282,
+      "transfers_out_event": 4348
     },
     {
       "id": 7,
@@ -745,8 +745,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 317,
-      "transfers_out_event": 802
+      "transfers_in_event": 318,
+      "transfers_out_event": 803
     },
     {
       "id": 8,
@@ -779,8 +779,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 36959,
-      "transfers_out_event": 69305
+      "transfers_in_event": 36992,
+      "transfers_out_event": 69357
     },
     {
       "id": 9,
@@ -814,7 +814,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 428,
-      "transfers_out_event": 813
+      "transfers_out_event": 814
     },
     {
       "id": 10,
@@ -847,8 +847,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3874,
-      "transfers_out_event": 7196
+      "transfers_in_event": 3881,
+      "transfers_out_event": 7203
     },
     {
       "id": 11,
@@ -916,7 +916,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Thigh injury - Expected back 27 Dec",
       "transfers_in_event": 233,
-      "transfers_out_event": 6434
+      "transfers_out_event": 6440
     },
     {
       "id": 13,
@@ -949,8 +949,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 17625,
-      "transfers_out_event": 31250
+      "transfers_in_event": 17640,
+      "transfers_out_event": 31274
     },
     {
       "id": 14,
@@ -983,8 +983,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2221,
-      "transfers_out_event": 10149
+      "transfers_in_event": 2225,
+      "transfers_out_event": 10152
     },
     {
       "id": 15,
@@ -1017,8 +1017,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 291427,
-      "transfers_out_event": 14037
+      "transfers_in_event": 291786,
+      "transfers_out_event": 14046
     },
     {
       "id": 16,
@@ -1051,8 +1051,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3366,
-      "transfers_out_event": 10879
+      "transfers_in_event": 3372,
+      "transfers_out_event": 10886
     },
     {
       "id": 17,
@@ -1085,7 +1085,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 209,
+      "transfers_in_event": 210,
       "transfers_out_event": 711
     },
     {
@@ -1120,7 +1120,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Has joined Al Hilal permanently",
       "transfers_in_event": 0,
-      "transfers_out_event": 26
+      "transfers_out_event": 27
     },
     {
       "id": 19,
@@ -1154,7 +1154,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Hamstring injury - 75% chance of playing",
       "transfers_in_event": 13,
-      "transfers_out_event": 445
+      "transfers_out_event": 446
     },
     {
       "id": 20,
@@ -1187,7 +1187,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 174,
+      "transfers_in_event": 175,
       "transfers_out_event": 166
     },
     {
@@ -1323,8 +1323,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2454,
-      "transfers_out_event": 4480
+      "transfers_in_event": 2456,
+      "transfers_out_event": 4484
     },
     {
       "id": 26,
@@ -1357,8 +1357,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 44183,
-      "transfers_out_event": 14219
+      "transfers_in_event": 44230,
+      "transfers_out_event": 14235
     },
     {
       "id": 27,
@@ -1425,8 +1425,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 9385,
-      "transfers_out_event": 257944
+      "transfers_in_event": 9390,
+      "transfers_out_event": 258096
     },
     {
       "id": 452,
@@ -1459,8 +1459,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3215,
-      "transfers_out_event": 3455
+      "transfers_in_event": 3216,
+      "transfers_out_event": 3459
     },
     {
       "id": 557,
@@ -1493,8 +1493,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 6803,
-      "transfers_out_event": 3476
+      "transfers_in_event": 6809,
+      "transfers_out_event": 3478
     },
     {
       "id": 29,
@@ -1595,8 +1595,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1475,
-      "transfers_out_event": 8543
+      "transfers_in_event": 1476,
+      "transfers_out_event": 8555
     },
     {
       "id": 33,
@@ -1630,7 +1630,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 412,
-      "transfers_out_event": 555
+      "transfers_out_event": 556
     },
     {
       "id": 34,
@@ -1664,7 +1664,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 374,
-      "transfers_out_event": 3186
+      "transfers_out_event": 3189
     },
     {
       "id": 35,
@@ -1732,7 +1732,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 1686,
-      "transfers_out_event": 2076
+      "transfers_out_event": 2080
     },
     {
       "id": 37,
@@ -1766,7 +1766,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Hamstring injury - 75% chance of playing",
       "transfers_in_event": 353,
-      "transfers_out_event": 8648
+      "transfers_out_event": 8657
     },
     {
       "id": 38,
@@ -1800,7 +1800,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Has joined Getafe on loan for the rest of the season",
       "transfers_in_event": 0,
-      "transfers_out_event": 1959
+      "transfers_out_event": 1962
     },
     {
       "id": 39,
@@ -1867,8 +1867,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 922,
-      "transfers_out_event": 3475
+      "transfers_in_event": 923,
+      "transfers_out_event": 3477
     },
     {
       "id": 44,
@@ -1935,8 +1935,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5347,
-      "transfers_out_event": 29539
+      "transfers_in_event": 5353,
+      "transfers_out_event": 29573
     },
     {
       "id": 46,
@@ -1970,7 +1970,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 146,
-      "transfers_out_event": 561
+      "transfers_out_event": 562
     },
     {
       "id": 47,
@@ -2004,7 +2004,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 396,
-      "transfers_out_event": 1649
+      "transfers_out_event": 1651
     },
     {
       "id": 48,
@@ -2106,7 +2106,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 165,
-      "transfers_out_event": 851
+      "transfers_out_event": 852
     },
     {
       "id": 51,
@@ -2139,7 +2139,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3348,
+      "transfers_in_event": 3350,
       "transfers_out_event": 2291
     },
     {
@@ -2173,8 +2173,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 26760,
-      "transfers_out_event": 10177
+      "transfers_in_event": 26780,
+      "transfers_out_event": 10183
     },
     {
       "id": 53,
@@ -2207,8 +2207,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 32513,
-      "transfers_out_event": 61946
+      "transfers_in_event": 32530,
+      "transfers_out_event": 62015
     },
     {
       "id": 54,
@@ -2242,7 +2242,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 1263,
-      "transfers_out_event": 1484
+      "transfers_out_event": 1487
     },
     {
       "id": 55,
@@ -2309,8 +2309,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 332,
-      "transfers_out_event": 613
+      "transfers_in_event": 333,
+      "transfers_out_event": 615
     },
     {
       "id": 160,
@@ -2344,7 +2344,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Ineligible to face parent club - Expected back 21 Dec",
       "transfers_in_event": 70,
-      "transfers_out_event": 676
+      "transfers_out_event": 678
     },
     {
       "id": 166,
@@ -2377,8 +2377,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 187245,
-      "transfers_out_event": 191345
+      "transfers_in_event": 187414,
+      "transfers_out_event": 191503
     },
     {
       "id": 582,
@@ -2412,7 +2412,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 965,
-      "transfers_out_event": 4700
+      "transfers_out_event": 4702
     },
     {
       "id": 596,
@@ -2479,8 +2479,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2953,
-      "transfers_out_event": 26116
+      "transfers_in_event": 2956,
+      "transfers_out_event": 26140
     },
     {
       "id": 606,
@@ -2514,7 +2514,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 100,
-      "transfers_out_event": 204
+      "transfers_out_event": 205
     },
     {
       "id": 607,
@@ -2616,7 +2616,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Unspecified injury - 75% chance of playing",
       "transfers_in_event": 212,
-      "transfers_out_event": 1006
+      "transfers_out_event": 1007
     },
     {
       "id": 630,
@@ -2649,7 +2649,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 500,
+      "transfers_in_event": 501,
       "transfers_out_event": 184
     },
     {
@@ -2683,8 +2683,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1680,
-      "transfers_out_event": 1542
+      "transfers_in_event": 1681,
+      "transfers_out_event": 1543
     },
     {
       "id": 667,
@@ -2717,7 +2717,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 386,
+      "transfers_in_event": 387,
       "transfers_out_event": 847
     },
     {
@@ -2752,7 +2752,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 114,
-      "transfers_out_event": 85
+      "transfers_out_event": 86
     },
     {
       "id": 57,
@@ -2785,8 +2785,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 19027,
-      "transfers_out_event": 5167
+      "transfers_in_event": 19050,
+      "transfers_out_event": 5172
     },
     {
       "id": 58,
@@ -2819,8 +2819,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 877,
-      "transfers_out_event": 5966
+      "transfers_in_event": 880,
+      "transfers_out_event": 5970
     },
     {
       "id": 59,
@@ -2887,8 +2887,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 234027,
-      "transfers_out_event": 6813
+      "transfers_in_event": 234274,
+      "transfers_out_event": 6825
     },
     {
       "id": 61,
@@ -2921,8 +2921,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 9818,
-      "transfers_out_event": 7503
+      "transfers_in_event": 9836,
+      "transfers_out_event": 7513
     },
     {
       "id": 62,
@@ -3023,7 +3023,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2792,
+      "transfers_in_event": 2793,
       "transfers_out_event": 683
     },
     {
@@ -3092,7 +3092,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 283,
-      "transfers_out_event": 534
+      "transfers_out_event": 535
     },
     {
       "id": 67,
@@ -3125,8 +3125,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5976,
-      "transfers_out_event": 6892
+      "transfers_in_event": 5983,
+      "transfers_out_event": 6895
     },
     {
       "id": 68,
@@ -3159,8 +3159,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 126843,
-      "transfers_out_event": 60296
+      "transfers_in_event": 127010,
+      "transfers_out_event": 60335
     },
     {
       "id": 69,
@@ -3193,8 +3193,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3779,
-      "transfers_out_event": 2782
+      "transfers_in_event": 3786,
+      "transfers_out_event": 2784
     },
     {
       "id": 70,
@@ -3227,8 +3227,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 20971,
-      "transfers_out_event": 2803
+      "transfers_in_event": 21004,
+      "transfers_out_event": 2811
     },
     {
       "id": 71,
@@ -3262,7 +3262,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 133,
-      "transfers_out_event": 340
+      "transfers_out_event": 341
     },
     {
       "id": 72,
@@ -3329,8 +3329,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1062,
-      "transfers_out_event": 706
+      "transfers_in_event": 1064,
+      "transfers_out_event": 708
     },
     {
       "id": 74,
@@ -3499,8 +3499,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 8290,
-      "transfers_out_event": 5981
+      "transfers_in_event": 8294,
+      "transfers_out_event": 5988
     },
     {
       "id": 79,
@@ -3533,8 +3533,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 208125,
-      "transfers_out_event": 71241
+      "transfers_in_event": 208411,
+      "transfers_out_event": 71283
     },
     {
       "id": 80,
@@ -3635,8 +3635,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 50569,
-      "transfers_out_event": 7683
+      "transfers_in_event": 50673,
+      "transfers_out_event": 7690
     },
     {
       "id": 573,
@@ -3771,8 +3771,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 42973,
-      "transfers_out_event": 4914
+      "transfers_in_event": 43003,
+      "transfers_out_event": 4924
     },
     {
       "id": 83,
@@ -3873,8 +3873,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 14973,
-      "transfers_out_event": 1338
+      "transfers_in_event": 14996,
+      "transfers_out_event": 1346
     },
     {
       "id": 86,
@@ -3907,8 +3907,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 101332,
-      "transfers_out_event": 5844
+      "transfers_in_event": 101418,
+      "transfers_out_event": 5852
     },
     {
       "id": 87,
@@ -3941,8 +3941,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Illness - 75% chance of playing",
-      "transfers_in_event": 9605,
-      "transfers_out_event": 55928
+      "transfers_in_event": 9606,
+      "transfers_out_event": 55999
     },
     {
       "id": 88,
@@ -3975,8 +3975,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 52482,
-      "transfers_out_event": 6688
+      "transfers_in_event": 52529,
+      "transfers_out_event": 6697
     },
     {
       "id": 89,
@@ -4112,7 +4112,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Knock - Unknown return date",
       "transfers_in_event": 15,
-      "transfers_out_event": 1831
+      "transfers_out_event": 1832
     },
     {
       "id": 94,
@@ -4145,8 +4145,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 6198,
-      "transfers_out_event": 84083
+      "transfers_in_event": 6205,
+      "transfers_out_event": 84133
     },
     {
       "id": 95,
@@ -4179,8 +4179,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 62394,
-      "transfers_out_event": 5886
+      "transfers_in_event": 62447,
+      "transfers_out_event": 5901
     },
     {
       "id": 96,
@@ -4213,8 +4213,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1794,
-      "transfers_out_event": 918
+      "transfers_in_event": 1797,
+      "transfers_out_event": 920
     },
     {
       "id": 97,
@@ -4281,8 +4281,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2835,
-      "transfers_out_event": 4889
+      "transfers_in_event": 2842,
+      "transfers_out_event": 4895
     },
     {
       "id": 99,
@@ -4451,8 +4451,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 14099,
-      "transfers_out_event": 1071
+      "transfers_in_event": 14115,
+      "transfers_out_event": 1075
     },
     {
       "id": 106,
@@ -4485,8 +4485,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 52412,
-      "transfers_out_event": 19868
+      "transfers_in_event": 52468,
+      "transfers_out_event": 19894
     },
     {
       "id": 107,
@@ -4587,8 +4587,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1709,
-      "transfers_out_event": 7768
+      "transfers_in_event": 1710,
+      "transfers_out_event": 7774
     },
     {
       "id": 620,
@@ -4757,8 +4757,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 71410,
-      "transfers_out_event": 18107
+      "transfers_in_event": 71456,
+      "transfers_out_event": 18120
     },
     {
       "id": 111,
@@ -4792,7 +4792,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 3400,
-      "transfers_out_event": 7210
+      "transfers_out_event": 7215
     },
     {
       "id": 113,
@@ -4825,8 +4825,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 6070,
-      "transfers_out_event": 1950
+      "transfers_in_event": 6075,
+      "transfers_out_event": 1954
     },
     {
       "id": 114,
@@ -4859,8 +4859,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1776,
-      "transfers_out_event": 1510
+      "transfers_in_event": 1778,
+      "transfers_out_event": 1511
     },
     {
       "id": 115,
@@ -4893,8 +4893,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 86288,
-      "transfers_out_event": 19318
+      "transfers_in_event": 86386,
+      "transfers_out_event": 19324
     },
     {
       "id": 116,
@@ -4928,7 +4928,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Hip injury - Unknown return date",
       "transfers_in_event": 46,
-      "transfers_out_event": 8033
+      "transfers_out_event": 8037
     },
     {
       "id": 117,
@@ -5029,7 +5029,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 327,
+      "transfers_in_event": 328,
       "transfers_out_event": 278
     },
     {
@@ -5131,7 +5131,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 282,
+      "transfers_in_event": 284,
       "transfers_out_event": 245
     },
     {
@@ -5165,8 +5165,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2519,
-      "transfers_out_event": 976
+      "transfers_in_event": 2527,
+      "transfers_out_event": 977
     },
     {
       "id": 124,
@@ -5199,8 +5199,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 129050,
-      "transfers_out_event": 16747
+      "transfers_in_event": 129183,
+      "transfers_out_event": 16755
     },
     {
       "id": 125,
@@ -5233,7 +5233,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 767,
+      "transfers_in_event": 768,
       "transfers_out_event": 1270
     },
     {
@@ -5301,8 +5301,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 43576,
-      "transfers_out_event": 7060
+      "transfers_in_event": 43632,
+      "transfers_out_event": 7064
     },
     {
       "id": 128,
@@ -5370,7 +5370,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 2356,
-      "transfers_out_event": 16120
+      "transfers_out_event": 16132
     },
     {
       "id": 130,
@@ -5607,8 +5607,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 26764,
-      "transfers_out_event": 19306
+      "transfers_in_event": 26817,
+      "transfers_out_event": 19317
     },
     {
       "id": 139,
@@ -5675,7 +5675,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1351,
+      "transfers_in_event": 1353,
       "transfers_out_event": 207
     },
     {
@@ -5709,8 +5709,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 108497,
-      "transfers_out_event": 12171
+      "transfers_in_event": 108620,
+      "transfers_out_event": 12184
     },
     {
       "id": 594,
@@ -5743,8 +5743,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 705,
-      "transfers_out_event": 834
+      "transfers_in_event": 707,
+      "transfers_out_event": 836
     },
     {
       "id": 600,
@@ -5812,7 +5812,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Knee injury - Unknown return date",
       "transfers_in_event": 103,
-      "transfers_out_event": 9847
+      "transfers_out_event": 9858
     },
     {
       "id": 614,
@@ -6015,8 +6015,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3998,
-      "transfers_out_event": 4019
+      "transfers_in_event": 4001,
+      "transfers_out_event": 4030
     },
     {
       "id": 40,
@@ -6049,8 +6049,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 144363,
-      "transfers_out_event": 33006
+      "transfers_in_event": 144482,
+      "transfers_out_event": 33050
     },
     {
       "id": 101,
@@ -6084,7 +6084,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 460,
-      "transfers_out_event": 5727
+      "transfers_out_event": 5737
     },
     {
       "id": 136,
@@ -6118,7 +6118,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 1232,
-      "transfers_out_event": 1690
+      "transfers_out_event": 1694
     },
     {
       "id": 140,
@@ -6220,7 +6220,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Knee injury - Unknown return date",
       "transfers_in_event": 39,
-      "transfers_out_event": 3133
+      "transfers_out_event": 3136
     },
     {
       "id": 143,
@@ -6288,7 +6288,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 405,
-      "transfers_out_event": 935
+      "transfers_out_event": 936
     },
     {
       "id": 145,
@@ -6321,8 +6321,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 454,
-      "transfers_out_event": 1437
+      "transfers_in_event": 455,
+      "transfers_out_event": 1441
     },
     {
       "id": 146,
@@ -6423,8 +6423,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 10012,
-      "transfers_out_event": 2084
+      "transfers_in_event": 10017,
+      "transfers_out_event": 2089
     },
     {
       "id": 150,
@@ -6491,8 +6491,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 4111,
-      "transfers_out_event": 1719
+      "transfers_in_event": 4112,
+      "transfers_out_event": 1725
     },
     {
       "id": 152,
@@ -6525,8 +6525,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3217,
-      "transfers_out_event": 823
+      "transfers_in_event": 3222,
+      "transfers_out_event": 824
     },
     {
       "id": 154,
@@ -6559,8 +6559,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 46014,
-      "transfers_out_event": 26894
+      "transfers_in_event": 46046,
+      "transfers_out_event": 26925
     },
     {
       "id": 156,
@@ -6593,8 +6593,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 95448,
-      "transfers_out_event": 8008
+      "transfers_in_event": 95523,
+      "transfers_out_event": 8023
     },
     {
       "id": 157,
@@ -6627,8 +6627,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5348,
-      "transfers_out_event": 7225
+      "transfers_in_event": 5350,
+      "transfers_out_event": 7230
     },
     {
       "id": 158,
@@ -6695,8 +6695,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3652,
-      "transfers_out_event": 9099
+      "transfers_in_event": 3654,
+      "transfers_out_event": 9102
     },
     {
       "id": 161,
@@ -6831,8 +6831,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Thigh injury - 75% chance of playing",
-      "transfers_in_event": 9987,
-      "transfers_out_event": 60401
+      "transfers_in_event": 10029,
+      "transfers_out_event": 60436
     },
     {
       "id": 168,
@@ -6899,7 +6899,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 502,
+      "transfers_in_event": 503,
       "transfers_out_event": 1011
     },
     {
@@ -6933,8 +6933,8 @@
       "status": "i",
       "chance_of_playing_next_round": 0,
       "news": "Hamstring injury - Unknown return date",
-      "transfers_in_event": 3910,
-      "transfers_out_event": 39663
+      "transfers_in_event": 3912,
+      "transfers_out_event": 39717
     },
     {
       "id": 200,
@@ -6967,8 +6967,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2059,
-      "transfers_out_event": 2732
+      "transfers_in_event": 2060,
+      "transfers_out_event": 2734
     },
     {
       "id": 560,
@@ -7002,7 +7002,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 175,
-      "transfers_out_event": 1576
+      "transfers_out_event": 1578
     },
     {
       "id": 561,
@@ -7103,8 +7103,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1334,
-      "transfers_out_event": 773
+      "transfers_in_event": 1337,
+      "transfers_out_event": 776
     },
     {
       "id": 662,
@@ -7240,7 +7240,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 351,
-      "transfers_out_event": 647
+      "transfers_out_event": 648
     },
     {
       "id": 104,
@@ -7307,8 +7307,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2093,
-      "transfers_out_event": 2330
+      "transfers_in_event": 2096,
+      "transfers_out_event": 2332
     },
     {
       "id": 171,
@@ -7376,7 +7376,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 47,
-      "transfers_out_event": 280
+      "transfers_out_event": 281
     },
     {
       "id": 173,
@@ -7409,8 +7409,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2948,
-      "transfers_out_event": 17547
+      "transfers_in_event": 2950,
+      "transfers_out_event": 17566
     },
     {
       "id": 174,
@@ -7477,8 +7477,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 8414,
-      "transfers_out_event": 17609
+      "transfers_in_event": 8419,
+      "transfers_out_event": 17625
     },
     {
       "id": 176,
@@ -7512,7 +7512,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 289,
-      "transfers_out_event": 3895
+      "transfers_out_event": 3900
     },
     {
       "id": 177,
@@ -7715,8 +7715,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1038,
-      "transfers_out_event": 411
+      "transfers_in_event": 1041,
+      "transfers_out_event": 412
     },
     {
       "id": 183,
@@ -7749,8 +7749,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 18283,
-      "transfers_out_event": 35846
+      "transfers_in_event": 18302,
+      "transfers_out_event": 35886
     },
     {
       "id": 184,
@@ -7818,7 +7818,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 422,
-      "transfers_out_event": 691
+      "transfers_out_event": 692
     },
     {
       "id": 186,
@@ -7851,7 +7851,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 37,
+      "transfers_in_event": 38,
       "transfers_out_event": 77
     },
     {
@@ -7953,7 +7953,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 139,
+      "transfers_in_event": 140,
       "transfers_out_event": 470
     },
     {
@@ -7988,7 +7988,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 18,
-      "transfers_out_event": 83
+      "transfers_out_event": 84
     },
     {
       "id": 191,
@@ -8123,8 +8123,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5110,
-      "transfers_out_event": 7803
+      "transfers_in_event": 5120,
+      "transfers_out_event": 7816
     },
     {
       "id": 195,
@@ -8157,7 +8157,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1296,
+      "transfers_in_event": 1297,
       "transfers_out_event": 1834
     },
     {
@@ -8260,7 +8260,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Ankle injury - Unknown return date",
       "transfers_in_event": 40,
-      "transfers_out_event": 679
+      "transfers_out_event": 681
     },
     {
       "id": 575,
@@ -8361,8 +8361,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 331,
-      "transfers_out_event": 1538
+      "transfers_in_event": 332,
+      "transfers_out_event": 1540
     },
     {
       "id": 623,
@@ -8395,8 +8395,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 735,
-      "transfers_out_event": 1455
+      "transfers_in_event": 737,
+      "transfers_out_event": 1457
     },
     {
       "id": 655,
@@ -8429,7 +8429,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 67,
+      "transfers_in_event": 68,
       "transfers_out_event": 163
     },
     {
@@ -8463,7 +8463,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 650,
+      "transfers_in_event": 651,
       "transfers_out_event": 1013
     },
     {
@@ -8531,7 +8531,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 551,
+      "transfers_in_event": 552,
       "transfers_out_event": 157
     },
     {
@@ -8565,7 +8565,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1192,
+      "transfers_in_event": 1193,
       "transfers_out_event": 1203
     },
     {
@@ -8634,7 +8634,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 491,
-      "transfers_out_event": 1104
+      "transfers_out_event": 1106
     },
     {
       "id": 203,
@@ -8667,8 +8667,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 238,
-      "transfers_out_event": 231
+      "transfers_in_event": 239,
+      "transfers_out_event": 232
     },
     {
       "id": 204,
@@ -8701,8 +8701,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Knee injury - 75% chance of playing",
-      "transfers_in_event": 71,
-      "transfers_out_event": 23357
+      "transfers_in_event": 72,
+      "transfers_out_event": 23378
     },
     {
       "id": 205,
@@ -8871,7 +8871,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 525,
+      "transfers_in_event": 526,
       "transfers_out_event": 1242
     },
     {
@@ -8905,8 +8905,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 4782,
-      "transfers_out_event": 3791
+      "transfers_in_event": 4790,
+      "transfers_out_event": 3798
     },
     {
       "id": 212,
@@ -8939,8 +8939,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5605,
-      "transfers_out_event": 14164
+      "transfers_in_event": 5610,
+      "transfers_out_event": 14174
     },
     {
       "id": 213,
@@ -9008,7 +9008,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 372,
-      "transfers_out_event": 2281
+      "transfers_out_event": 2285
     },
     {
       "id": 215,
@@ -9279,8 +9279,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 786,
-      "transfers_out_event": 2691
+      "transfers_in_event": 787,
+      "transfers_out_event": 2694
     },
     {
       "id": 223,
@@ -9313,8 +9313,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 73851,
-      "transfers_out_event": 11901
+      "transfers_in_event": 73951,
+      "transfers_out_event": 11912
     },
     {
       "id": 224,
@@ -9449,8 +9449,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 202,
-      "transfers_out_event": 1550
+      "transfers_in_event": 203,
+      "transfers_out_event": 1551
     },
     {
       "id": 577,
@@ -9517,8 +9517,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 186,
-      "transfers_out_event": 656
+      "transfers_in_event": 188,
+      "transfers_out_event": 659
     },
     {
       "id": 595,
@@ -9619,8 +9619,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 410,
-      "transfers_out_event": 428
+      "transfers_in_event": 411,
+      "transfers_out_event": 429
     },
     {
       "id": 644,
@@ -9687,7 +9687,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1585,
+      "transfers_in_event": 1586,
       "transfers_out_event": 84
     },
     {
@@ -9789,8 +9789,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 3382,
-      "transfers_out_event": 17301
+      "transfers_in_event": 3387,
+      "transfers_out_event": 17320
     },
     {
       "id": 227,
@@ -9891,8 +9891,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 13217,
-      "transfers_out_event": 20903
+      "transfers_in_event": 13228,
+      "transfers_out_event": 20919
     },
     {
       "id": 230,
@@ -9925,8 +9925,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 4994,
-      "transfers_out_event": 5313
+      "transfers_in_event": 5000,
+      "transfers_out_event": 5318
     },
     {
       "id": 231,
@@ -9960,7 +9960,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 407,
-      "transfers_out_event": 908
+      "transfers_out_event": 909
     },
     {
       "id": 232,
@@ -9993,8 +9993,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 424,
-      "transfers_out_event": 1161
+      "transfers_in_event": 425,
+      "transfers_out_event": 1163
     },
     {
       "id": 233,
@@ -10027,8 +10027,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1762,
-      "transfers_out_event": 8877
+      "transfers_in_event": 1764,
+      "transfers_out_event": 8881
     },
     {
       "id": 234,
@@ -10129,8 +10129,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 16621,
-      "transfers_out_event": 30082
+      "transfers_in_event": 16631,
+      "transfers_out_event": 30108
     },
     {
       "id": 238,
@@ -10164,7 +10164,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 461,
-      "transfers_out_event": 1017
+      "transfers_out_event": 1018
     },
     {
       "id": 239,
@@ -10197,8 +10197,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 894,
-      "transfers_out_event": 733
+      "transfers_in_event": 898,
+      "transfers_out_event": 735
     },
     {
       "id": 242,
@@ -10300,7 +10300,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 94,
-      "transfers_out_event": 882
+      "transfers_out_event": 883
     },
     {
       "id": 245,
@@ -10333,7 +10333,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 341,
+      "transfers_in_event": 342,
       "transfers_out_event": 64
     },
     {
@@ -10469,8 +10469,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 44941,
-      "transfers_out_event": 68461
+      "transfers_in_event": 45007,
+      "transfers_out_event": 68515
     },
     {
       "id": 649,
@@ -10504,7 +10504,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 112,
-      "transfers_out_event": 3071
+      "transfers_out_event": 3074
     },
     {
       "id": 654,
@@ -10571,7 +10571,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1533,
+      "transfers_in_event": 1535,
       "transfers_out_event": 302
     },
     {
@@ -10605,8 +10605,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1843,
-      "transfers_out_event": 12207
+      "transfers_in_event": 1851,
+      "transfers_out_event": 12219
     },
     {
       "id": 251,
@@ -10640,7 +10640,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Achilles injury - Unknown return date",
       "transfers_in_event": 91,
-      "transfers_out_event": 2119
+      "transfers_out_event": 2122
     },
     {
       "id": 252,
@@ -10708,7 +10708,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 356,
-      "transfers_out_event": 208
+      "transfers_out_event": 209
     },
     {
       "id": 254,
@@ -10741,8 +10741,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1098,
-      "transfers_out_event": 4065
+      "transfers_in_event": 1104,
+      "transfers_out_event": 4069
     },
     {
       "id": 255,
@@ -10843,8 +10843,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1752,
-      "transfers_out_event": 3552
+      "transfers_in_event": 1755,
+      "transfers_out_event": 3554
     },
     {
       "id": 258,
@@ -10877,8 +10877,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 370,
-      "transfers_out_event": 5155
+      "transfers_in_event": 371,
+      "transfers_out_event": 5160
     },
     {
       "id": 261,
@@ -10911,8 +10911,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1228,
-      "transfers_out_event": 6659
+      "transfers_in_event": 1235,
+      "transfers_out_event": 6667
     },
     {
       "id": 262,
@@ -11048,7 +11048,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 446,
-      "transfers_out_event": 769
+      "transfers_out_event": 770
     },
     {
       "id": 266,
@@ -11116,7 +11116,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Ankle injury - Expected back 16 Jan",
       "transfers_in_event": 61,
-      "transfers_out_event": 25494
+      "transfers_out_event": 25510
     },
     {
       "id": 269,
@@ -11183,8 +11183,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1530,
-      "transfers_out_event": 2385
+      "transfers_in_event": 1532,
+      "transfers_out_event": 2387
     },
     {
       "id": 271,
@@ -11217,8 +11217,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 6140,
-      "transfers_out_event": 13664
+      "transfers_in_event": 6162,
+      "transfers_out_event": 13675
     },
     {
       "id": 272,
@@ -11251,8 +11251,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 7633,
-      "transfers_out_event": 12066
+      "transfers_in_event": 7637,
+      "transfers_out_event": 12075
     },
     {
       "id": 569,
@@ -11286,7 +11286,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 386,
-      "transfers_out_event": 7138
+      "transfers_out_event": 7147
     },
     {
       "id": 570,
@@ -11320,7 +11320,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 96,
-      "transfers_out_event": 159
+      "transfers_out_event": 160
     },
     {
       "id": 580,
@@ -11353,7 +11353,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 497,
+      "transfers_in_event": 499,
       "transfers_out_event": 544
     },
     {
@@ -11422,7 +11422,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 62,
-      "transfers_out_event": 723
+      "transfers_out_event": 724
     },
     {
       "id": 635,
@@ -11523,8 +11523,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 661,
-      "transfers_out_event": 2374
+      "transfers_in_event": 666,
+      "transfers_out_event": 2380
     },
     {
       "id": 674,
@@ -11557,8 +11557,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 97,
-      "transfers_out_event": 101
+      "transfers_in_event": 98,
+      "transfers_out_event": 102
     },
     {
       "id": 680,
@@ -11660,7 +11660,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 308,
-      "transfers_out_event": 1666
+      "transfers_out_event": 1670
     },
     {
       "id": 274,
@@ -11795,8 +11795,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5098,
-      "transfers_out_event": 14369
+      "transfers_in_event": 5100,
+      "transfers_out_event": 14378
     },
     {
       "id": 278,
@@ -11829,7 +11829,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 227,
+      "transfers_in_event": 229,
       "transfers_out_event": 235
     },
     {
@@ -11863,8 +11863,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 36669,
-      "transfers_out_event": 23078
+      "transfers_in_event": 36736,
+      "transfers_out_event": 23093
     },
     {
       "id": 280,
@@ -11897,7 +11897,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 596,
+      "transfers_in_event": 599,
       "transfers_out_event": 1079
     },
     {
@@ -11966,7 +11966,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Calf injury - Expected back 26 Dec",
       "transfers_in_event": 1702,
-      "transfers_out_event": 5203
+      "transfers_out_event": 5222
     },
     {
       "id": 283,
@@ -12034,7 +12034,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 152,
-      "transfers_out_event": 215
+      "transfers_out_event": 216
     },
     {
       "id": 285,
@@ -12101,8 +12101,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 8543,
-      "transfers_out_event": 58150
+      "transfers_in_event": 8555,
+      "transfers_out_event": 58210
     },
     {
       "id": 287,
@@ -12169,7 +12169,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 196,
+      "transfers_in_event": 198,
       "transfers_out_event": 514
     },
     {
@@ -12203,8 +12203,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1708,
-      "transfers_out_event": 1330
+      "transfers_in_event": 1712,
+      "transfers_out_event": 1332
     },
     {
       "id": 290,
@@ -12237,8 +12237,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 7583,
-      "transfers_out_event": 14284
+      "transfers_in_event": 7594,
+      "transfers_out_event": 14296
     },
     {
       "id": 291,
@@ -12373,7 +12373,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 110,
+      "transfers_in_event": 111,
       "transfers_out_event": 193
     },
     {
@@ -12407,8 +12407,8 @@
       "status": "i",
       "chance_of_playing_next_round": 0,
       "news": "Thigh injury - Unknown return date",
-      "transfers_in_event": 18585,
-      "transfers_out_event": 45764
+      "transfers_in_event": 18587,
+      "transfers_out_event": 45863
     },
     {
       "id": 296,
@@ -12612,7 +12612,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Ankle injury - Unknown return date",
       "transfers_in_event": 1143,
-      "transfers_out_event": 2115
+      "transfers_out_event": 2116
     },
     {
       "id": 563,
@@ -12679,8 +12679,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 30645,
-      "transfers_out_event": 19695
+      "transfers_in_event": 30681,
+      "transfers_out_event": 19709
     },
     {
       "id": 574,
@@ -12713,7 +12713,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 52,
+      "transfers_in_event": 53,
       "transfers_out_event": 72
     },
     {
@@ -12782,7 +12782,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 214,
-      "transfers_out_event": 763
+      "transfers_out_event": 764
     },
     {
       "id": 586,
@@ -12815,8 +12815,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 8620,
-      "transfers_out_event": 6413
+      "transfers_in_event": 8639,
+      "transfers_out_event": 6422
     },
     {
       "id": 589,
@@ -12849,7 +12849,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 203,
+      "transfers_in_event": 205,
       "transfers_out_event": 110
     },
     {
@@ -12883,8 +12883,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 62,
-      "transfers_out_event": 58
+      "transfers_in_event": 63,
+      "transfers_out_event": 59
     },
     {
       "id": 632,
@@ -12952,7 +12952,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 321,
-      "transfers_out_event": 313
+      "transfers_out_event": 314
     },
     {
       "id": 638,
@@ -13019,8 +13019,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 519,
-      "transfers_out_event": 349
+      "transfers_in_event": 523,
+      "transfers_out_event": 350
     },
     {
       "id": 645,
@@ -13087,8 +13087,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5365,
-      "transfers_out_event": 27451
+      "transfers_in_event": 5369,
+      "transfers_out_event": 27475
     },
     {
       "id": 267,
@@ -13122,7 +13122,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 68,
-      "transfers_out_event": 143
+      "transfers_out_event": 144
     },
     {
       "id": 300,
@@ -13156,7 +13156,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 590,
-      "transfers_out_event": 1838
+      "transfers_out_event": 1845
     },
     {
       "id": 301,
@@ -13190,7 +13190,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 491,
-      "transfers_out_event": 5646
+      "transfers_out_event": 5649
     },
     {
       "id": 302,
@@ -13224,7 +13224,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 148,
-      "transfers_out_event": 855
+      "transfers_out_event": 857
     },
     {
       "id": 303,
@@ -13257,8 +13257,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1152,
-      "transfers_out_event": 1924
+      "transfers_in_event": 1153,
+      "transfers_out_event": 1925
     },
     {
       "id": 304,
@@ -13292,7 +13292,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 734,
-      "transfers_out_event": 8678
+      "transfers_out_event": 8692
     },
     {
       "id": 305,
@@ -13325,8 +13325,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1616,
-      "transfers_out_event": 21327
+      "transfers_in_event": 1617,
+      "transfers_out_event": 21346
     },
     {
       "id": 306,
@@ -13359,8 +13359,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 3450,
-      "transfers_out_event": 3201
+      "transfers_in_event": 3453,
+      "transfers_out_event": 3205
     },
     {
       "id": 307,
@@ -13428,7 +13428,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Knee injury - Unknown return date",
       "transfers_in_event": 13,
-      "transfers_out_event": 1785
+      "transfers_out_event": 1787
     },
     {
       "id": 309,
@@ -13462,7 +13462,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 49,
-      "transfers_out_event": 144
+      "transfers_out_event": 145
     },
     {
       "id": 310,
@@ -13598,7 +13598,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 66,
-      "transfers_out_event": 438
+      "transfers_out_event": 440
     },
     {
       "id": 314,
@@ -13666,7 +13666,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 65,
-      "transfers_out_event": 286
+      "transfers_out_event": 287
     },
     {
       "id": 316,
@@ -13700,7 +13700,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 569,
-      "transfers_out_event": 10176
+      "transfers_out_event": 10193
     },
     {
       "id": 317,
@@ -13768,7 +13768,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 12,
-      "transfers_out_event": 71
+      "transfers_out_event": 72
     },
     {
       "id": 319,
@@ -13835,8 +13835,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 344,
-      "transfers_out_event": 1883
+      "transfers_in_event": 345,
+      "transfers_out_event": 1885
     },
     {
       "id": 321,
@@ -13870,7 +13870,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 2078,
-      "transfers_out_event": 7442
+      "transfers_out_event": 7446
     },
     {
       "id": 322,
@@ -13937,8 +13937,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2059,
-      "transfers_out_event": 2433
+      "transfers_in_event": 2061,
+      "transfers_out_event": 2438
     },
     {
       "id": 324,
@@ -14040,7 +14040,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 35,
-      "transfers_out_event": 426
+      "transfers_out_event": 427
     },
     {
       "id": 564,
@@ -14073,8 +14073,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 396,
-      "transfers_out_event": 572
+      "transfers_in_event": 397,
+      "transfers_out_event": 573
     },
     {
       "id": 571,
@@ -14108,7 +14108,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 134,
-      "transfers_out_event": 448
+      "transfers_out_event": 450
     },
     {
       "id": 591,
@@ -14141,8 +14141,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 769,
-      "transfers_out_event": 11218
+      "transfers_in_event": 770,
+      "transfers_out_event": 11236
     },
     {
       "id": 592,
@@ -14176,7 +14176,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 213,
-      "transfers_out_event": 2860
+      "transfers_out_event": 2863
     },
     {
       "id": 602,
@@ -14244,7 +14244,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Hamstring injury - Unknown return date",
       "transfers_in_event": 27,
-      "transfers_out_event": 450
+      "transfers_out_event": 451
     },
     {
       "id": 640,
@@ -14311,7 +14311,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2543,
+      "transfers_in_event": 2552,
       "transfers_out_event": 1586
     },
     {
@@ -14379,8 +14379,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 506,
-      "transfers_out_event": 1224
+      "transfers_in_event": 507,
+      "transfers_out_event": 1227
     },
     {
       "id": 329,
@@ -14414,7 +14414,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 301,
-      "transfers_out_event": 651
+      "transfers_out_event": 652
     },
     {
       "id": 330,
@@ -14447,8 +14447,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 50846,
-      "transfers_out_event": 11121
+      "transfers_in_event": 50914,
+      "transfers_out_event": 11136
     },
     {
       "id": 331,
@@ -14481,8 +14481,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Knock - 75% chance of playing",
-      "transfers_in_event": 6751,
-      "transfers_out_event": 607
+      "transfers_in_event": 6753,
+      "transfers_out_event": 611
     },
     {
       "id": 332,
@@ -14515,8 +14515,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Knock - 75% chance of playing",
-      "transfers_in_event": 18990,
-      "transfers_out_event": 6538
+      "transfers_in_event": 18992,
+      "transfers_out_event": 6573
     },
     {
       "id": 333,
@@ -14583,8 +14583,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 194862,
-      "transfers_out_event": 4648
+      "transfers_in_event": 195033,
+      "transfers_out_event": 4658
     },
     {
       "id": 335,
@@ -14617,7 +14617,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 522,
+      "transfers_in_event": 524,
       "transfers_out_event": 3232
     },
     {
@@ -14652,7 +14652,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Thigh injury - Expected back 1 Jan",
       "transfers_in_event": 92,
-      "transfers_out_event": 51469
+      "transfers_out_event": 51508
     },
     {
       "id": 337,
@@ -14686,7 +14686,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Foot injury - Unknown return date",
       "transfers_in_event": 8,
-      "transfers_out_event": 1399
+      "transfers_out_event": 1400
     },
     {
       "id": 338,
@@ -14719,8 +14719,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5760,
-      "transfers_out_event": 2162
+      "transfers_in_event": 5771,
+      "transfers_out_event": 2170
     },
     {
       "id": 339,
@@ -14753,8 +14753,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5762,
-      "transfers_out_event": 2134
+      "transfers_in_event": 5771,
+      "transfers_out_event": 2136
     },
     {
       "id": 341,
@@ -14923,8 +14923,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1159,
-      "transfers_out_event": 1045
+      "transfers_in_event": 1161,
+      "transfers_out_event": 1046
     },
     {
       "id": 346,
@@ -14957,8 +14957,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Knock - 75% chance of playing",
-      "transfers_in_event": 221056,
-      "transfers_out_event": 59173
+      "transfers_in_event": 221121,
+      "transfers_out_event": 59384
     },
     {
       "id": 347,
@@ -14991,8 +14991,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 810,
-      "transfers_out_event": 799
+      "transfers_in_event": 814,
+      "transfers_out_event": 800
     },
     {
       "id": 348,
@@ -15093,8 +15093,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 69232,
-      "transfers_out_event": 6296
+      "transfers_in_event": 69305,
+      "transfers_out_event": 6301
     },
     {
       "id": 598,
@@ -15127,8 +15127,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 16185,
-      "transfers_out_event": 1055
+      "transfers_in_event": 16223,
+      "transfers_out_event": 1056
     },
     {
       "id": 603,
@@ -15365,8 +15365,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 5532,
-      "transfers_out_event": 9459
+      "transfers_in_event": 5536,
+      "transfers_out_event": 9475
     },
     {
       "id": 351,
@@ -15434,7 +15434,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 237,
-      "transfers_out_event": 1320
+      "transfers_out_event": 1322
     },
     {
       "id": 353,
@@ -15502,7 +15502,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Knee injury - Unknown return date",
       "transfers_in_event": 55,
-      "transfers_out_event": 68
+      "transfers_out_event": 70
     },
     {
       "id": 355,
@@ -15570,7 +15570,7 @@
       "chance_of_playing_next_round": 50,
       "news": "Knee injury - 50% chance of playing",
       "transfers_in_event": 657,
-      "transfers_out_event": 138782
+      "transfers_out_event": 138888
     },
     {
       "id": 357,
@@ -15637,8 +15637,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1625,
-      "transfers_out_event": 2732
+      "transfers_in_event": 1627,
+      "transfers_out_event": 2737
     },
     {
       "id": 359,
@@ -15773,8 +15773,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 47657,
-      "transfers_out_event": 9665
+      "transfers_in_event": 47701,
+      "transfers_out_event": 9687
     },
     {
       "id": 363,
@@ -15909,8 +15909,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 130789,
-      "transfers_out_event": 65364
+      "transfers_in_event": 130880,
+      "transfers_out_event": 65433
     },
     {
       "id": 367,
@@ -15943,8 +15943,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3314,
-      "transfers_out_event": 6543
+      "transfers_in_event": 3318,
+      "transfers_out_event": 6554
     },
     {
       "id": 368,
@@ -15977,8 +15977,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 17152,
-      "transfers_out_event": 64075
+      "transfers_in_event": 17161,
+      "transfers_out_event": 64126
     },
     {
       "id": 369,
@@ -16011,8 +16011,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2263,
-      "transfers_out_event": 8711
+      "transfers_in_event": 2265,
+      "transfers_out_event": 8715
     },
     {
       "id": 370,
@@ -16080,7 +16080,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Foot injury - Unknown return date",
       "transfers_in_event": 18,
-      "transfers_out_event": 1073
+      "transfers_out_event": 1074
     },
     {
       "id": 372,
@@ -16113,8 +16113,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1316,
-      "transfers_out_event": 3292
+      "transfers_in_event": 1317,
+      "transfers_out_event": 3293
     },
     {
       "id": 373,
@@ -16215,7 +16215,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1237,
+      "transfers_in_event": 1243,
       "transfers_out_event": 313
     },
     {
@@ -16283,8 +16283,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1974,
-      "transfers_out_event": 1850
+      "transfers_in_event": 1978,
+      "transfers_out_event": 1851
     },
     {
       "id": 378,
@@ -16318,7 +16318,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 96,
-      "transfers_out_event": 394
+      "transfers_out_event": 395
     },
     {
       "id": 379,
@@ -16351,8 +16351,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 14671,
-      "transfers_out_event": 282202
+      "transfers_in_event": 14691,
+      "transfers_out_event": 282417
     },
     {
       "id": 380,
@@ -16453,7 +16453,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 312,
+      "transfers_in_event": 313,
       "transfers_out_event": 558
     },
     {
@@ -16521,8 +16521,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 25605,
-      "transfers_out_event": 7872
+      "transfers_in_event": 25625,
+      "transfers_out_event": 7881
     },
     {
       "id": 627,
@@ -16555,8 +16555,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 4178,
-      "transfers_out_event": 21286
+      "transfers_in_event": 4180,
+      "transfers_out_event": 21301
     },
     {
       "id": 678,
@@ -16657,8 +16657,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 20210,
-      "transfers_out_event": 12466
+      "transfers_in_event": 20223,
+      "transfers_out_event": 12479
     },
     {
       "id": 237,
@@ -16691,8 +16691,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 15800,
-      "transfers_out_event": 7744
+      "transfers_in_event": 15810,
+      "transfers_out_event": 7749
     },
     {
       "id": 384,
@@ -16725,8 +16725,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 7177,
-      "transfers_out_event": 12913
+      "transfers_in_event": 7196,
+      "transfers_out_event": 12920
     },
     {
       "id": 386,
@@ -16793,8 +16793,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 7000,
-      "transfers_out_event": 16434
+      "transfers_in_event": 7003,
+      "transfers_out_event": 16442
     },
     {
       "id": 388,
@@ -16827,8 +16827,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 13302,
-      "transfers_out_event": 23168
+      "transfers_in_event": 13315,
+      "transfers_out_event": 23188
     },
     {
       "id": 389,
@@ -16861,8 +16861,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 922,
-      "transfers_out_event": 2249
+      "transfers_in_event": 924,
+      "transfers_out_event": 2251
     },
     {
       "id": 390,
@@ -16895,8 +16895,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1804,
-      "transfers_out_event": 4709
+      "transfers_in_event": 1807,
+      "transfers_out_event": 4712
     },
     {
       "id": 391,
@@ -16929,8 +16929,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 31653,
-      "transfers_out_event": 27018
+      "transfers_in_event": 31709,
+      "transfers_out_event": 27042
     },
     {
       "id": 392,
@@ -16997,8 +16997,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2515,
-      "transfers_out_event": 1713
+      "transfers_in_event": 2518,
+      "transfers_out_event": 1716
     },
     {
       "id": 394,
@@ -17065,8 +17065,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 138,
-      "transfers_out_event": 285
+      "transfers_in_event": 139,
+      "transfers_out_event": 286
     },
     {
       "id": 396,
@@ -17133,8 +17133,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 10429,
-      "transfers_out_event": 8363
+      "transfers_in_event": 10441,
+      "transfers_out_event": 8376
     },
     {
       "id": 398,
@@ -17168,7 +17168,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 370,
-      "transfers_out_event": 5011
+      "transfers_out_event": 5014
     },
     {
       "id": 399,
@@ -17201,8 +17201,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 9091,
-      "transfers_out_event": 128256
+      "transfers_in_event": 9103,
+      "transfers_out_event": 128332
     },
     {
       "id": 400,
@@ -17235,8 +17235,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 19409,
-      "transfers_out_event": 9771
+      "transfers_in_event": 19427,
+      "transfers_out_event": 9775
     },
     {
       "id": 402,
@@ -17507,8 +17507,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 78626,
-      "transfers_out_event": 9218
+      "transfers_in_event": 78711,
+      "transfers_out_event": 9228
     },
     {
       "id": 481,
@@ -17541,8 +17541,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 20877,
-      "transfers_out_event": 3646
+      "transfers_in_event": 20890,
+      "transfers_out_event": 3654
     },
     {
       "id": 587,
@@ -17609,8 +17609,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2246,
-      "transfers_out_event": 1654
+      "transfers_in_event": 2247,
+      "transfers_out_event": 1656
     },
     {
       "id": 621,
@@ -17643,7 +17643,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 187,
+      "transfers_in_event": 188,
       "transfers_out_event": 338
     },
     {
@@ -17678,7 +17678,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 192,
-      "transfers_out_event": 470
+      "transfers_out_event": 471
     },
     {
       "id": 628,
@@ -17779,8 +17779,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 525,
-      "transfers_out_event": 2941
+      "transfers_in_event": 526,
+      "transfers_out_event": 2942
     },
     {
       "id": 131,
@@ -17915,8 +17915,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 732,
-      "transfers_out_event": 17704
+      "transfers_in_event": 734,
+      "transfers_out_event": 17718
     },
     {
       "id": 413,
@@ -17983,7 +17983,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 161,
+      "transfers_in_event": 162,
       "transfers_out_event": 160
     },
     {
@@ -18052,7 +18052,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Unspecified injury - 75% chance of playing",
       "transfers_in_event": 222,
-      "transfers_out_event": 1104
+      "transfers_out_event": 1105
     },
     {
       "id": 417,
@@ -18085,8 +18085,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 667,
-      "transfers_out_event": 2947
+      "transfers_in_event": 668,
+      "transfers_out_event": 2948
     },
     {
       "id": 418,
@@ -18119,8 +18119,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 1208,
-      "transfers_out_event": 7233
+      "transfers_in_event": 1209,
+      "transfers_out_event": 7248
     },
     {
       "id": 419,
@@ -18154,7 +18154,7 @@
       "chance_of_playing_next_round": 25,
       "news": "Unspecified injury - 25% chance of playing",
       "transfers_in_event": 18,
-      "transfers_out_event": 2228
+      "transfers_out_event": 2234
     },
     {
       "id": 420,
@@ -18188,7 +18188,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Hamstring injury - Unknown return date",
       "transfers_in_event": 42,
-      "transfers_out_event": 1364
+      "transfers_out_event": 1366
     },
     {
       "id": 421,
@@ -18222,7 +18222,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 190,
-      "transfers_out_event": 375
+      "transfers_out_event": 376
     },
     {
       "id": 422,
@@ -18289,8 +18289,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 967,
-      "transfers_out_event": 4496
+      "transfers_in_event": 969,
+      "transfers_out_event": 4502
     },
     {
       "id": 424,
@@ -18391,8 +18391,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 8848,
-      "transfers_out_event": 105625
+      "transfers_in_event": 8849,
+      "transfers_out_event": 105749
     },
     {
       "id": 427,
@@ -18425,8 +18425,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 4434,
-      "transfers_out_event": 68818
+      "transfers_in_event": 4435,
+      "transfers_out_event": 68882
     },
     {
       "id": 428,
@@ -18459,8 +18459,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Unspecified injury - 75% chance of playing",
-      "transfers_in_event": 5315,
-      "transfers_out_event": 89835
+      "transfers_in_event": 5317,
+      "transfers_out_event": 89919
     },
     {
       "id": 429,
@@ -18493,7 +18493,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2098,
+      "transfers_in_event": 2100,
       "transfers_out_event": 655
     },
     {
@@ -18528,7 +18528,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 425,
-      "transfers_out_event": 460
+      "transfers_out_event": 462
     },
     {
       "id": 431,
@@ -18596,7 +18596,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 479,
-      "transfers_out_event": 2572
+      "transfers_out_event": 2574
     },
     {
       "id": 433,
@@ -18698,7 +18698,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 358,
-      "transfers_out_event": 286
+      "transfers_out_event": 287
     },
     {
       "id": 436,
@@ -18834,7 +18834,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Shin injury - Unknown return date",
       "transfers_in_event": 62,
-      "transfers_out_event": 776
+      "transfers_out_event": 777
     },
     {
       "id": 440,
@@ -18868,7 +18868,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 768,
-      "transfers_out_event": 2119
+      "transfers_out_event": 2121
     },
     {
       "id": 441,
@@ -19105,8 +19105,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 19108,
-      "transfers_out_event": 7110
+      "transfers_in_event": 19125,
+      "transfers_out_event": 7125
     },
     {
       "id": 446,
@@ -19139,8 +19139,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 210,
-      "transfers_out_event": 554
+      "transfers_in_event": 211,
+      "transfers_out_event": 555
     },
     {
       "id": 447,
@@ -19173,7 +19173,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 554,
+      "transfers_in_event": 556,
       "transfers_out_event": 1615
     },
     {
@@ -19207,8 +19207,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 4254,
-      "transfers_out_event": 1912
+      "transfers_in_event": 4262,
+      "transfers_out_event": 1917
     },
     {
       "id": 449,
@@ -19241,8 +19241,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 56158,
-      "transfers_out_event": 32443
+      "transfers_in_event": 56200,
+      "transfers_out_event": 32488
     },
     {
       "id": 450,
@@ -19343,8 +19343,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 99268,
-      "transfers_out_event": 157263
+      "transfers_in_event": 99335,
+      "transfers_out_event": 157486
     },
     {
       "id": 454,
@@ -19378,7 +19378,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Illness - 75% chance of playing",
       "transfers_in_event": 204,
-      "transfers_out_event": 11021
+      "transfers_out_event": 11031
     },
     {
       "id": 456,
@@ -19445,8 +19445,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 2580,
-      "transfers_out_event": 387
+      "transfers_in_event": 2585,
+      "transfers_out_event": 388
     },
     {
       "id": 458,
@@ -19514,7 +19514,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 197,
-      "transfers_out_event": 187
+      "transfers_out_event": 189
     },
     {
       "id": 460,
@@ -19548,7 +19548,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Illness - 75% chance of playing",
       "transfers_in_event": 123,
-      "transfers_out_event": 5320
+      "transfers_out_event": 5325
     },
     {
       "id": 461,
@@ -19581,7 +19581,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 53,
+      "transfers_in_event": 54,
       "transfers_out_event": 141
     },
     {
@@ -19684,7 +19684,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 1234,
-      "transfers_out_event": 21072
+      "transfers_out_event": 21090
     },
     {
       "id": 465,
@@ -19717,8 +19717,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 961,
-      "transfers_out_event": 7566
+      "transfers_in_event": 964,
+      "transfers_out_event": 7576
     },
     {
       "id": 466,
@@ -19819,8 +19819,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1684,
-      "transfers_out_event": 5308
+      "transfers_in_event": 1695,
+      "transfers_out_event": 5319
     },
     {
       "id": 593,
@@ -19854,7 +19854,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 252,
-      "transfers_out_event": 3741
+      "transfers_out_event": 3745
     },
     {
       "id": 609,
@@ -19921,7 +19921,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 12298,
+      "transfers_in_event": 12310,
       "transfers_out_event": 815
     },
     {
@@ -20159,8 +20159,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 13492,
-      "transfers_out_event": 4494
+      "transfers_in_event": 13515,
+      "transfers_out_event": 4501
     },
     {
       "id": 201,
@@ -20193,8 +20193,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1778,
-      "transfers_out_event": 7476
+      "transfers_in_event": 1780,
+      "transfers_out_event": 7485
     },
     {
       "id": 467,
@@ -20228,7 +20228,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 584,
-      "transfers_out_event": 2582
+      "transfers_out_event": 2584
     },
     {
       "id": 468,
@@ -20295,8 +20295,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2266,
-      "transfers_out_event": 10887
+      "transfers_in_event": 2270,
+      "transfers_out_event": 10895
     },
     {
       "id": 470,
@@ -20398,7 +20398,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Suspended until 27 Dec",
       "transfers_in_event": 940,
-      "transfers_out_event": 30486
+      "transfers_out_event": 30514
     },
     {
       "id": 473,
@@ -20431,8 +20431,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 401,
-      "transfers_out_event": 3197
+      "transfers_in_event": 403,
+      "transfers_out_event": 3199
     },
     {
       "id": 474,
@@ -20465,8 +20465,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 836,
-      "transfers_out_event": 1085
+      "transfers_in_event": 837,
+      "transfers_out_event": 1087
     },
     {
       "id": 475,
@@ -20669,8 +20669,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 33488,
-      "transfers_out_event": 64405
+      "transfers_in_event": 33505,
+      "transfers_out_event": 64463
     },
     {
       "id": 482,
@@ -20703,7 +20703,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 135,
+      "transfers_in_event": 136,
       "transfers_out_event": 177
     },
     {
@@ -20737,8 +20737,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2056,
-      "transfers_out_event": 657
+      "transfers_in_event": 2058,
+      "transfers_out_event": 658
     },
     {
       "id": 484,
@@ -20840,7 +20840,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Hamstring injury - Expected back 2 Jan",
       "transfers_in_event": 11,
-      "transfers_out_event": 474
+      "transfers_out_event": 475
     },
     {
       "id": 487,
@@ -20908,7 +20908,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 268,
-      "transfers_out_event": 540
+      "transfers_out_event": 541
     },
     {
       "id": 489,
@@ -20941,8 +20941,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 2817,
-      "transfers_out_event": 2626
+      "transfers_in_event": 2819,
+      "transfers_out_event": 2627
     },
     {
       "id": 490,
@@ -20975,8 +20975,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 542,
-      "transfers_out_event": 1314
+      "transfers_in_event": 543,
+      "transfers_out_event": 1315
     },
     {
       "id": 491,
@@ -21010,7 +21010,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Illness - 75% chance of playing",
       "transfers_in_event": 122,
-      "transfers_out_event": 4791
+      "transfers_out_event": 4795
     },
     {
       "id": 493,
@@ -21112,7 +21112,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 688,
-      "transfers_out_event": 1001
+      "transfers_out_event": 1003
     },
     {
       "id": 590,
@@ -21213,8 +21213,8 @@
       "status": "d",
       "chance_of_playing_next_round": 75,
       "news": "Illness - 75% chance of playing",
-      "transfers_in_event": 11860,
-      "transfers_out_event": 257070
+      "transfers_in_event": 11864,
+      "transfers_out_event": 257460
     },
     {
       "id": 147,
@@ -21281,8 +21281,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 824,
-      "transfers_out_event": 11425
+      "transfers_in_event": 825,
+      "transfers_out_event": 11436
     },
     {
       "id": 403,
@@ -21350,7 +21350,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Unspecified injury - 75% chance of playing",
       "transfers_in_event": 864,
-      "transfers_out_event": 9379
+      "transfers_out_event": 9392
     },
     {
       "id": 494,
@@ -21451,8 +21451,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 9006,
-      "transfers_out_event": 49694
+      "transfers_in_event": 9013,
+      "transfers_out_event": 49766
     },
     {
       "id": 497,
@@ -21485,8 +21485,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 13307,
-      "transfers_out_event": 26681
+      "transfers_in_event": 13318,
+      "transfers_out_event": 26700
     },
     {
       "id": 498,
@@ -21519,8 +21519,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 787,
-      "transfers_out_event": 4883
+      "transfers_in_event": 788,
+      "transfers_out_event": 4888
     },
     {
       "id": 499,
@@ -21553,8 +21553,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 5287,
-      "transfers_out_event": 14953
+      "transfers_in_event": 5292,
+      "transfers_out_event": 14972
     },
     {
       "id": 500,
@@ -21621,8 +21621,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 9305,
-      "transfers_out_event": 11666
+      "transfers_in_event": 9317,
+      "transfers_out_event": 11679
     },
     {
       "id": 503,
@@ -21655,8 +21655,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 5071,
-      "transfers_out_event": 11569
+      "transfers_in_event": 5073,
+      "transfers_out_event": 11574
     },
     {
       "id": 505,
@@ -21724,7 +21724,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 119,
-      "transfers_out_event": 437
+      "transfers_out_event": 438
     },
     {
       "id": 507,
@@ -21792,7 +21792,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 227,
-      "transfers_out_event": 1931
+      "transfers_out_event": 1935
     },
     {
       "id": 509,
@@ -21859,7 +21859,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 169,
+      "transfers_in_event": 170,
       "transfers_out_event": 128
     },
     {
@@ -21927,8 +21927,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3806,
-      "transfers_out_event": 20859
+      "transfers_in_event": 3807,
+      "transfers_out_event": 20892
     },
     {
       "id": 513,
@@ -22029,8 +22029,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 3854,
-      "transfers_out_event": 15219
+      "transfers_in_event": 3857,
+      "transfers_out_event": 15229
     },
     {
       "id": 516,
@@ -22166,7 +22166,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 121,
-      "transfers_out_event": 295
+      "transfers_out_event": 296
     },
     {
       "id": 520,
@@ -22199,7 +22199,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 69,
+      "transfers_in_event": 70,
       "transfers_out_event": 108
     },
     {
@@ -22268,7 +22268,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 214,
-      "transfers_out_event": 672
+      "transfers_out_event": 675
     },
     {
       "id": 523,
@@ -22336,7 +22336,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 175,
-      "transfers_out_event": 1435
+      "transfers_out_event": 1437
     },
     {
       "id": 525,
@@ -22370,7 +22370,7 @@
       "chance_of_playing_next_round": null,
       "news": "",
       "transfers_in_event": 162,
-      "transfers_out_event": 2288
+      "transfers_out_event": 2291
     },
     {
       "id": 526,
@@ -22403,8 +22403,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 1303,
-      "transfers_out_event": 8305
+      "transfers_in_event": 1306,
+      "transfers_out_event": 8315
     },
     {
       "id": 527,
@@ -22438,7 +22438,7 @@
       "chance_of_playing_next_round": 0,
       "news": "not included in squad.",
       "transfers_in_event": 0,
-      "transfers_out_event": 238
+      "transfers_out_event": 239
     },
     {
       "id": 528,
@@ -22539,8 +22539,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 4584,
-      "transfers_out_event": 4286
+      "transfers_in_event": 4586,
+      "transfers_out_event": 4288
     },
     {
       "id": 671,
@@ -22607,7 +22607,7 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 668,
+      "transfers_in_event": 670,
       "transfers_out_event": 259
     },
     {
@@ -22641,8 +22641,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 3313,
-      "transfers_out_event": 4520
+      "transfers_in_event": 3318,
+      "transfers_out_event": 4524
     },
     {
       "id": 530,
@@ -22744,7 +22744,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Hamstring injury - Expected back 2 Jan",
       "transfers_in_event": 18,
-      "transfers_out_event": 1475
+      "transfers_out_event": 1477
     },
     {
       "id": 533,
@@ -22777,8 +22777,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 6228,
-      "transfers_out_event": 2580
+      "transfers_in_event": 6236,
+      "transfers_out_event": 2583
     },
     {
       "id": 534,
@@ -22811,8 +22811,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 21153,
-      "transfers_out_event": 2864
+      "transfers_in_event": 21167,
+      "transfers_out_event": 2871
     },
     {
       "id": 535,
@@ -22846,7 +22846,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Illness - 75% chance of playing",
       "transfers_in_event": 7,
-      "transfers_out_event": 366
+      "transfers_out_event": 367
     },
     {
       "id": 536,
@@ -22879,8 +22879,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 540,
-      "transfers_out_event": 424
+      "transfers_in_event": 541,
+      "transfers_out_event": 425
     },
     {
       "id": 537,
@@ -22981,8 +22981,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 24443,
-      "transfers_out_event": 2750
+      "transfers_in_event": 24468,
+      "transfers_out_event": 2752
     },
     {
       "id": 540,
@@ -23050,7 +23050,7 @@
       "chance_of_playing_next_round": 100,
       "news": "",
       "transfers_in_event": 70,
-      "transfers_out_event": 273
+      "transfers_out_event": 274
     },
     {
       "id": 542,
@@ -23084,7 +23084,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Knee injury - Unknown return date",
       "transfers_in_event": 46,
-      "transfers_out_event": 13698
+      "transfers_out_event": 13718
     },
     {
       "id": 543,
@@ -23152,7 +23152,7 @@
       "chance_of_playing_next_round": 0,
       "news": "Calf injury - Unknown return date",
       "transfers_in_event": 26,
-      "transfers_out_event": 5097
+      "transfers_out_event": 5101
     },
     {
       "id": 545,
@@ -23288,7 +23288,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Unspecified injury - 75% chance of playing",
       "transfers_in_event": 224,
-      "transfers_out_event": 107
+      "transfers_out_event": 108
     },
     {
       "id": 549,
@@ -23389,7 +23389,7 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 111,
+      "transfers_in_event": 112,
       "transfers_out_event": 176
     },
     {
@@ -23423,8 +23423,8 @@
       "status": "a",
       "chance_of_playing_next_round": 100,
       "news": "",
-      "transfers_in_event": 4749,
-      "transfers_out_event": 5405
+      "transfers_in_event": 4759,
+      "transfers_out_event": 5406
     },
     {
       "id": 553,
@@ -23458,7 +23458,7 @@
       "chance_of_playing_next_round": 75,
       "news": "Hamstring injury - 75% chance of playing",
       "transfers_in_event": 2208,
-      "transfers_out_event": 3348
+      "transfers_out_event": 3349
     },
     {
       "id": 612,
@@ -23525,8 +23525,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 3211,
-      "transfers_out_event": 739
+      "transfers_in_event": 3213,
+      "transfers_out_event": 740
     },
     {
       "id": 646,
@@ -23593,8 +23593,8 @@
       "status": "a",
       "chance_of_playing_next_round": null,
       "news": "",
-      "transfers_in_event": 900,
-      "transfers_out_event": 2036
+      "transfers_in_event": 902,
+      "transfers_out_event": 2039
     },
     {
       "id": 668,

@@ -321,59 +321,162 @@ function getOwnershipZone(own) {
   return 'chalk';
 }
 
+export const DEFAULT_OPPONENT_CALIBRATION = {
+  version: '3.1',
+  shrinkK: 8.0,
+  temperature: 1.0,
+  zeroOwnPenalty: 0.62,
+  subBoost: 0.55,
+  chalkPow: 0.75,
+  zoneSmooth: 2.2,
+  fdrGain: 0.08,
+  logOwnGain: 0.08,
+  formGain: 0.08,
+  perOpponentTemp: {},
+};
+
+const ZONE_ZH = {
+  ultraCold: '极寒<1%',
+  low: '低温1–3.5%',
+  mid: '中温3.5–15%',
+  chalk: '大热门≥15%',
+};
+
+const POS_ZH = { GKP: '门将', DEF: '后卫', MID: '中场', FWD: '前锋' };
+
+function buildOppPickReasons(c, opp, zPref, pPref, hRank) {
+  const reasons = [];
+  const z = getOwnershipZone(c.ownership);
+  if (z === 'chalk' && c.ownership >= 20) {
+    reasons.push(`高热置顶(${c.ownership}%)`);
+  } else if (zPref[z] >= 0.32) {
+    reasons.push(`契合${ZONE_ZH[z]}偏好(${Math.round(zPref[z] * 100)}%)`);
+  }
+  if ((pPref[c.pos] || 0) >= 0.36) {
+    reasons.push(`命中${POS_ZH[c.pos]}癖好(${Math.round(pPref[c.pos] * 100)}%)`);
+  }
+  if (hRank && hRank <= 2) {
+    reasons.push('显眼冷门踩踏点');
+  } else if (c.availability.startProb >= 0.72) {
+    reasons.push('铁打主力');
+  } else if ((c.pos === 'MID' || c.pos === 'FWD') && c.minutes >= 150 && c.availability.subProb >= 0.2) {
+    reasons.push('1.5x 替补奇兵');
+  }
+  if (c.form >= 4.8 && toFloat(opp.avgForm, 3.6) >= 3.9) {
+    reasons.push(`追高热手(Form ${c.form})`);
+  }
+  return reasons.slice(0, 3);
+}
+
 /**
- * v2.0 双峰心理 + 对手画像异质性选人概率模拟器
+ * v3.0 第一步立足点：按每位对手独立风格预测其单场 Top-3 选人及精确概率分布
  *
- * 结合 GW15 全站 362 条真实选人样本揭示的三大规律：
- *   1) 双峰效应：约 20% 玩家直选 >15% 大热门，约 48% 极客玩家滑到底部扎堆 0.1%–1.0% 显眼冷门首发，反而在 2.5%–15% 形成低密度真空区；
- *   2) 对手画像先验（贝叶斯快速推断）：哪怕只有 1–2 周（10–20 次选人）样本，也能把每位同组对手的位置癖好（如 90% 中场控）、
- *      热门区间偏好（追热 vs 极寒抄底）和追高倾向（高 Form vs 低 Form）投射到单场每个候选人上；
- *   3) 异质性存活率与精确撞车池：直接按本联赛 M 名对手各自的选人分布 P_m(i) 连乘得到 S_i = ∏(1 - P_m(i)) 与撞车池期望！
+ * 输出：
+ *   1) opponentForecasts: 每位具名对手的 Top-3 预测（含绝对概率 probPct 与 Top-3 内部相对概率 top3SharePct）、
+ *      Top-3 总覆盖率、长尾概率及用于赛后精确计算 Brier/NLL 的紧凑分布摘要；
+ *   2) candidates: 严格由上述所有对手预测概率矩阵 P_m(i) 精确推导出的独选存活率 S_i = ∏(1 - P_m(i))、
+ *      多人撞车率 P(C_i >= 2)、预期对手数 ΣP_m(i) 与 Top-3 被点名次数 top3Mentions；
+ *   3) forecastRadar: 本场对手预测共识雷达（最多对手 Top-3 扎堆撞车点 vs 0 对手点名真空安全区）。
  */
-function computeOpponentAwareCrowdStats(candidates, opponentProfiles = [], targetOpponentCount = 7) {
-  // Identify "Hipster Magnets" inside the <1.5% ownership bucket (top 3 most salient cheap starters per fixture)
-  const ultraColdStarters = [...candidates]
-    .filter(c => c.ownership <= 1.5 && c.availability.health > 0.4 && c.availability.startProb >= 0.45)
-    .sort((a, b) => (b.form * 1.4 + b.ppg + b.availability.startProb * 2) - (a.form * 1.4 + a.ppg + a.availability.startProb * 2));
-  const hipsterMagnetRank = new Map(ultraColdStarters.slice(0, 4).map((c, idx) => [c.id, idx + 1]));
+export function forecastOpponentsForFixture(
+  candidates,
+  opponentProfiles = [],
+  targetOpponentCount = 11,
+  calibration = null
+) {
+  const cal = {
+    ...DEFAULT_OPPONENT_CALIBRATION,
+    ...(calibration || {}),
+    perOpponentTemp: {
+      ...DEFAULT_OPPONENT_CALIBRATION.perOpponentTemp,
+      ...(calibration?.perOpponentTemp || {}),
+    },
+  };
+
+  // Identify "Hipster Magnets" STRICTLY inside ultraCold (<1.0%) — prevents 1.0–1.5% low-zone players from double-dipping!
+  const ultraColdActive = [...candidates]
+    .filter(
+      c =>
+        c.ownership < 1.0 &&
+        c.availability.health > 0.4 &&
+        (c.availability.startProb >= 0.30 || c.minutes >= 250)
+    )
+    .sort(
+      (a, b) =>
+        b.ownership * 5.0 +
+        b.form * 1.1 +
+        b.ppg * 0.9 +
+        b.availability.startProb * 1.8 -
+        (a.ownership * 5.0 + a.form * 1.1 + a.ppg * 0.9 + a.availability.startProb * 1.8)
+    );
+  const hipsterMagnetRank = new Map(ultraColdActive.slice(0, 5).map((c, idx) => [c.id, idx + 1]));
 
   // Default calibrated Chosen 1 community prior (fitted on GW15 N=362 empirical picks)
   const COMMUNITY_PRIOR = {
+    memberId: null,
     name: '社区平均玩家',
+    isVirtual: true,
+    styleTag: '社区双峰先验',
+    posTag: '均衡',
     zoneShares: { ultraCold: 0.44, low: 0.21, mid: 0.21, chalk: 0.14 },
-    posShares: { GKP: 0.08, DEF: 0.26, MID: 0.49, FWD: 0.17 },
+    posShares: { GKP: 8, DEF: 26, MID: 49, FWD: 17 },
     avgForm: 3.6,
+    avgLogOwn: Math.log(2.0),
+    stdLogOwn: 1.55,
     sampleWeight: 0.0,
+    picksCount: 0,
   };
 
-  // Build M simulated opponent kernels for this specific league
+  // Include ALL named opponents in the active league first (sampled first, then unsampled with prior), then pad virtual slots if K > roster
   const activeOpps = [];
-  const knownInLeague = (opponentProfiles || []).filter(p => p.isInActiveLeague && p.hasSamples);
-  for (const kp of knownInLeague.slice(0, targetOpponentCount)) {
-    // Bayesian shrinkage: 10 picks = 55% individual trait + 45% community prior; 30+ picks = 80% individual!
-    const sw = clip((kp.picksCount || 10) / ((kp.picksCount || 10) + 8), 0.35, 0.85);
+  const inLeagueNamed = (opponentProfiles || [])
+    .filter(p => p.isInActiveLeague)
+    .sort((a, b) => Number(Boolean(b.hasSamples)) - Number(Boolean(a.hasSamples)) || (b.picksCount || 0) - (a.picksCount || 0));
+
+  for (const kp of inLeagueNamed.slice(0, targetOpponentCount)) {
+    const picksN = kp.hasSamples ? kp.picksCount || 10 : 0;
+    const sw = picksN > 0 ? clip(picksN / (picksN + cal.shrinkK), 0.30, 0.88) : 0.0;
     activeOpps.push({
+      memberId: kp.memberId || null,
       name: kp.name,
+      isVirtual: false,
+      hasSamples: Boolean(kp.hasSamples),
+      styleTag: kp.styleTag || '待建档',
+      posTag: kp.posTag || '均衡',
       zoneShares: kp.zoneShares || COMMUNITY_PRIOR.zoneShares,
       posShares: kp.posBreakdownPct || COMMUNITY_PRIOR.posShares,
-      avgForm: kp.pastScoreStats?.avgForm ?? 3.6,
-      sampleWeight: sw,
+      avgForm: kp.pastScoreStats?.avgForm ?? COMMUNITY_PRIOR.avgForm,
+      avgLogOwn: kp.avgLogOwn ?? COMMUNITY_PRIOR.avgLogOwn,
+      stdLogOwn: kp.stdLogOwn ?? COMMUNITY_PRIOR.stdLogOwn,
+      sampleWeight: Number(sw.toFixed(3)),
+      picksCount: picksN,
     });
   }
   while (activeOpps.length < targetOpponentCount) {
-    activeOpps.push({ ...COMMUNITY_PRIOR, name: `未知对手#${activeOpps.length + 1}` });
+    activeOpps.push({
+      ...COMMUNITY_PRIOR,
+      name: `未知对手#${activeOpps.length + 1}`,
+      isVirtual: true,
+      hasSamples: false,
+    });
   }
 
   // Count playable candidates per zone in this match to convert zone preference into per-candidate density
   const zoneCounts = { ultraCold: 1, low: 1, mid: 1, chalk: 1 };
+  let activeCandidateCount = 0;
   for (const c of candidates) {
-    if (c.availability.health > 0.2 && (c.availability.startProb >= 0.2 || c.minutes >= 60)) {
+    const playable = c.availability.health > 0.2 && (c.availability.startProb >= 0.15 || c.minutes >= 45 || c.ownership >= 0.2);
+    if (playable) {
+      activeCandidateCount++;
       zoneCounts[getOwnershipZone(c.ownership)]++;
     }
   }
 
-  // Matrix: oppProbs[m][candIdx]
-  const oppProbs = activeOpps.map(opp => {
+  const oppProbs = [];
+  const opponentForecasts = [];
+  const top3HitMap = new Map(); // playerId -> [{ name, rank, probPct }]
+
+  for (const opp of activeOpps) {
     const sw = opp.sampleWeight;
     const zPref = {
       ultraCold: sw * toFloat(opp.zoneShares?.ultraCold, 0.44) + (1 - sw) * COMMUNITY_PRIOR.zoneShares.ultraCold,
@@ -382,53 +485,157 @@ function computeOpponentAwareCrowdStats(candidates, opponentProfiles = [], targe
       chalk: sw * toFloat(opp.zoneShares?.chalk, 0.14) + (1 - sw) * COMMUNITY_PRIOR.zoneShares.chalk,
     };
     const pPref = {
-      GKP: sw * (toFloat(opp.posShares?.GKP, 8) / 100) + (1 - sw) * COMMUNITY_PRIOR.posShares.GKP,
-      DEF: sw * (toFloat(opp.posShares?.DEF, 26) / 100) + (1 - sw) * COMMUNITY_PRIOR.posShares.DEF,
-      MID: sw * (toFloat(opp.posShares?.MID, 49) / 100) + (1 - sw) * COMMUNITY_PRIOR.posShares.MID,
-      FWD: sw * (toFloat(opp.posShares?.FWD, 17) / 100) + (1 - sw) * COMMUNITY_PRIOR.posShares.FWD,
+      GKP: sw * (toFloat(opp.posShares?.GKP, 8) / 100) + (1 - sw) * 0.08,
+      DEF: sw * (toFloat(opp.posShares?.DEF, 26) / 100) + (1 - sw) * 0.26,
+      MID: sw * (toFloat(opp.posShares?.MID, 49) / 100) + (1 - sw) * 0.49,
+      FWD: sw * (toFloat(opp.posShares?.FWD, 17) / 100) + (1 - sw) * 0.17,
     };
-    // Form chasing slope: positive if opponent chases high form (>=4.2), flat/slight inverse if bottom-fisher (<=2.6)
-    const formSlope = clip((toFloat(opp.avgForm, 3.6) - 3.2) * 0.08, -0.05, 0.18);
+    const formSlope = clip((toFloat(opp.avgForm, 3.6) - 3.1) * cal.formGain, -0.06, 0.22);
+    const targetLogOwn = sw * toFloat(opp.avgLogOwn, Math.log(2.0)) + (1 - sw) * Math.log(2.0);
+    const logOwnStd = Math.max(1.0, toFloat(opp.stdLogOwn, 1.55));
+    const oppKey = opp.memberId ? `id:${opp.memberId}` : `name:${opp.name}`;
+    const effTemp = clip(
+      toFloat(cal.perOpponentTemp?.[oppKey] ?? cal.perOpponentTemp?.[opp.name], cal.temperature),
+      0.75,
+      1.35
+    );
 
-    const rawW = candidates.map(c => {
-      if (c.availability.health <= 0.03) return 0.00005;
-      // Healthy rotation players get a small floor; completely unplayed 0-min 0.0% academy reserves get tiny tail only
-      const isActiveSquad = c.minutes > 0 || c.ownership >= 0.2 || c.form > 0 || c.availability.startProb >= 0.12;
-      const playBase = isActiveSquad
-        ? c.availability.health * (0.04 + 0.84 * c.availability.startProb + 0.36 * c.availability.subProb)
-        : c.availability.health * 0.003;
+    // Two-Stage Hierarchical Zone-Normalized Choice Model:
+    //   Stage 1: Opponent chooses ownership zone z with probability proportional to zPref[z] * avail(z)
+    //   Stage 2: Within zone z, opponent chooses player i proportional to position/starter/salience/form
+    //   => Strictly preserves each opponent's true zone habit without distorting 1–3.5% vs <1% or >15% chalk!
+    const byZone = { ultraCold: [], low: [], mid: [], chalk: [] };
+    for (let idx = 0; idx < candidates.length; idx++) {
+      const c = candidates[idx];
       const zone = getOwnershipZone(c.ownership);
-      const zoneDensity = Math.max(0.02, zPref[zone]) / Math.pow(zoneCounts[zone], 0.82);
-      // Dampen extreme 1-week position zeros with 0.35 floor so a MID-lover can still click a 50% DEF chalk star
-      const posMult = clip(pPref[c.pos] / (COMMUNITY_PRIOR.posShares[c.pos] || 0.25), 0.42, 1.85);
+      if (c.availability.health <= 0.03) {
+        byZone[zone].push({ idx, w: 0.00001 });
+        continue;
+      }
+      const isActiveSquad = c.minutes >= 45 || c.ownership >= 0.2 || c.form > 0 || c.availability.startProb >= 0.12;
+      if (!isActiveSquad) {
+        byZone[zone].push({ idx, w: c.availability.health * 0.0015 });
+        continue;
+      }
 
-      // Within-zone salience:
-      // 1) UI top-of-column high-ownership anchors attract strong top-click concentration
-      const megaStarMult = c.ownership >= 40 ? 2.45 : c.ownership >= 25 ? 1.95 : c.ownership >= 15 ? 1.50 : 1.0;
-      // 2) In ultraCold zone (<1.5%), top 1-3 obvious cheap starters are "hipster collision magnets"!
-      const hRank = hipsterMagnetRank.get(c.id);
-      const hipsterSalience = hRank === 1 ? 2.05 : hRank === 2 ? 1.60 : hRank === 3 ? 1.30 : hRank === 4 ? 1.12 : 0.80;
+      const subWeight = (c.pos === 'MID' || c.pos === 'FWD') && c.minutes >= 150 ? cal.subBoost : 0.25;
+      const playBase =
+        c.availability.health * (0.05 + 0.84 * c.availability.startProb + subWeight * c.availability.subProb);
+      const posMult = clip(pPref[c.pos] / ({ GKP: 0.08, DEF: 0.26, MID: 0.49, FWD: 0.17 }[c.pos] || 0.25), 0.38, 2.15);
 
-      const formMult = clip(1.0 + formSlope * (c.form - 3.0), 0.55, 2.1);
-      return Math.max(0.00005, playBase * zoneDensity * posMult * megaStarMult * hipsterSalience * formMult);
+      // Within-zone salience (strictly scoped to its own zone!)
+      const chalkSalience =
+        zone === 'chalk' ? Math.pow(Math.max(15.0, c.ownership) / 15.0, cal.chalkPow ?? 0.75) : 1.0;
+      const hRank = zone === 'ultraCold' ? hipsterMagnetRank.get(c.id) : null;
+      const hipsterSalience = hRank === 1 ? 1.90 : hRank === 2 ? 1.55 : hRank === 3 ? 1.25 : 0.90;
+
+      // Gentle continuous log-ownership affinity within/across zone
+      const lo = Math.log(c.ownership + 0.12);
+      const logOwnMult =
+        cal.logOwnGain > 0
+          ? clip(Math.exp(-cal.logOwnGain * Math.pow((lo - targetLogOwn) / logOwnStd, 2)), 0.60, 1.20)
+          : 1.0;
+
+      const fdrMult = Math.exp(cal.fdrGain * toFloat(c.fdrAdv, 0));
+      const formMult = clip(1.0 + formSlope * (c.form - 3.0), 0.58, 2.05);
+      const zeroOwnPen = c.ownership < 0.05 ? cal.zeroOwnPenalty : 1.0;
+
+      const score = Math.max(
+        0.00001,
+        playBase * posMult * chalkSalience * hipsterSalience * logOwnMult * fdrMult * formMult * zeroOwnPen
+      );
+      byZone[zone].push({ idx, w: Math.pow(score, effTemp) });
+    }
+
+    // Capacity-regularized Hierarchical Zone Choice:
+    //   Normalizes each zone by `0.55 * BASE_ZONE_CAPACITY[z] + 0.45 * sumW` so:
+    //   1) A sparse zone (e.g. only 1-2 players in 1–3.5%) never explodes into a fake magnet;
+    //   2) High-ownership chalk stars (e.g. 45–77% Haaland/De Cuyper) cleanly dominate per-player crowding;
+    //   3) Extreme <1% opponents still concentrate real mass inside <1% active starters!
+    const BASE_ZONE_CAPACITY = { ultraCold: 15.0, low: 5.0, mid: 4.5, chalk: 1.5 };
+    const rawProbs = new Array(candidates.length).fill(0);
+    let totalProbMass = 0;
+    for (const z of ['ultraCold', 'low', 'mid', 'chalk']) {
+      const sumW = byZone[z].reduce((s, r) => s + r.w, 0);
+      if (sumW <= 1e-6) continue;
+      const effDenom = 0.55 * BASE_ZONE_CAPACITY[z] + 0.45 * sumW;
+      const zScale = Math.max(0.005, zPref[z]) / effDenom;
+      for (const r of byZone[z]) {
+        const val = zScale * r.w;
+        rawProbs[r.idx] = val;
+        totalProbMass += val;
+      }
+    }
+    const probs = rawProbs.map(v => (totalProbMass > 0 ? v / totalProbMass : 1 / Math.max(1, candidates.length)));
+    oppProbs.push(probs);
+
+    // Extract explicit Top-3 forecast (and compact top-10 + sumProbSq for exact post-round audit)
+    const rankedIdx = probs
+      .map((p, idx) => ({ idx, p }))
+      .sort((a, b) => b.p - a.p);
+
+    const top3Raw = rankedIdx.slice(0, 3);
+    const top3Mass = top3Raw.reduce((s, r) => s + r.p, 0) || 1e-6;
+    const sumProbSq = probs.reduce((s, p) => s + p * p, 0);
+
+    const top3 = top3Raw.map((r, rankIdx) => {
+      const c = candidates[r.idx];
+      const probPct = Number((r.p * 100).toFixed(1));
+      if (!opp.isVirtual) {
+        const arr = top3HitMap.get(c.id) || [];
+        arr.push({ name: opp.name, rank: rankIdx + 1, probPct });
+        top3HitMap.set(c.id, arr);
+      }
+      return {
+        rank: rankIdx + 1,
+        playerId: c.id,
+        name: c.name,
+        teamAbbr: c.teamAbbr,
+        pos: c.pos,
+        ownership: c.ownership,
+        prob: Number(r.p.toFixed(4)),
+        probPct,
+        top3SharePct: Number(((r.p / top3Mass) * 100).toFixed(1)),
+        reasons: buildOppPickReasons(c, opp, zPref, pPref, hipsterMagnetRank.get(c.id)),
+      };
     });
 
-    const sum = rawW.reduce((a, b) => a + b, 0) || 1.0;
-    return rawW.map(w => w / sum);
-  });
+    if (!opp.isVirtual) {
+      opponentForecasts.push({
+        memberId: opp.memberId,
+        name: opp.name,
+        hasSamples: Boolean(opp.hasSamples),
+        picksCount: opp.picksCount,
+        styleTag: opp.styleTag,
+        posTag: opp.posTag,
+        sampleWeight: opp.sampleWeight,
+        calibrationTemp: Number(effTemp.toFixed(2)),
+        top3,
+        top3CoveragePct: Number((top3Mass * 100).toFixed(1)),
+        otherTailPct: Number(((1 - top3Mass) * 100).toFixed(1)),
+        top10: rankedIdx.slice(0, 10).map(r => ({
+          playerId: candidates[r.idx].id,
+          prob: Number(r.p.toFixed(4)),
+        })),
+        sumProbSq: Number(sumProbSq.toFixed(5)),
+        activeCandidateCount: Math.max(10, activeCandidateCount),
+      });
+    }
+  }
 
-  // Aggregate per-candidate heterogeneous survival, collision probability, and top-2 most likely opponents!
-  return candidates.map((c, idx) => {
+  // Stage 2 Bridge: Derive EXACT survival, collision prob, expected collider count, and Top-3 exposure from oppProbs!
+  const enrichedCandidates = candidates.map((c, idx) => {
     let pZero = 1.0;
+    let sumProb = 0.0;
     const perOpp = [];
     for (let m = 0; m < activeOpps.length; m++) {
       const pm = clip(oppProbs[m][idx], 0, 0.99);
       pZero *= 1.0 - pm;
-      if (!activeOpps[m].name.startsWith('未知对手')) {
+      sumProb += pm;
+      if (!activeOpps[m].isVirtual) {
         perOpp.push({ name: activeOpps[m].name, prob: pm });
       }
     }
-    // Probability exactly 1 opponent picks c: Σ_m [ p_m * Π_{r!=m}(1 - p_r) ]
     let pOne = 0.0;
     for (let m = 0; m < activeOpps.length; m++) {
       const pm = clip(oppProbs[m][idx], 0, 0.99);
@@ -436,28 +643,75 @@ function computeOpponentAwareCrowdStats(candidates, opponentProfiles = [], targe
       pOne += pm * prodOthers;
     }
     const pCollide = clip(1.0 - pZero - pOne, 0, 1);
-    const meanOppProb = activeOpps.length > 0 ? oppProbs.reduce((s, row) => s + row[idx], 0) / activeOpps.length : 0;
+    const meanOppProb = activeOpps.length > 0 ? sumProb / activeOpps.length : 0;
 
     perOpp.sort((a, b) => b.prob - a.prob);
     const likelyOpponents = perOpp
       .filter(x => x.prob >= 0.045)
-      .slice(0, 2)
+      .slice(0, 3)
       .map(x => `${x.name}(${Math.round(x.prob * 100)}%)`);
+
+    const top3Targets = (top3HitMap.get(c.id) || []).sort((a, b) => b.probPct - a.probPct);
 
     return {
       ...c,
       oppPickProb: Number(meanOppProb.toFixed(4)),
+      expectedOppCount: Number(sumProb.toFixed(3)),
       heteroSurvivalProb: Number(clip(pZero, 0.001, 0.999).toFixed(4)),
       oppExactlyOneProb: Number(clip(pOne, 0, 1).toFixed(4)),
       oppCollideProb: Number(pCollide.toFixed(4)),
       isHipsterMagnet: hipsterMagnetRank.has(c.id) && hipsterMagnetRank.get(c.id) <= 2,
+      top3Mentions: top3Targets.length,
+      top3TargetedBy: top3Targets.slice(0, 4).map(t => `${t.name}(#${t.rank} ${t.probPct}%)`),
       likelyOpponents,
     };
   });
+
+  // Match-level Forecast Radar: hotspots targeted by multiple opponents' Top-3 vs untouched safe starters
+  const mostTargetedPlayers = [...enrichedCandidates]
+    .filter(c => c.top3Mentions > 0 || c.oppCollideProb >= 0.08)
+    .sort((a, b) => b.oppCollideProb - a.oppCollideProb || b.top3Mentions - a.top3Mentions)
+    .slice(0, 5)
+    .map(c => ({
+      playerId: c.id,
+      name: c.name,
+      teamAbbr: c.teamAbbr,
+      pos: c.pos,
+      ownership: c.ownership,
+      top3Mentions: c.top3Mentions,
+      top3TargetedBy: c.top3TargetedBy,
+      expectedOppCount: c.expectedOppCount,
+      collideProbPct: Number((c.oppCollideProb * 100).toFixed(1)),
+    }));
+
+  const zeroTargetSafePicks = [...enrichedCandidates]
+    .filter(c => c.top3Mentions === 0 && c.availability.health > 0.7 && c.availability.startProb >= 0.65)
+    .sort((a, b) => b.heteroSurvivalProb * (b.experts90?.fpl || 3) - a.heteroSurvivalProb * (a.experts90?.fpl || 3))
+    .slice(0, 3)
+    .map(c => ({
+      playerId: c.id,
+      name: c.name,
+      teamAbbr: c.teamAbbr,
+      pos: c.pos,
+      ownership: c.ownership,
+      survivalPct: Number((c.heteroSurvivalProb * 100).toFixed(1)),
+    }));
+
+  return {
+    candidates: enrichedCandidates,
+    opponentForecasts,
+    forecastRadar: {
+      namedOpponentCount: opponentForecasts.length,
+      totalSimulatedOpponents: activeOpps.length,
+      mostTargetedPlayers,
+      zeroTargetSafePicks,
+    },
+  };
 }
 
 /**
  * 构建整轮（GW）针对特定联赛（如 南极组 12人 vs 企鹅大乱斗 15+人）的候选评分与 5 套策略推荐
+ * 立足点：先逐一预测每位对手的单场 Top-3 选人概率，再以对手预测矩阵 P 为基底求解 GW16+ 数学最优解。
  */
 export function evaluateRoundAllStrategies({
   round,
@@ -466,6 +720,7 @@ export function evaluateRoundAllStrategies({
   wsProfile,
   groupSizeK = 12,
   opponentProfiles = [],
+  opponentCalibration = null,
   customStrategy = null,
   constraints = {},
 }) {
@@ -558,6 +813,8 @@ export function evaluateRoundAllStrategies({
       const ownTeam = isHome ? homeTeam : awayTeam;
       const oppTeam = isHome ? awayTeam : homeTeam;
       const fdr = isHome ? fdrPair.homeFdr : fdrPair.awayFdr;
+      const oppFdr = isHome ? fdrPair.awayFdr : fdrPair.homeFdr;
+      const fdrAdv = oppFdr - fdr;
 
       const fplP = fplById.get(Number(sp.id)) || fplByCode.get(Number(sp.code)) || null;
       const pos = POS_MAP[sp.position] || fplP?.pos || 'MID';
@@ -720,6 +977,7 @@ export function evaluateRoundAllStrategies({
         minutes,
         starts: toFloat(fplP?.starts, 0),
         fdr,
+        fdrAdv,
         penaltiesOrder: fplP?.penalties_order ?? null,
         tacticalTag: wsPlayerMeta?.tactical_tag || null,
         primaryLane: wsPlayerMeta?.primary_lane || null,
@@ -740,7 +998,12 @@ export function evaluateRoundAllStrategies({
       });
     }
 
-    const candidates = computeOpponentAwareCrowdStats(rawCandidates, opponentProfiles, oppCount);
+    const { candidates, opponentForecasts, forecastRadar } = forecastOpponentsForFixture(
+      rawCandidates,
+      opponentProfiles,
+      oppCount,
+      opponentCalibration
+    );
 
     const topProbs = [...candidates].sort((a, b) => b.oppCollideProb - a.oppCollideProb || b.oppPickProb - a.oppPickProb);
     const maxOwnership = Math.max(0, ...candidates.map(c => c.ownership));
@@ -768,9 +1031,13 @@ export function evaluateRoundAllStrategies({
         name: p.name,
         teamAbbr: p.teamAbbr,
         ownership: p.ownership,
+        top3Mentions: p.top3Mentions,
+        top3TargetedBy: p.top3TargetedBy,
         oppPickProbPct: Number((p.oppPickProb * 100).toFixed(1)),
         collideProbPct: Number((p.oppCollideProb * 100).toFixed(0)),
       })),
+      opponentForecasts,
+      forecastRadar,
       candidates,
     });
   }
@@ -919,33 +1186,33 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
         reliabilityMult = clip(cand.availability.startProb / Math.max(0.1, strat.minStartProb), 0.25, 1.0);
       }
 
-      // Mode-specific game-theoretic tactical shaping:
+      // Mode-specific game-theoretic tactical shaping (directly coupled to Opponent Top-3 Forecasts):
       let tacticalShapeMult = 1.0;
       if (strat.modeType === 'scavenger') {
-        // 分池食腐猎手：GW16+ 全额分池下，只要本场预期全额分池 >= 4.5 分（旧规则 >= 0.85）或 A/B 类局或大乱斗 K>=14，
-        // 故意锁定极低持有率 (0.05%–2.5%) 且非网红冷门踩踏点的静默铁打首发，坚决不碰热门，全额白嫖撞车分池！
+        // 分池食腐猎手：当本场由对手预测矩阵推导出高撞车池 (expectedPoolShare >= 4.5 或 A/B 类局 或 大乱斗 K>=14) 时，
+        // 优先锁定 0 名对手 Top-3 指向、低持有且非网红踩踏点的静默铁主力，坐等对手预测撞车点互撞，全额白嫖撞车池！
         const richPoolThreshold = isGw16BarrierRule ? 4.5 : 0.85;
         const isRichPool =
           expectedPoolShare >= richPoolThreshold || fx.archetype === 'A' || fx.archetype === 'B' || K >= 14;
         if (isRichPool) {
-          if (cand.ownership <= 2.2 && !cand.isHipsterMagnet && cand.availability.startProb >= 0.65) {
-            tacticalShapeMult *= 1.32;
-          } else if (cand.ownership <= 3.8 && !cand.isHipsterMagnet && cand.availability.startProb >= 0.70) {
-            tacticalShapeMult *= 1.12;
-          } else if (cand.isHipsterMagnet) {
-            tacticalShapeMult *= 0.76;
+          if (cand.top3Mentions === 0 && cand.ownership <= 2.5 && !cand.isHipsterMagnet && cand.availability.startProb >= 0.65) {
+            tacticalShapeMult *= 1.35;
+          } else if (cand.top3Mentions === 0 && cand.ownership <= 4.0 && !cand.isHipsterMagnet && cand.availability.startProb >= 0.70) {
+            tacticalShapeMult *= 1.15;
+          } else if (cand.top3Mentions >= 2 || cand.isHipsterMagnet) {
+            tacticalShapeMult *= 0.72;
           } else if (cand.ownership >= 8.0) {
             tacticalShapeMult *= 0.46;
-          } else if (cand.ownership > 3.8) {
+          } else if (cand.ownership > 4.0) {
             tacticalShapeMult *= 0.72;
           }
         }
       } else if (strat.modeType === 'blindspot') {
-        // 次热门心理盲区狙击：奖励 2.0% - 20.0% 持有率区间的高产主力（避开 >30% 超巨和 <0.8% 极客踩踏区）
-        if (cand.ownership >= 2.0 && cand.ownership <= 20.0) {
+        // 次热门心理盲区狙击：奖励 2.0% - 20.0% 持有率区间且避开对手 Top-3 扎堆的高产主力
+        if (cand.ownership >= 2.0 && cand.ownership <= 20.0 && cand.top3Mentions <= 1) {
           tacticalShapeMult *= 1.18;
-        } else if (cand.ownership < 0.8 && cand.isHipsterMagnet) {
-          tacticalShapeMult *= 0.85;
+        } else if (cand.top3Mentions >= 3 || (cand.ownership < 0.8 && cand.isHipsterMagnet)) {
+          tacticalShapeMult *= 0.82;
         } else if (cand.ownership > 30.0) {
           tacticalShapeMult *= 0.78;
         }
@@ -976,10 +1243,11 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
         cappedIfUnique = uPay;
         flashCardProb = trueSurvival * fProb;
 
-        // GW16+ 撞选分结界（>=10 分平分）：估算若撞车时的条件总撞选人数 c_i >= 2 与结界回血期望
+        // GW16+ 撞选分结界（>=10 分平分）：直接由对手预测矩阵的精确期望人数 ΣP_m(i) 算条件撞选人数 c_i >= 2
         const pCollideSelf = Math.max(0, 1.0 - trueSurvival);
+        const exactExpOpp = cand.expectedOppCount ?? M * cand.oppPickProb;
         const condOtherPickers =
-          pCollideSelf > 1e-4 ? Math.max(1.0, (M * cand.oppPickProb) / pCollideSelf) : 1.0;
+          pCollideSelf > 1e-4 ? Math.max(1.0, exactExpOpp / pCollideSelf) : 1.0;
         const expectedTotalColliders = 1.0 + condOtherPickers;
         const condBarrierPayoff = cand._quad.reduce(
           (s, q) => s + q.w * (q.x >= 10.0 ? q.x / expectedTotalColliders : 0),
@@ -1041,6 +1309,8 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
         archetype: fx.archetype,
         archetypeLabel: fx.archetypeLabel,
         topChalkPlayers: fx.topChalkPlayers,
+        forecastRadar: fx.forecastRadar,
+        opponentForecasts: fx.opponentForecasts,
         pick: summarizeCandidate(winner),
         backup: backup ? summarizeCandidate(backup) : null,
         topCandidates: sorted.slice(0, 8).map(summarizeCandidate),
@@ -1101,8 +1371,11 @@ function summarizeCandidate(c) {
     y90: c.y90,
     expectedOwnPts: c.expectedOwnPts,
     oppPickProbPct: Number((c.oppPickProb * 100).toFixed(1)),
+    expectedOppCount: c.expectedOppCount ?? 0,
     collideProbPct: Number(((c.oppCollideProb || 0) * 100).toFixed(0)),
     isHipsterMagnet: Boolean(c.isHipsterMagnet),
+    top3Mentions: c.top3Mentions ?? 0,
+    top3TargetedBy: c.top3TargetedBy || [],
     likelyOpponents: c.likelyOpponents || [],
     survivalPct: Number((c.survivalProb * 100).toFixed(1)),
     expectedPoolShare: c.expectedPoolShare,
@@ -1115,17 +1388,15 @@ function summarizeCandidate(c) {
 function buildPickReason(winner, fx, strat) {
   const chalkNames = fx.topChalkPlayers
     .slice(0, 2)
-    .map(p => `${p.name}(撞率${p.collideProbPct ?? p.oppPickProbPct}%)`)
+    .map(p => `${p.name}(${p.top3Mentions ? `${p.top3Mentions}人Top3/` : ''}撞${p.collideProbPct ?? p.oppPickProbPct}%)`)
     .join('、');
   const tagPart = winner.tacticalTag ? ` · WS「${winner.tacticalTag}」` : '';
   const flashPart = winner.flashCardPct >= 10 ? ` · 冲20分闪卡 ${winner.flashCardPct}%` : '';
-  const scavPart =
-    strat.modeType === 'scavenger' && winner.ownership <= 2.5
-      ? ` · [食腐全额蹲池] 持有仅 ${winner.ownership}% 且避开网红踩踏，`
-      : strat.modeType === 'blindspot' && winner.ownership >= 2.0
-        ? ` · [盲区狙击] 卡位 ${winner.ownership}% 次热门真空带，`
-        : ' · ';
-  return `${fx.archetypeLabel}：预期撞车点 ${chalkNames || '分散'}${scavPart}独选存活率 ${(winner.survivalProb * 100).toFixed(0)}%，自身期望 ${winner.expectedOwnPts.toFixed(1)} + 全额分池 +${winner.expectedPoolShare.toFixed(1)}${flashPart}${tagPart} → EV ${winner.ev.toFixed(2)}（${strat.code}）。`;
+  const oppAvoidPart =
+    winner.top3Mentions === 0
+      ? ' · 0位对手Top3指向(完全错位)'
+      : ` · ${winner.top3Mentions}位对手Top3指向(${(winner.top3TargetedBy || []).slice(0, 2).join(',')})`;
+  return `预测对手扎堆 ${chalkNames || '分散'}${oppAvoidPart}，独选存活 ${(winner.survivalProb * 100).toFixed(0)}%，自身 ${winner.expectedOwnPts.toFixed(1)} + 全额池 +${winner.expectedPoolShare.toFixed(1)}${flashPart}${tagPart} → EV ${winner.ev.toFixed(2)}（${strat.code}）。`;
 }
 
 /**

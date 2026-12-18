@@ -1,5 +1,6 @@
 import { readDataJson, writeDataJson } from './config.mjs';
 import {
+  DEFAULT_OPPONENT_CALIBRATION,
   STRATEGY_IDS,
   STRATEGY_PROFILES,
   computeExpertPredictionLoss,
@@ -10,6 +11,7 @@ import { POS_MAP, toFloat } from './data-sources.mjs';
 const PREFS_PATH = 'data/history/preferences.json';
 const WHATIF_PATH = 'data/history/whatif-history.json';
 const OPPONENTS_PATH = 'data/opponents/pick-archive.json';
+const FORECASTS_PATH = 'data/opponents/forecast-history.json';
 
 // Legacy strategy ID migration map (so old preferences/history seamlessly map to v2.0 5-strategy IDs)
 const LEGACY_STRAT_MAP = {
@@ -542,15 +544,17 @@ export function archiveOpponentPicksFromRound(round, fplPlayers = [], activeLeag
   return summarizeOpponentArchive(archive, fplPlayers, activeLeagueMembers);
 }
 
-export function loadOpponentArchiveSummary(fplPlayers = [], activeLeagueMembers = []) {
+export function loadOpponentArchiveSummary(fplPlayers = [], activeLeagueMembers = [], opts = {}) {
   const archive = readDataJson(OPPONENTS_PATH, { roundsArchived: {}, playersByMemberKey: {} }) || {
     roundsArchived: {},
     playersByMemberKey: {},
   };
-  return summarizeOpponentArchive(archive, fplPlayers, activeLeagueMembers);
+  return summarizeOpponentArchive(archive, fplPlayers, activeLeagueMembers, opts);
 }
 
-function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers = []) {
+function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers = [], opts = {}) {
+  const excludeEvent = opts?.excludeEvent != null ? Number(opts.excludeEvent) : null;
+  const excludeFixtureId = opts?.excludeFixtureId != null ? Number(opts.excludeFixtureId) : null;
   const fplById = new Map((fplPlayers || []).map(p => [Number(p.id), p]));
   const buckets = archive.playersByMemberKey || {};
 
@@ -612,8 +616,12 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
     const aliases = [...new Set([...(pObj.aliases || []), pObj.name].filter(a => a && a !== currentName))];
 
     // Deduplicate identical (roundId, fixtureId, playerId) across Group + Brawl when computing preference ratios
+    // Optionally exclude a specific (event, fixtureId) or full event for leak-free backtesting!
     const uniqueDecisionMap = new Map();
     for (const pk of rawPicks) {
+      if (excludeEvent != null && Number(pk.event) === excludeEvent) {
+        if (excludeFixtureId == null || Number(pk.fixtureId) === excludeFixtureId) continue;
+      }
       const dKey = `${pk.roundId}:${pk.fixtureId}:${pk.playerId}`;
       if (!uniqueDecisionMap.has(dKey)) uniqueDecisionMap.set(dKey, pk);
     }
@@ -649,6 +657,11 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
     }
 
     const avgOwn = picks.reduce((s, x) => s + toFloat(x.ownership), 0) / picks.length;
+    const logOwns = picks.map(x => Math.log(toFloat(x.ownership, 0) + 0.12));
+    const avgLogOwn = logOwns.reduce((a, b) => a + b, 0) / Math.max(1, logOwns.length);
+    const stdLogOwn = Math.sqrt(
+      logOwns.reduce((s, v) => s + (v - avgLogOwn) * (v - avgLogOwn), 0) / Math.max(1, logOwns.length)
+    );
     const chalkCount = picks.filter(x => toFloat(x.ownership) >= 15).length;
     const ultraColdCount = picks.filter(x => toFloat(x.ownership) < 1.0).length;
     const lowCount = picks.filter(x => toFloat(x.ownership) >= 1.0 && toFloat(x.ownership) < 3.5).length;
@@ -764,6 +777,8 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
       roundsCount: roundsSet.size,
       picksCount: picks.length,
       avgOwnershipPct: Number(avgOwn.toFixed(1)),
+      avgLogOwn: Number(avgLogOwn.toFixed(3)),
+      stdLogOwn: Number(stdLogOwn.toFixed(3)),
       chalkRatePct: Math.round(zoneShares.chalk * 100),
       ultraColdRatePct: Math.round(zoneShares.ultraCold * 100),
       collisionRatePct: Number(((collideCount / Math.max(1, rawPicks.length)) * 100).toFixed(0)),
@@ -792,10 +807,627 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
 
   const inLeagueCount = profiles.filter(p => p.isInActiveLeague).length;
   return {
-    status: 'active_v2',
+    status: 'active_v3',
     groupSize: inLeagueCount > 0 ? inLeagueCount + 1 : null,
-    statusNote: `已启用贝叶斯对手画像预测（本榜 ${inLeagueCount} 位对手画像已实时接入撞车率与分池模拟）`,
+    statusNote: `已启用 v3.0 对手 Top-3 概率预测驱动引擎（本榜 ${inLeagueCount} 位对手独立预测已实时接入数学求解）`,
     archivedRoundsCount: Object.keys(archive.roundsArchived || {}).length,
     profiles,
+  };
+}
+
+function getZoneTag(own) {
+  const v = toFloat(own, 0);
+  if (v < 1.0) return 'ultraCold';
+  if (v < 3.5) return 'low';
+  if (v < 15.0) return 'mid';
+  return 'chalk';
+}
+
+function clipNum(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+export function loadForecastCalibration() {
+  const doc = readDataJson(FORECASTS_PATH, null);
+  if (!doc?.calibration) {
+    return { ...DEFAULT_OPPONENT_CALIBRATION, auditedSamples: 0, iterationNotes: [] };
+  }
+  return {
+    ...DEFAULT_OPPONENT_CALIBRATION,
+    ...doc.calibration,
+    perOpponentTemp: {
+      ...DEFAULT_OPPONENT_CALIBRATION.perOpponentTemp,
+      ...(doc.calibration.perOpponentTemp || {}),
+    },
+  };
+}
+
+/**
+ * 赛后复盘核对器：将锁定的「每位对手单场 Top-3 概率预测」与「实际对手选人」逐一比对
+ * 输出：整体 Top-1 / Top-3 / Top-5 命中率、预测覆盖率校准偏差、Brier / NLL、撞车热点召回率、单名对手成绩单与未命中归因
+ */
+export function auditOpponentForecastOnSettledRound({
+  round,
+  forecastFixtures = [],
+  fplPlayers = [],
+  myAccountName = '',
+}) {
+  const results = round?.results;
+  if (!results?.matches?.length || !forecastFixtures.length) return null;
+
+  const snapTeamById = new Map((round.snapshot?.teams || []).map(t => [Number(t.id), t]));
+  const snapPlayerById = new Map((round.snapshot?.players || []).map(p => [Number(p.id), p]));
+  const snapFixById = new Map((round.snapshot?.fixtures || []).map(f => [Number(f.id), f]));
+  const fplById = new Map((fplPlayers || []).map(p => [Number(p.id), p]));
+  const fxForecastById = new Map(forecastFixtures.map(f => [Number(f.fixtureId), f]));
+
+  // Map current/previous names & memberId from totals
+  const memberIdByName = new Map();
+  for (const t of results.totals || []) {
+    if (t.name && t.memberId) memberIdByName.set(String(t.name).toLowerCase(), String(t.memberId));
+  }
+
+  let evaluated = 0;
+  let top1Hits = 0;
+  let top3Hits = 0;
+  let top5Hits = 0;
+  let posHits = 0;
+  let zoneHits = 0;
+  let sumTop3Cov = 0;
+  let sumNll = 0;
+  let sumBrier = 0;
+  let actualCollisionsCount = 0;
+  let predictedHotspotHits = 0;
+  let totalPredictedHotspots = 0;
+
+  const oppMap = new Map();
+  const byFixture = [];
+
+  for (const m of results.matches) {
+    if (m.void || !m.scored) continue;
+    const fxF = fxForecastById.get(Number(m.fixture));
+    if (!fxF) continue;
+
+    const fxSnap = snapFixById.get(Number(m.fixture));
+    const [hT, aT] = (fxSnap?.teams || []).map(tid => snapTeamById.get(Number(tid)) || { short: '?' });
+    const matchLabel = fxF.matchLabel || `${hT.short || '?'} vs ${aT.short || '?'}`;
+
+    const counts = new Map();
+    for (const ent of m.entries || []) {
+      if (ent.player != null) counts.set(Number(ent.player), (counts.get(Number(ent.player)) || 0) + 1);
+    }
+
+    const actualCollisionIds = [...counts.entries()].filter(([, cnt]) => cnt >= 2).map(([pid]) => pid);
+    const predHotspotIds = new Set(
+      (fxF.forecastRadar?.mostTargetedPlayers || []).slice(0, 3).map(x => Number(x.playerId))
+    );
+    const hotspotHitInMatch = actualCollisionIds.filter(pid => predHotspotIds.has(pid)).length;
+    actualCollisionsCount += actualCollisionIds.length;
+    predictedHotspotHits += hotspotHitInMatch;
+    totalPredictedHotspots += predHotspotIds.size;
+
+    // Index opponent forecasts by memberId and lowercase name
+    const predByMemberId = new Map();
+    const predByName = new Map();
+    for (const ofItem of fxF.opponents || []) {
+      if (ofItem.memberId) predByMemberId.set(String(ofItem.memberId), ofItem);
+      if (ofItem.name) predByName.set(String(ofItem.name).toLowerCase(), ofItem);
+    }
+
+    let matchEval = 0;
+    let matchTop3Hits = 0;
+
+    for (const ent of m.entries || []) {
+      if (!ent.name || ent.player == null) continue;
+      if (myAccountName && String(ent.name).toLowerCase() === String(myAccountName).toLowerCase()) continue;
+
+      const mId = memberIdByName.get(String(ent.name).toLowerCase()) || null;
+      const pred =
+        (mId && predByMemberId.get(mId)) || predByName.get(String(ent.name).toLowerCase()) || null;
+      if (!pred) continue;
+
+      const actualPid = Number(ent.player);
+      const sp = snapPlayerById.get(actualPid);
+      const fp = fplById.get(actualPid);
+      const actualPos = POS_MAP[sp?.position] || fp?.pos || 'MID';
+      const actualOwn = toFloat(sp?.ownership ?? fp?.selected_by_percent, 0);
+      const actualZone = getZoneTag(actualOwn);
+      const actualCollided = (counts.get(actualPid) || 0) >= 2;
+      const actualStarts = toFloat(fp?.starts, 10);
+
+      const top10 = pred.top10 || pred.top3 || [];
+      const rankIdx = top10.findIndex(x => Number(x.playerId) === actualPid);
+      const actualPredRank = rankIdx >= 0 ? rankIdx + 1 : null;
+
+      let pActual;
+      if (rankIdx >= 0) {
+        pActual = Math.max(1e-5, toFloat(top10[rankIdx].prob, 0.01));
+      } else {
+        const top10Mass = top10.reduce((s, x) => s + toFloat(x.prob, 0), 0);
+        const remCount = Math.max(5, toFloat(pred.activeCandidateCount, 30) - top10.length);
+        pActual = Math.max(0.0005, (1.0 - Math.min(0.98, top10Mass)) / remCount);
+      }
+
+      const nll = -Math.log(Math.max(1e-5, pActual));
+      const brier = Math.max(0, toFloat(pred.sumProbSq, 0.06) - 2 * pActual + 1);
+      const top3Cov = toFloat(pred.top3CoveragePct, 30) / 100;
+
+      const top3PosSet = new Set((pred.top3 || []).map(x => x.pos));
+      const top3ZoneSet = new Set((pred.top3 || []).map(x => getZoneTag(x.ownership)));
+      const isPosHit = top3PosSet.has(actualPos);
+      const isZoneHit = top3ZoneSet.has(actualZone);
+
+      let hitStatus = 'MISS';
+      if (actualPredRank === 1) {
+        hitStatus = 'HIT_1';
+        top1Hits++;
+        top3Hits++;
+        top5Hits++;
+        matchTop3Hits++;
+      } else if (actualPredRank === 2) {
+        hitStatus = 'HIT_2';
+        top3Hits++;
+        top5Hits++;
+        matchTop3Hits++;
+      } else if (actualPredRank === 3) {
+        hitStatus = 'HIT_3';
+        top3Hits++;
+        top5Hits++;
+        matchTop3Hits++;
+      } else if (actualPredRank != null && actualPredRank <= 5) {
+        hitStatus = 'HIT_5';
+        top5Hits++;
+      }
+
+      // Attribute why a MISS happened so iterative calibration knows what to adjust
+      let missCode = null;
+      let missReason = null;
+      if (hitStatus === 'MISS' || hitStatus === 'HIT_5') {
+        const predMainZone = getZoneTag(pred.top3?.[0]?.ownership);
+        const predMainPos = pred.top3?.[0]?.pos || 'MID';
+        if (actualStarts <= 5 && actualOwn < 2.0) {
+          missCode = 'sub_surprise';
+          missReason = `低首发/1.5x替补奇兵(${actualStarts}次首发)`;
+        } else if (!isZoneHit && actualOwn >= 15 && predMainZone === 'ultraCold') {
+          missCode = 'chalk_surprise';
+          missReason = `极寒派突然偷大热(${actualOwn}%)`;
+        } else if (!isZoneHit && actualOwn < 1.0 && (predMainZone === 'chalk' || predMainZone === 'mid')) {
+          missCode = 'cold_surprise';
+          missReason = `偏热派突然买极冷(${actualOwn}%)`;
+        } else if (!isPosHit) {
+          missCode = 'pos_miss';
+          missReason = `位置偏差(预${predMainPos}→实${actualPos})`;
+        } else if (!isZoneHit) {
+          missCode = 'zone_miss';
+          missReason = `热度区间偏差(实${actualOwn}%)`;
+        } else {
+          missCode = 'same_bucket_other';
+          missReason = `同区间内选了其他人(${actualPos}/${actualOwn}%)`;
+        }
+      }
+
+      evaluated++;
+      matchEval++;
+      if (isPosHit) posHits++;
+      if (isZoneHit) zoneHits++;
+      sumTop3Cov += top3Cov;
+      sumNll += nll;
+      sumBrier += brier;
+
+      const oppKey = pred.memberId ? `id:${pred.memberId}` : `name:${pred.name}`;
+      const oRow =
+        oppMap.get(oppKey) ||
+        {
+          oppKey,
+          memberId: pred.memberId || mId || null,
+          name: pred.name || ent.name,
+          styleTag: pred.styleTag || '',
+          evaluated: 0,
+          top1Hits: 0,
+          top3Hits: 0,
+          top5Hits: 0,
+          posHits: 0,
+          zoneHits: 0,
+          sumTop3Cov: 0,
+          sumNll: 0,
+          sumBrier: 0,
+          missBreakdown: {
+            pos_miss: 0,
+            zone_miss: 0,
+            sub_surprise: 0,
+            chalk_surprise: 0,
+            cold_surprise: 0,
+            same_bucket_other: 0,
+          },
+          matchComparisons: [],
+        };
+
+      oRow.evaluated++;
+      if (actualPredRank === 1) oRow.top1Hits++;
+      if (actualPredRank != null && actualPredRank <= 3) oRow.top3Hits++;
+      if (actualPredRank != null && actualPredRank <= 5) oRow.top5Hits++;
+      if (isPosHit) oRow.posHits++;
+      if (isZoneHit) oRow.zoneHits++;
+      oRow.sumTop3Cov += top3Cov;
+      oRow.sumNll += nll;
+      oRow.sumBrier += brier;
+      if (missCode && oRow.missBreakdown[missCode] != null) oRow.missBreakdown[missCode]++;
+
+      oRow.matchComparisons.push({
+        fixtureId: m.fixture,
+        matchLabel,
+        predictedTop3: (pred.top3 || []).map(x => ({
+          rank: x.rank,
+          playerId: x.playerId,
+          name: x.name,
+          pos: x.pos,
+          ownership: x.ownership,
+          probPct: x.probPct,
+        })),
+        actualPick: {
+          playerId: actualPid,
+          name: sp?.name || fp?.web_name || String(actualPid),
+          pos: actualPos,
+          ownership: Number(actualOwn.toFixed(1)),
+          collided: actualCollided,
+        },
+        actualPredRank,
+        actualPredProbPct: Number((pActual * 100).toFixed(1)),
+        hitStatus,
+        missReason,
+      });
+      oppMap.set(oppKey, oRow);
+    }
+
+    byFixture.push({
+      fixtureId: m.fixture,
+      matchLabel,
+      evaluatedInMatch: matchEval,
+      top3HitsInMatch: matchTop3Hits,
+      top3HitRatePct: matchEval ? Number(((matchTop3Hits / matchEval) * 100).toFixed(1)) : 0,
+      predictedHotspots: (fxF.forecastRadar?.mostTargetedPlayers || []).slice(0, 3).map(x => ({
+        playerId: x.playerId,
+        name: x.name,
+        top3Mentions: x.top3Mentions,
+        collideProbPct: x.collideProbPct,
+      })),
+      actualCollisions: actualCollisionIds.map(pid => ({
+        playerId: pid,
+        name: snapPlayerById.get(pid)?.name || String(pid),
+        count: counts.get(pid),
+      })),
+      hotspotHitCount: hotspotHitInMatch,
+    });
+  }
+
+  const byOpponent = [...oppMap.values()]
+    .map(o => {
+      const n = Math.max(1, o.evaluated);
+      const t3Rate = (o.top3Hits / n) * 100;
+      const expCov = (o.sumTop3Cov / n) * 100;
+      const gap = t3Rate - expCov;
+      const mb = o.missBreakdown;
+      let advice = '概率校准良好，保持当前风格权重';
+      if (mb.sub_surprise >= 2) {
+        advice = '高频偷低首发 1.5x 替补奇兵，下轮适当提升替补权重并微降温度';
+      } else if (mb.chalk_surprise >= 2) {
+        advice = '冷门标签下存在反手偷大热倾向，下轮放宽大热尾部先验';
+      } else if (mb.cold_surprise >= 2) {
+        advice = '偏热标签下会突然买 <1% 极冷，下轮放宽极寒区先验';
+      } else if (mb.pos_miss >= 3) {
+        advice = '位置切换频繁，下轮降低单一位置锁定惩罚、提高平滑度';
+      } else if (gap <= -12) {
+        advice = 'Top-3 预测偏激进（实际命中低于预期概率），下轮降低个体温度 τ 使分布更稳健';
+      } else if (gap >= 12) {
+        advice = '风格极其稳定（实际命中高于预期概率），下轮提高个体温度 τ 增强精准锁定';
+      }
+
+      return {
+        oppKey: o.oppKey,
+        memberId: o.memberId,
+        name: o.name,
+        styleTag: o.styleTag,
+        evaluated: o.evaluated,
+        top1Hits: o.top1Hits,
+        top3Hits: o.top3Hits,
+        top5Hits: o.top5Hits,
+        top1HitRatePct: Number(((o.top1Hits / n) * 100).toFixed(1)),
+        top3HitRatePct: Number(t3Rate.toFixed(1)),
+        top5HitRatePct: Number(((o.top5Hits / n) * 100).toFixed(1)),
+        expectedTop3CoveragePct: Number(expCov.toFixed(1)),
+        calibrationGapPct: Number(gap.toFixed(1)),
+        posHitRatePct: Number(((o.posHits / n) * 100).toFixed(1)),
+        zoneHitRatePct: Number(((o.zoneHits / n) * 100).toFixed(1)),
+        avgNll: Number((o.sumNll / n).toFixed(3)),
+        avgBrier: Number((o.sumBrier / n).toFixed(3)),
+        missBreakdown: mb,
+        iterationAdvice: advice,
+        matchComparisons: o.matchComparisons,
+      };
+    })
+    .sort((a, b) => b.top3HitRatePct - a.top3HitRatePct || a.avgBrier - b.avgBrier);
+
+  const nTot = Math.max(1, evaluated);
+  const top3HitRatePct = Number(((top3Hits / nTot) * 100).toFixed(1));
+  const expectedTop3CoveragePct = Number(((sumTop3Cov / nTot) * 100).toFixed(1));
+
+  return {
+    auditedAt: new Date().toISOString(),
+    final: Boolean(round.final),
+    overall: {
+      evaluated,
+      top1Hits,
+      top1HitRatePct: Number(((top1Hits / nTot) * 100).toFixed(1)),
+      top3Hits,
+      top3HitRatePct,
+      expectedTop3CoveragePct,
+      calibrationGapPct: Number((top3HitRatePct - expectedTop3CoveragePct).toFixed(1)),
+      top5Hits,
+      top5HitRatePct: Number(((top5Hits / nTot) * 100).toFixed(1)),
+      posHitRatePct: Number(((posHits / nTot) * 100).toFixed(1)),
+      zoneHitRatePct: Number(((zoneHits / nTot) * 100).toFixed(1)),
+      avgNll: Number((sumNll / nTot).toFixed(3)),
+      avgBrier: Number((sumBrier / nTot).toFixed(3)),
+      actualCollisionsCount,
+      predictedHotspotHits,
+      collisionRecallPct: actualCollisionsCount
+        ? Number(((predictedHotspotHits / actualCollisionsCount) * 100).toFixed(1))
+        : 0,
+      collisionPrecisionPct: totalPredictedHotspots
+        ? Number(((predictedHotspotHits / totalPredictedHotspots) * 100).toFixed(1))
+        : 0,
+    },
+    byOpponent,
+    byFixture,
+  };
+}
+
+/**
+ * 迭代校准器：根据历史已复盘的预测命中率与校准偏差，自动计算下一轮温和、有界的贝叶斯迭代参数
+ */
+function recomputeForecastCalibration(doc) {
+  const auditedEntries = Object.values(doc.rounds || []).filter(r => r.audit?.overall?.evaluated > 0);
+  if (!auditedEntries.length) {
+    return { ...DEFAULT_OPPONENT_CALIBRATION, auditedSamples: 0, iterationNotes: ['暂无已复盘轮次，使用 GW15 校准默认先验'] };
+  }
+
+  let totN = 0;
+  let totTop3Hits = 0;
+  let totExpCov = 0;
+  let totSubSurprise = 0;
+  let totZoneMiss = 0;
+  const oppAgg = new Map();
+
+  for (const r of auditedEntries) {
+    const ov = r.audit.overall;
+    totN += ov.evaluated;
+    totTop3Hits += ov.top3Hits;
+    totExpCov += (ov.expectedTop3CoveragePct / 100) * ov.evaluated;
+    for (const o of r.audit.byOpponent || []) {
+      totSubSurprise += o.missBreakdown?.sub_surprise || 0;
+      totZoneMiss += (o.missBreakdown?.zone_miss || 0) + (o.missBreakdown?.chalk_surprise || 0) + (o.missBreakdown?.cold_surprise || 0);
+      const rec = oppAgg.get(o.oppKey) || { n: 0, hits3: 0, expCovSum: 0, name: o.name };
+      rec.n += o.evaluated;
+      rec.hits3 += o.top3Hits;
+      rec.expCovSum += (o.expectedTop3CoveragePct / 100) * o.evaluated;
+      oppAgg.set(o.oppKey, rec);
+    }
+  }
+
+  const actualTop3Rate = totTop3Hits / Math.max(1, totN);
+  const expTop3Rate = totExpCov / Math.max(1, totN);
+  const gap = actualTop3Rate - expTop3Rate; // positive = underconfident; negative = overconfident
+
+  // Gentle damped temperature adjustment (bounded [0.85, 1.20])
+  const sampleTrust = clipNum(totN / (totN + 60), 0.25, 0.85);
+  const globalTemp = Number(clipNum(1.0 + sampleTrust * gap * 0.85, 0.85, 1.20).toFixed(3));
+
+  const subSurpriseRate = totSubSurprise / Math.max(1, totN);
+  const subBoost = Number(
+    clipNum(DEFAULT_OPPONENT_CALIBRATION.subBoost + (subSurpriseRate - 0.10) * 0.6, 0.40, 0.80).toFixed(3)
+  );
+  const zoneMissRate = totZoneMiss / Math.max(1, totN);
+  const logOwnGain = Number(
+    clipNum(DEFAULT_OPPONENT_CALIBRATION.logOwnGain - (zoneMissRate - 0.25) * 0.25, 0.05, 0.24).toFixed(3)
+  );
+
+  const perOpponentTemp = {};
+  for (const [oppKey, rec] of oppAgg.entries()) {
+    if (rec.n < 8) continue;
+    const oGap = rec.hits3 / rec.n - rec.expCovSum / rec.n;
+    const oTrust = clipNum(rec.n / (rec.n + 20), 0.25, 0.70);
+    const tVal = Number(clipNum(globalTemp + oTrust * oGap * 0.75, 0.82, 1.22).toFixed(2));
+    if (Math.abs(tVal - globalTemp) >= 0.03) {
+      perOpponentTemp[oppKey] = tVal;
+    }
+  }
+
+  const notes = [
+    `累计复盘 ${totN} 条对手单场选人：实际 Top-3 命中率 ${(actualTop3Rate * 100).toFixed(1)}% vs 预测概率 ${(expTop3Rate * 100).toFixed(1)}%（偏差 ${gap >= 0 ? '+' : ''}${(gap * 100).toFixed(1)}%）`,
+    `自动迭代全局温度 τ=${globalTemp}、1.5x 替补权重=${subBoost}、连续持有率贴合=${logOwnGain}（个性化微调 ${Object.keys(perOpponentTemp).length} 位对手）`,
+  ];
+
+  return {
+    ...DEFAULT_OPPONENT_CALIBRATION,
+    temperature: globalTemp,
+    subBoost,
+    logOwnGain,
+    perOpponentTemp,
+    auditedSamples: totN,
+    updatedAt: new Date().toISOString(),
+    iterationNotes: notes,
+  };
+}
+
+/**
+ * 锁定赛前对手 Top-3 预测快照 + 赛后自动核对命中率并更新迭代校准参数
+ */
+export function updateOpponentForecastLedger({
+  round,
+  leagueId = 1,
+  leagueName = '',
+  evaluation = null,
+  customForecastFixtures = null,
+  fplPlayers = [],
+  myAccountName = '',
+  isDeadlinePassed = false,
+  modeOverride = null,
+  forceReevaluate = false,
+}) {
+  const doc = readDataJson(FORECASTS_PATH, { rounds: {}, calibration: null }) || {
+    rounds: {},
+    calibration: null,
+  };
+  doc.rounds ??= {};
+
+  const effLeagueId = Number(leagueId || round?.leagueId || 1);
+  const rKey = `${round.id}:L${effLeagueId}`;
+  const existing = doc.rounds[rKey] || null;
+
+  const compactFixtures =
+    customForecastFixtures ||
+    (evaluation?.fixtures || []).map(fx => ({
+      fixtureId: fx.fixtureId,
+      matchLabel: `${fx.homeTeam.abbr} vs ${fx.awayTeam.abbr}`,
+      forecastRadar: fx.forecastRadar || null,
+      opponents: (fx.opponentForecasts || []).map(o => ({
+        memberId: o.memberId,
+        name: o.name,
+        styleTag: o.styleTag,
+        posTag: o.posTag,
+        sampleWeight: o.sampleWeight,
+        calibrationTemp: o.calibrationTemp,
+        top3: o.top3,
+        top3CoveragePct: o.top3CoveragePct,
+        otherTailPct: o.otherTailPct,
+        top10: o.top10,
+        sumProbSq: o.sumProbSq,
+        activeCandidateCount: o.activeCandidateCount,
+      })),
+    }));
+
+  if (!isDeadlinePassed && compactFixtures.length > 0) {
+    // Before deadline: lock live pre-deadline opponent Top-3 forecast snapshot!
+    doc.rounds[rKey] = {
+      key: rKey,
+      roundId: round.id,
+      leagueId: effLeagueId,
+      leagueName,
+      event: round.event,
+      deadline: round.deadline,
+      mode: modeOverride || 'live_locked',
+      engineVersion: '3.0',
+      lockedAt: new Date().toISOString(),
+      calibrationUsed: loadForecastCalibration(),
+      fixtures: compactFixtures,
+      audit: existing?.audit || null,
+    };
+    writeDataJson(FORECASTS_PATH, doc);
+  } else if (round.results?.matches?.length) {
+    let entry = existing;
+    const needsSnapshot = !entry?.fixtures?.length || (forceReevaluate && entry.mode !== 'live_locked');
+    if (needsSnapshot && compactFixtures.length > 0) {
+      entry = {
+        key: rKey,
+        roundId: round.id,
+        leagueId: effLeagueId,
+        leagueName,
+        event: round.event,
+        deadline: round.deadline,
+        mode: modeOverride || (existing?.mode === 'live_locked' ? 'live_locked' : 'leave_one_out_backtest'),
+        engineVersion: '3.0',
+        lockedAt: existing?.lockedAt || new Date().toISOString(),
+        calibrationUsed: existing?.calibrationUsed || DEFAULT_OPPONENT_CALIBRATION,
+        fixtures: compactFixtures,
+        audit: null,
+      };
+    }
+
+    if (entry?.fixtures?.length) {
+      const anyScored = round.results.matches.some(m => m.scored && !m.void);
+      if (anyScored && (!entry.audit || !entry.audit.final || forceReevaluate)) {
+        entry.audit = auditOpponentForecastOnSettledRound({
+          round,
+          forecastFixtures: entry.fixtures,
+          fplPlayers,
+          myAccountName,
+        });
+        doc.rounds[rKey] = entry;
+        doc.calibration = recomputeForecastCalibration(doc);
+        writeDataJson(FORECASTS_PATH, doc);
+      }
+    }
+  }
+
+  return buildOpponentForecastAuditSummary(doc, effLeagueId);
+}
+
+export function loadOpponentForecastAuditSummary(leagueId = null) {
+  const doc = readDataJson(FORECASTS_PATH, { rounds: {}, calibration: null }) || {
+    rounds: {},
+    calibration: null,
+  };
+  return buildOpponentForecastAuditSummary(doc, leagueId);
+}
+
+function buildOpponentForecastAuditSummary(doc, leagueId = null) {
+  const allRounds = Object.values(doc.rounds || {})
+    .filter(r => leagueId == null || Number(r.leagueId) === Number(leagueId))
+    .sort((a, b) => Number(a.event) - Number(b.event));
+
+  const audited = allRounds.filter(r => r.audit?.overall?.evaluated > 0);
+  let totEval = 0;
+  let totTop1 = 0;
+  let totTop3 = 0;
+  let totTop5 = 0;
+  let totExpCov = 0;
+  let totNll = 0;
+  let totBrier = 0;
+  let totActColl = 0;
+  let totHotHit = 0;
+
+  for (const r of audited) {
+    const ov = r.audit.overall;
+    totEval += ov.evaluated;
+    totTop1 += ov.top1Hits;
+    totTop3 += ov.top3Hits;
+    totTop5 += ov.top5Hits;
+    totExpCov += (ov.expectedTop3CoveragePct / 100) * ov.evaluated;
+    totNll += ov.avgNll * ov.evaluated;
+    totBrier += ov.avgBrier * ov.evaluated;
+    totActColl += ov.actualCollisionsCount || 0;
+    totHotHit += ov.predictedHotspotHits || 0;
+  }
+
+  const n = Math.max(1, totEval);
+  const cumulative = totEval
+    ? {
+        roundsAudited: audited.length,
+        evaluated: totEval,
+        top1HitRatePct: Number(((totTop1 / n) * 100).toFixed(1)),
+        top3HitRatePct: Number(((totTop3 / n) * 100).toFixed(1)),
+        expectedTop3CoveragePct: Number(((totExpCov / n) * 100).toFixed(1)),
+        calibrationGapPct: Number((((totTop3 - totExpCov) / n) * 100).toFixed(1)),
+        top5HitRatePct: Number(((totTop5 / n) * 100).toFixed(1)),
+        avgNll: Number((totNll / n).toFixed(3)),
+        avgBrier: Number((totBrier / n).toFixed(3)),
+        collisionRecallPct: totActColl ? Number(((totHotHit / totActColl) * 100).toFixed(1)) : 0,
+      }
+    : null;
+
+  return {
+    leagueId: leagueId != null ? Number(leagueId) : null,
+    calibration: doc.calibration || { ...DEFAULT_OPPONENT_CALIBRATION, auditedSamples: 0, iterationNotes: [] },
+    cumulative,
+    rounds: allRounds.map(r => ({
+      key: r.key,
+      roundId: r.roundId,
+      leagueId: r.leagueId,
+      leagueName: r.leagueName,
+      event: r.event,
+      mode: r.mode,
+      lockedAt: r.lockedAt,
+      audit: r.audit || null,
+    })),
   };
 }

@@ -1,8 +1,8 @@
 {
   "source": "fpljoe",
   "season": "2026-27",
-  "retrievedAt": "2026-12-18T04:44:20.281Z",
-  "sourceUpdatedAt": "2026-12-18T04:40:49Z",
+  "retrievedAt": "2026-12-18T05:03:17.742Z",
+  "sourceUpdatedAt": "2026-12-18T04:50:49Z",
   "oddsMarketPeriods": [
     1,
     2,
@@ -7231,8 +7231,8 @@
             {
               "opp": "NEW",
               "venue": "H",
-              "oddsGoals": 1.8012603567033176,
-              "oddsCs": 0.2771,
+              "oddsGoals": 1.8024167128360835,
+              "oddsCs": 0.2772,
               "elevenifyGoals": 1.81,
               "elevenifyCs": 0.27
             }
@@ -7243,8 +7243,8 @@
             {
               "opp": "BRE",
               "venue": "A",
-              "oddsGoals": 1.2831969639692424,
-              "oddsCs": 0.1651,
+              "oddsGoals": 1.2828429812213304,
+              "oddsCs": 0.1649,
               "elevenifyGoals": 1.31,
               "elevenifyCs": 0.16
             }
@@ -7303,7 +7303,7 @@
             {
               "opp": "HUL",
               "venue": "H",
-              "oddsGoals": 2.740118980658824,
+              "oddsGoals": 2.7398233619488073,
               "oddsCs": 0.4538,
               "elevenifyGoals": 2.83,
               "elevenifyCs": 0.44
@@ -7315,7 +7315,7 @@
             {
               "opp": "MCI",
               "venue": "A",
-              "oddsGoals": 0.7901738589586813,
+              "oddsGoals": 0.7901382192922073,
               "oddsCs": 0.0646,
               "elevenifyGoals": 0.83,
               "elevenifyCs": 0.06
@@ -7327,8 +7327,8 @@
             {
               "opp": "TOT",
               "venue": "H",
-              "oddsGoals": 1.8495513119250346,
-              "oddsCs": 0.2984,
+              "oddsGoals": 1.8499012444167802,
+              "oddsCs": 0.2985,
               "elevenifyGoals": 1.71,
               "elevenifyCs": 0.34
             }
@@ -7339,7 +7339,7 @@
             {
               "opp": "LIV",
               "venue": "A",
-              "oddsGoals": 1.209215775471534,
+              "oddsGoals": 1.2088658429797885,
               "oddsCs": 0.1573,
               "elevenifyGoals": 1.08,
               "elevenifyCs": 0.18
@@ -7473,10 +7473,10 @@
           "away": "NEW",
           "kickoff": "2026-12-19T12:30:00.000Z",
           "odds": {
-            "homeGoals": 1.8012603567033176,
-            "awayGoals": 1.2831969639692424,
-            "homeCs": 0.2771,
-            "awayCs": 0.1651
+            "homeGoals": 1.8024167128360835,
+            "awayGoals": 1.2828429812213304,
+            "homeCs": 0.2772,
+            "awayCs": 0.1649
           },
           "elevenify": {
             "homeGoals": 1.81,
@@ -7542,8 +7542,8 @@
           "away": "HUL",
           "kickoff": "2026-12-19T15:00:00.000Z",
           "odds": {
-            "homeGoals": 2.740118980658824,
-            "awayGoals": 0.7901738589586813,
+            "homeGoals": 2.7398233619488073,
+            "awayGoals": 0.7901382192922073,
             "homeCs": 0.4538,
             "awayCs": 0.0646
           },
@@ -7565,9 +7565,9 @@
           "away": "TOT",
           "kickoff": "2026-12-19T17:30:00.000Z",
           "odds": {
-            "homeGoals": 1.8495513119250346,
-            "awayGoals": 1.209215775471534,
-            "homeCs": 0.2984,
+            "homeGoals": 1.8499012444167802,
+            "awayGoals": 1.2088658429797885,
+            "homeCs": 0.2985,
             "awayCs": 0.1573
           },
           "elevenify": {

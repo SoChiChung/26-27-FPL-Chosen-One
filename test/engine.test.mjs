@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   STRATEGY_IDS,
   evaluateRoundAllStrategies,
+  forecastOpponentsForFixture,
   simulateWhatIfOnSettledRound,
 } from '../src/engine.mjs';
+import { auditOpponentForecastOnSettledRound } from '../src/history-store.mjs';
 import {
   buildDraftAad,
   decryptPrivateDraft,
@@ -189,6 +191,106 @@ test('GW16+ barrier rule: >=10 split, full-pool capped at 10/player, 20-pt cap &
     myAccountName: 'me',
   });
   assert.equal(out4.collide_two.totalPoints, 6.0);
+});
+
+test('Opponent Top-3 probabilistic forecast drives exact survival math and post-round hit-rate audit', () => {
+  const candidates = [
+    { id: 1, name: 'StarMid', teamAbbr: 'ARS', pos: 'MID', ownership: 35.0, form: 6.5, ppg: 6.0, minutes: 1200, fdrAdv: 1, availability: { health: 1, startProb: 0.95, subProb: 0.03 }, experts90: { fpl: 6.2 } },
+    { id: 2, name: 'MidTwo', teamAbbr: 'ARS', pos: 'MID', ownership: 12.0, form: 5.0, ppg: 4.8, minutes: 1100, fdrAdv: 1, availability: { health: 1, startProb: 0.90, subProb: 0.05 }, experts90: { fpl: 5.0 } },
+    { id: 3, name: 'ColdDef', teamAbbr: 'EVE', pos: 'DEF', ownership: 0.4, form: 4.2, ppg: 3.8, minutes: 1080, fdrAdv: -1, availability: { health: 1, startProb: 0.92, subProb: 0.02 }, experts90: { fpl: 3.9 } },
+    { id: 4, name: 'SafeGk', teamAbbr: 'ARS', pos: 'GKP', ownership: 5.5, form: 4.0, ppg: 4.2, minutes: 1350, fdrAdv: 1, availability: { health: 1, startProb: 0.98, subProb: 0.0 }, experts90: { fpl: 4.6 } },
+    { id: 5, name: 'ColdMid', teamAbbr: 'EVE', pos: 'MID', ownership: 0.3, form: 3.0, ppg: 3.0, minutes: 950, fdrAdv: -1, availability: { health: 1, startProb: 0.85, subProb: 0.08 }, experts90: { fpl: 3.1 } },
+  ];
+
+  const opponentProfiles = [
+    {
+      memberId: 'u_chalk',
+      name: 'ChalkLover',
+      isInActiveLeague: true,
+      hasSamples: true,
+      picksCount: 20,
+      styleTag: '高热追星派',
+      posTag: '重度中场控',
+      zoneShares: { ultraCold: 0.05, low: 0.05, mid: 0.20, chalk: 0.70 },
+      posBreakdownPct: { GKP: 0, DEF: 5, MID: 85, FWD: 10 },
+      pastScoreStats: { avgForm: 5.2 },
+      avgLogOwn: Math.log(25),
+      stdLogOwn: 1.0,
+    },
+    {
+      memberId: 'u_cold',
+      name: 'ColdHunter',
+      isInActiveLeague: true,
+      hasSamples: true,
+      picksCount: 20,
+      styleTag: '极寒滑底派',
+      posTag: '偏爱后卫',
+      zoneShares: { ultraCold: 0.85, low: 0.10, mid: 0.05, chalk: 0.0 },
+      posBreakdownPct: { GKP: 0, DEF: 70, MID: 25, FWD: 5 },
+      pastScoreStats: { avgForm: 2.8 },
+      avgLogOwn: Math.log(0.5),
+      stdLogOwn: 0.9,
+    },
+  ];
+
+  const res = forecastOpponentsForFixture(candidates, opponentProfiles, 2);
+  assert.equal(res.opponentForecasts.length, 2);
+
+  const chalkF = res.opponentForecasts.find(o => o.name === 'ChalkLover');
+  const coldF = res.opponentForecasts.find(o => o.name === 'ColdHunter');
+  assert.equal(chalkF.top3.length, 3);
+  assert.equal(chalkF.top3[0].playerId, 1); // Chalk MID lover predicts StarMid #1
+  assert.equal(coldF.top3[0].playerId, 3);  // Cold DEF hunter predicts ColdDef #1
+  // Top-3 internal shares sum to ~100%
+  const shareSum = chalkF.top3.reduce((s, x) => s + x.top3SharePct, 0);
+  assert.ok(Math.abs(shareSum - 100) <= 0.3);
+
+  // Verify exact survival probability S_i = Π(1 - P_m(i)) for StarMid
+  const pStarChalk = chalkF.top10.find(x => x.playerId === 1).prob;
+  const pStarCold = coldF.top10.find(x => x.playerId === 1).prob;
+  const starCand = res.candidates.find(c => c.id === 1);
+  assert.ok(Math.abs(starCand.heteroSurvivalProb - (1 - pStarChalk) * (1 - pStarCold)) < 0.002);
+
+  // Post-round hit-rate audit: ChalkLover actually picked #1 StarMid (HIT_1), ColdHunter picked #2 ColdMid (HIT_2/3)
+  const mockSettled = {
+    id: '2026-16',
+    event: 16,
+    final: true,
+    snapshot: {
+      teams: [{ id: 1, short: 'ARS' }, { id: 9, short: 'EVE' }],
+      players: candidates.map(c => ({ id: c.id, name: c.name, position: c.pos === 'GKP' ? 1 : c.pos === 'DEF' ? 2 : 3, ownership: c.ownership })),
+      fixtures: [{ id: 501, teams: [1, 9] }],
+    },
+    results: {
+      totals: [
+        { memberId: 'u_chalk', name: 'ChalkLover' },
+        { memberId: 'u_cold', name: 'ColdHunter' },
+      ],
+      matches: [
+        {
+          fixture: 501,
+          scored: true,
+          void: false,
+          entries: [
+            { name: 'ChalkLover', player: 1 },
+            { name: 'ColdHunter', player: coldF.top3[1].playerId },
+          ],
+        },
+      ],
+    },
+  };
+
+  const audit = auditOpponentForecastOnSettledRound({
+    round: mockSettled,
+    forecastFixtures: [{ fixtureId: 501, matchLabel: 'ARS vs EVE', forecastRadar: res.forecastRadar, opponents: res.opponentForecasts }],
+    fplPlayers: candidates.map(c => ({ id: c.id, web_name: c.name, pos: c.pos, starts: 12 })),
+    myAccountName: 'me',
+  });
+
+  assert.equal(audit.overall.evaluated, 2);
+  assert.equal(audit.overall.top1Hits, 1);
+  assert.equal(audit.overall.top3Hits, 2);
+  assert.equal(audit.overall.top3HitRatePct, 100.0);
 });
 
 test('Market value (price) has 0% effect on expected 90-min scores across all 5 strategies', () => {

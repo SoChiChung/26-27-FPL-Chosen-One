@@ -6,15 +6,24 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, getAppConfig } from './config.mjs';
 import { loadFplData, loadOddsAndElevenify, loadWhoScoredProfile, toFloat } from './data-sources.mjs';
 import { getSharedChosen1Client } from './chosen1-client.mjs';
-import { STRATEGY_IDS, STRATEGY_PROFILES, evaluateRoundAllStrategies } from './engine.mjs';
+import {
+  DEFAULT_OPPONENT_CALIBRATION,
+  STRATEGY_IDS,
+  STRATEGY_PROFILES,
+  evaluateRoundAllStrategies,
+  forecastOpponentsForFixture,
+} from './engine.mjs';
 import {
   archiveOpponentPicksFromRound,
+  loadForecastCalibration,
   loadOpponentArchiveSummary,
+  loadOpponentForecastAuditSummary,
   loadPreferences,
   loadWhatIfSummary,
   normalizeStrategyId,
   recordSubmissionAudit,
   savePreferences,
+  updateOpponentForecastLedger,
   updateWhatIfLedger,
 } from './history-store.mjs';
 
@@ -175,43 +184,28 @@ export async function buildDashboardPayload({
 
   const seasonPrefix = String(targetRoundMeta.id).split('-')[0] || '2026';
 
-  // Backfill settled rounds across ALL readable leagues (1, 2, 3, 4) so opponent profiles & What-If ledgers stay 100% complete!
+  // Backfill settled rounds across ALL readable leagues (1, 2, 3, 4) so opponent profiles, What-If ledgers & Forecast Hit-Rate Audits stay 100% complete!
   const allLeagueIdsForArchive = allLeagues.length ? allLeagues.map(l => l.id) : joinedLeagues.map(l => l.id);
+  const fetchedPastRounds = [];
   for (const rMeta of realRounds) {
     if (rMeta.deadline > nowServerMs) continue;
-    // First archive opponent picks from all leagues (including other groups so transferred opponents have full history!)
     for (const lid of allLeagueIdsForArchive) {
       const existingWf = loadWhatIfSummary(lid);
-      const alreadyV2 = (existingWf.rounds || []).some(
+      const existingFa = loadOpponentForecastAuditSummary(lid);
+      const alreadyWf = (existingWf.rounds || []).some(
         x => x.roundId === rMeta.id && x.outcomes && x.engineVersion === '2.0'
       );
-      if (alreadyV2 && !forceRefresh) continue;
+      const alreadyFa = (existingFa.rounds || []).some(
+        x => x.roundId === rMeta.id && x.audit?.overall?.evaluated > 0
+      );
+      if (alreadyWf && alreadyFa && !forceRefresh) continue;
       try {
         const pastDetail = await client.getRound(rMeta.id, lid);
         if (pastDetail.round?.results?.matches?.length) {
           archiveOpponentPicksFromRound(pastDetail.round, fplData.players || [], [], lid);
-          // Run What-If ledger for our joined leagues!
           const jl = joinedLeagues.find(x => x.id === lid);
           if (jl) {
-            const oppSummary = loadOpponentArchiveSummary(fplData.players || [], []);
-            const kPast = Math.max(8, pastDetail.round.results.totals?.length || (jl.isBrawl ? 16 : 12));
-            const pastEval = evaluateRoundAllStrategies({
-              round: pastDetail.round,
-              fplData,
-              oddsData,
-              wsProfile,
-              groupSizeK: kPast,
-              opponentProfiles: oppSummary.profiles,
-            });
-            await updateWhatIfLedger({
-              round: pastDetail.round,
-              leagueId: lid,
-              leagueName: jl.name,
-              evaluation: pastEval,
-              myAccountName: client.user?.name || cfg.chosen1Username,
-              isDeadlinePassed: true,
-              forceReevaluate: Boolean(forceRefresh),
-            });
+            fetchedPastRounds.push({ round: pastDetail.round, league: jl });
           }
         }
       } catch {
@@ -219,6 +213,72 @@ export async function buildDashboardPayload({
       }
     }
   }
+
+  for (const { round: pastRound, league: jl } of fetchedPastRounds) {
+    const lid = jl.id;
+    const myName = client.user?.name || cfg.chosen1Username;
+    const oppSummaryBlank = loadOpponentArchiveSummary(fplData.players || [], []);
+    const kPast = Math.max(8, pastRound.results.totals?.length || (jl.isBrawl ? 16 : 12));
+    const pastEval = evaluateRoundAllStrategies({
+      round: pastRound,
+      fplData,
+      oddsData,
+      wsProfile,
+      groupSizeK: kPast,
+      opponentProfiles: oppSummaryBlank.profiles,
+    });
+    await updateWhatIfLedger({
+      round: pastRound,
+      leagueId: lid,
+      leagueName: jl.name,
+      evaluation: pastEval,
+      myAccountName: myName,
+      isDeadlinePassed: true,
+      forceReevaluate: Boolean(forceRefresh),
+    });
+
+    // Strictly leak-free Leave-One-Fixture-Out opponent Top-3 forecast backtest for historical settled rounds!
+    // (If a round already has a `live_locked` pre-deadline forecast snapshot, updateOpponentForecastLedger preserves & audits it directly.)
+    const pastMembers = (pastRound.results.totals || []).map(t => ({
+      id: t.memberId || null,
+      name: t.name,
+      isSelf: Boolean(t.isSelf) || (myName && String(t.name).toLowerCase() === String(myName).toLowerCase()),
+    }));
+    const pastOppCount = Math.max(1, pastMembers.filter(m => !m.isSelf).length);
+    const looForecastFixtures = pastEval.fixtures.map(fx => {
+      const looSummary = loadOpponentArchiveSummary(fplData.players || [], pastMembers, {
+        excludeEvent: pastRound.event,
+        excludeFixtureId: fx.fixtureId,
+      });
+      const { opponentForecasts, forecastRadar } = forecastOpponentsForFixture(
+        fx.candidates,
+        looSummary.profiles,
+        pastOppCount,
+        DEFAULT_OPPONENT_CALIBRATION
+      );
+      return {
+        fixtureId: fx.fixtureId,
+        matchLabel: `${fx.homeTeam.abbr} vs ${fx.awayTeam.abbr}`,
+        forecastRadar,
+        opponents: opponentForecasts,
+      };
+    });
+
+    updateOpponentForecastLedger({
+      round: pastRound,
+      leagueId: lid,
+      leagueName: jl.name,
+      customForecastFixtures: looForecastFixtures,
+      fplPlayers: fplData.players || [],
+      myAccountName: myName,
+      isDeadlinePassed: true,
+      modeOverride: 'leave_one_out_backtest',
+      forceReevaluate: Boolean(forceRefresh),
+    });
+  }
+
+  // Load latest iteratively-calibrated opponent forecast parameters learned from audited past rounds!
+  const activeForecastCalibration = loadForecastCalibration();
 
   // Evaluate EVERY joined league in parallel for targetRoundMeta (`南极组` + `企鹅大乱斗`)!
   const leagueBundles = {};
@@ -274,6 +334,7 @@ export async function buildDashboardPayload({
         wsProfile,
         groupSizeK: effectiveK,
         opponentProfiles: opponentSummary.profiles,
+        opponentCalibration: activeForecastCalibration,
         customStrategy: leagueCustom,
         constraints: roundConstraints,
       });
@@ -283,6 +344,16 @@ export async function buildDashboardPayload({
         leagueId: lg.id,
         leagueName: lg.name,
         evaluation,
+        myAccountName: client.user?.name || cfg.chosen1Username,
+        isDeadlinePassed,
+      });
+
+      const forecastAuditSummary = updateOpponentForecastLedger({
+        round: { ...round, leagueId: lg.id },
+        leagueId: lg.id,
+        leagueName: lg.name,
+        evaluation,
+        fplPlayers: fplData.players || [],
         myAccountName: client.user?.name || cfg.chosen1Username,
         isDeadlinePassed,
       });
@@ -411,6 +482,14 @@ export async function buildDashboardPayload({
         },
         whatIf: whatIfSummary,
         opponents: opponentSummary,
+        opponentForecasts: evaluation.fixtures.map(fx => ({
+          fixtureId: fx.fixtureId,
+          matchLabel: `${fx.homeTeam.abbr} vs ${fx.awayTeam.abbr}`,
+          archetype: fx.archetype,
+          forecastRadar: fx.forecastRadar,
+          opponents: fx.opponentForecasts,
+        })),
+        forecastAudit: forecastAuditSummary,
         standings,
         _teamsPlayingMap: evaluation.fixtures,
       };
@@ -517,6 +596,24 @@ export async function handleRequest(req, res) {
       });
       dashboardCache.set(cacheKey, { at: Date.now(), data });
       return sendJson(res, 200, data);
+    }
+
+    if (url.pathname === '/api/opponent-forecasts' && req.method === 'GET') {
+      const roundId = url.searchParams.get('round') || null;
+      const leagueId = url.searchParams.get('league') || null;
+      const data = await buildDashboardPayload({
+        requestedRoundId: roundId,
+        requestedLeagueId: leagueId,
+        forceRefresh: false,
+      });
+      const bundle = data.leagueBundles?.[String(leagueId || data.activeLeagueId)] || data.leagueBundles?.[String(data.activeLeagueId)];
+      return sendJson(res, 200, {
+        roundId: data.activeRound?.id,
+        event: data.activeRound?.event,
+        league: bundle?.league || null,
+        opponentForecasts: bundle?.opponentForecasts || [],
+        forecastAudit: bundle?.forecastAudit || null,
+      });
     }
 
     if (url.pathname === '/api/preferences' && req.method === 'POST') {

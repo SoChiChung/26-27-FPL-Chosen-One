@@ -1,436 +1,391 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="deep-teal">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0B3B3C">
-  <title>Chosen One 决策实验室 · FPL Matchday AI Engine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chosen One · Swiss Decision Lab</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="top-flow-bar" aria-hidden="true"></div>
   <div class="shell">
+    <!-- Swiss Top Bar: Brand + Theme Switcher + Primary Dual-Sync CTA -->
     <header class="topbar">
-      <a class="brand" href="/">
-        <span class="brand-mark">C1</span>
-        <span>
-          <b id="account-name">CHOSEN ONE</b>
-          <small>FPL MATCHDAY · MINORITY GAME LAB</small>
-        </span>
-      </a>
-      <div class="top-actions">
-        <span id="group-badge" class="season-pill"><i></i> 官方分组同步中…</span>
-        <label class="theme-picker" for="theme-palette">
-          <span>配色</span>
-          <select id="theme-palette" aria-label="配色方案">
-            <option value="teal" selected>深青暖橙</option>
-            <option value="burgundy">酒红米白</option>
-            <option value="butter">奶油巧蓝</option>
-            <option value="purple">深紫潘通</option>
-          </select>
-        </label>
-        <label class="theme-picker" for="font-scale">
-          <span>字号</span>
-          <select id="font-scale" aria-label="整体字号">
-            <option value="compact">紧凑</option>
-            <option value="normal" selected>标准</option>
-            <option value="large">偏大</option>
-          </select>
-        </label>
-        <button id="refresh-btn" class="icon-button" type="button" aria-label="强制刷新外部数据源" title="强制刷新数据源">↻</button>
+      <div class="brand">
+        <span class="brand-index">C1</span>
+        <div>
+          <strong class="brand-name">CHOSEN ONE LAB</strong>
+          <small class="brand-meta" id="account-meta">正在连接账号…</small>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="ddl-inline" title="距离本轮 FPL 官方截止">
+          <span class="eyebrow-inline">DDL</span>
+          <b id="ddl-timer">--:--:--</b>
+          <small id="ddl-date">—</small>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="配色主题">
+          <button type="button" class="theme-btn active" data-theme-pick="deep-teal">深青</button>
+          <button type="button" class="theme-btn" data-theme-pick="cream-yellow">奶油</button>
+          <button type="button" class="theme-btn" data-theme-pick="burgundy">酒红</button>
+          <button type="button" class="theme-btn" data-theme-pick="deep-purple">深紫</button>
+        </div>
+
+        <button id="refresh-data" class="btn btn-ghost" type="button" title="刷新最新数据">↻</button>
+        <button id="quick-sync-top" class="btn btn-accent" type="button">同步双联赛 →</button>
       </div>
     </header>
 
-    <main class="app-view">
-      <section class="hero">
-        <div class="hero-lead">
-          <p class="eyebrow">CHOSEN 1 · ANTI-COLLISION DECISION ENGINE (NO MARKET VALUE)</p>
-          <h1>先独选存活，<em>再收割分池。</em></h1>
-          <p class="hero-copy">融合 FPL 赛场统计、Elevenify 预测、盘口赔率与 WhoScored 三路镜像错位，并行追踪 5 套 What-If 策略并一键加密同步。</p>
-        </div>
-        <div class="hero-note">
-          <span class="pulse"></span>
+    <!-- Swiss Header Band: Round + Dual-League Switcher + 4-Tab Workspace Navigation -->
+    <section class="workspace-head">
+      <div class="workspace-head-row">
+        <div class="league-strip" id="league-switcher" role="tablist" aria-label="切换联赛"></div>
+        <div class="round-strip" id="round-tabs" role="tablist" aria-label="选择轮次"></div>
+      </div>
+
+      <nav class="swiss-nav" id="main-nav" role="tablist" aria-label="工作区模块">
+        <button type="button" class="swiss-nav-btn active" data-section="lineup">
+          <span class="nav-num">01</span>
+          <span class="nav-label">本轮方案</span>
+        </button>
+        <button type="button" class="swiss-nav-btn" data-section="forecasts">
+          <span class="nav-num">02</span>
+          <span class="nav-label">对手 Top-3 预测</span>
+          <span class="nav-badge" id="nav-opp-count">11人</span>
+        </button>
+        <button type="button" class="swiss-nav-btn" data-section="pool">
+          <span class="nav-num">03</span>
+          <span class="nav-label">球员池与 Top 5</span>
+        </button>
+        <button type="button" class="swiss-nav-btn" data-section="review">
+          <span class="nav-num">04</span>
+          <span class="nav-label">复盘与排行</span>
+        </button>
+      </nav>
+    </section>
+
+    <div id="loading-banner" class="loading-banner">
+      正在同步 FPL、Elevenify、赔率、WhoScored 与 Chosen 1 双联赛预测矩阵…
+    </div>
+
+    <main id="app-content" class="hidden">
+      <!-- ==================== 01 · 本轮方案 (LINEUP) ==================== -->
+      <section class="tab-panel" id="panel-lineup">
+        <div class="section-intro">
           <div>
-            <b id="live-state">正在连接数据源…</b>
-            <small id="live-detail">同步 Chosen 1 赛程与四源特征</small>
-            <div class="live-freshness">
-              <div class="live-freshness-row"><span>FPL 官方统计</span><b id="fresh-fpl">—</b></div>
-              <div class="live-freshness-row"><span>Elevenify / 赔率</span><b id="fresh-odds">—</b></div>
-              <div class="live-freshness-row"><span>WhoScored 三路</span><b id="fresh-ws">—</b></div>
+            <p class="eyebrow" id="active-strat-code">GW16 · S1</p>
+            <h1 id="active-strat-title">本轮最优反制方案</h1>
+            <p class="lead" id="active-strat-desc">—</p>
+          </div>
+          <div class="section-intro-actions">
+            <button type="button" id="toggle-tuning-drawer" class="btn btn-outline">⚙ 策略与权重调优</button>
+            <button type="button" id="submit-lineup" class="btn btn-accent">一口气同步双联赛方案 →</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Strategy & Weights Tuning Drawer (keeps default screen clean!) -->
+        <section id="tuning-drawer" class="swiss-box tuning-drawer hidden">
+          <div class="tuning-row">
+            <label class="field">
+              <span>执行策略</span>
+              <select id="strategy-mode">
+                <option value="auto">自动择优（What-If 最高分）</option>
+                <option value="balanced_v1">[S1] 二阶画像均衡方案（分组赛主推）</option>
+                <option value="pool_scavenger">[S2] 分池食腐猎手（大乱斗主推）</option>
+                <option value="whoscored_lane">[S3] WhoScored 三路专杀</option>
+                <option value="blindspot_sniper">[S4] 次热门盲区狙击</option>
+                <option value="ceiling_supersub">[S5] 高上限爆点与 1.5x 奇兵</option>
+                <option value="custom">[CUS] 自定义权重</option>
+              </select>
+            </label>
+            <label class="field field-sm">
+              <span>联赛人数 K</span>
+              <input id="group-size-k" type="number" min="2" max="40" step="1" value="12">
+            </label>
+            <label class="field field-sm">
+              <span>防撞系数 α</span>
+              <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.05" value="1.25">
+            </label>
+            <div class="tuning-apply-wrap">
+              <span id="pending-hint" class="pending-hint hidden">参数已改，点击应用</span>
+              <button id="apply-prefs" class="btn btn-accent" type="button">应用并重算 ↻</button>
             </div>
+          </div>
+
+          <div class="weights-grid">
+            <label class="weight-item">
+              <span>FPL 统计 <b id="w-fpl-pct">42%</b></span>
+              <div class="weight-inputs">
+                <input type="range" id="w-fpl" min="0" max="100" step="1">
+                <input type="number" id="w-fpl-num" min="0" max="100" step="1">
+              </div>
+            </label>
+            <label class="weight-item">
+              <span>WhoScored <b id="w-whoscored-pct">28%</b></span>
+              <div class="weight-inputs">
+                <input type="range" id="w-whoscored" min="0" max="100" step="1">
+                <input type="number" id="w-whoscored-num" min="0" max="100" step="1">
+              </div>
+            </label>
+            <label class="weight-item">
+              <span>Elevenify <b id="w-elevenify-pct">18%</b></span>
+              <div class="weight-inputs">
+                <input type="range" id="w-elevenify" min="0" max="100" step="1">
+                <input type="number" id="w-elevenify-num" min="0" max="100" step="1">
+              </div>
+            </label>
+            <label class="weight-item">
+              <span>市场赔率 <b id="w-odds-pct">12%</b></span>
+              <div class="weight-inputs">
+                <input type="range" id="w-odds" min="0" max="100" step="1">
+                <input type="number" id="w-odds-num" min="0" max="100" step="1">
+              </div>
+            </label>
+          </div>
+
+          <div class="constraints-grid">
+            <div class="constraint-col">
+              <label for="must-search">Must Have（锁定必选）</label>
+              <input id="must-search" type="search" placeholder="输入球员名锁定…">
+              <div id="must-results" class="search-dropdown hidden"></div>
+              <div id="must-chips" class="chip-row"></div>
+            </div>
+            <div class="constraint-col">
+              <label for="exclude-search">Exclude（排除拉黑）</label>
+              <input id="exclude-search" type="search" placeholder="输入球员名排除…">
+              <div id="exclude-results" class="search-dropdown hidden"></div>
+              <div id="exclude-chips" class="chip-row"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Airy 3-Column Swiss KPI Strip -->
+        <div class="kpi-grid-3">
+          <div class="kpi-cell">
+            <span class="eyebrow">EXPECTED VALUE</span>
+            <strong id="kpi-total-ev">—</strong>
+            <small id="kpi-base-xp">自身期望 — · 单场封顶 20</small>
+          </div>
+          <div class="kpi-cell">
+            <span class="eyebrow">UNIQUE SURVIVAL</span>
+            <strong id="kpi-survival">—</strong>
+            <small id="kpi-group-k">基于异质对手预测矩阵</small>
+          </div>
+          <div class="kpi-cell">
+            <span class="eyebrow">GW16 FULL POOL BONUS</span>
+            <strong id="kpi-pool-gain">—</strong>
+            <small>全额吃池（单人上限 10 / 含 ≥10 分结界）</small>
+          </div>
+        </div>
+
+        <div id="sync-diff-banner" class="sync-banner hidden" role="status"></div>
+
+        <!-- Sub-view Switcher inside Tab 01 -->
+        <div class="subbar">
+          <div class="subtabs" role="tablist">
+            <button class="subtab active" type="button" data-tab="recommended">推荐阵容（10场）</button>
+            <button class="subtab" type="button" data-tab="submitted">账号已存 <span id="submitted-count-badge">0/10</span></button>
+            <button class="subtab" type="button" data-tab="matrix">5 套方案横向对比</button>
+          </div>
+          <div class="carousel-controls" id="rec-carousel-controls">
+            <span id="rec-page-label" class="muted">第 1 / 2 页</span>
+            <div id="rec-dots" class="dots"></div>
+            <button id="rec-prev" class="icon-btn" type="button" aria-label="上一页">‹</button>
+            <button id="rec-next" class="icon-btn" type="button" aria-label="下一页">›</button>
+          </div>
+        </div>
+
+        <div id="picks-view-recommended">
+          <div id="rec-cards-grid" class="rec-grid"></div>
+        </div>
+        <div id="picks-view-submitted" class="submitted-grid hidden"></div>
+        <div id="picks-view-matrix" class="table-wrap hidden"></div>
+      </section>
+
+      <!-- ==================== 02 · 对手 TOP-3 预测 (FORECASTS) ==================== -->
+      <section class="tab-panel hidden" id="panel-forecasts">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">OPPONENT TOP-3 PROBABILITY FORECAST</p>
+            <h1 id="forecast-section-title">本轮逐对手选人概率预测</h1>
+            <p class="lead" id="forecast-section-sub">先按每位同组对手的历史风格预测单场 Top-3 选人概率，再反向求解我方数学最优反制解。</p>
+          </div>
+          <div class="forecast-meta-pill" id="forecast-league-pill">—</div>
+        </div>
+
+        <!-- 10-Fixture Pill Selector -->
+        <div class="fixture-pill-bar" id="forecast-fixture-pills" role="tablist" aria-label="选择场次查看对手预测"></div>
+
+        <!-- Selected Match Collision Radar + Our Counter-Pick Banner -->
+        <div class="radar-banner" id="forecast-radar-banner"></div>
+
+        <!-- Spacious 3-Column Swiss Grid of Named Opponents' Top-3 Probability Cards -->
+        <div class="opp-forecast-grid" id="opp-forecast-cards"></div>
+      </section>
+
+      <!-- ==================== 03 · 球员池与 TOP 5 (POOL) ==================== -->
+      <section class="tab-panel hidden" id="panel-pool">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">MATCH LEADERS & FULL CANDIDATE POOL</p>
+            <h1>每场预期得分前 5 与全候选池</h1>
+          </div>
+          <div class="pool-top5-controls">
+            <select id="top5-fixture-filter"><option value="">全部场次（双场轮播）</option></select>
+            <button id="top5-prev" class="icon-btn" type="button">‹</button>
+            <button id="top5-next" class="icon-btn" type="button">›</button>
+          </div>
+        </div>
+
+        <div id="top5-dual-grid" class="top5-grid"></div>
+
+        <div class="swiss-box pool-box">
+          <div class="pool-toolbar">
+            <div class="pool-filters">
+              <select id="filter-team"><option value="">全部球队</option></select>
+              <select id="filter-fixture"><option value="">全部场次</option></select>
+              <select id="filter-pos">
+                <option value="">全部位置</option>
+                <option value="GKP">GKP</option>
+                <option value="DEF">DEF</option>
+                <option value="MID">MID</option>
+                <option value="FWD">FWD</option>
+              </select>
+              <input id="filter-name" type="search" placeholder="搜索球员姓名…">
+            </div>
+            <span id="candidate-page-info" class="muted"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="swiss-table">
+              <thead>
+                <tr>
+                  <th>球员</th>
+                  <th>对阵</th>
+                  <th class="sortable" data-sort="ownership">持有 <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="survival">独选存活 <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="whoscored">WS <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="elevenify">Elv <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="ownPts">自身 E[X] <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="pool">全额池 <span class="sort-ind"></span></th>
+                  <th class="sortable is-active-sort" data-sort="ev">综合 EV <span class="sort-ind">▼</span></th>
+                </tr>
+              </thead>
+              <tbody id="candidate-rows"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <button id="cand-prev" class="btn btn-ghost" type="button">← 上一页</button>
+            <button id="cand-next" class="btn btn-ghost" type="button">下一页 →</button>
           </div>
         </div>
       </section>
 
-      <section class="toolbar">
-        <div id="gw-tabs" class="date-tabs" role="tablist" aria-label="比赛轮次"></div>
-        <div class="toolbar-right">
-          <span id="round-meta" class="muted"></span>
-          <button id="quick-sync-top" class="button button-accent" type="button">一口气同步双联赛方案 <span>→</span></button>
-        </div>
-      </section>
-
-      <!-- 双联赛方案切换栏：分组赛 (南极组) vs 企鹅大乱斗 -->
-      <section id="league-switcher" class="league-switcher" aria-label="双联赛方案切换"></section>
-
-      <section class="decision-toolbar" aria-label="策略与权重控制台">
-        <div class="decision-row-primary">
-          <label class="mode-select-label">
-            <span id="mode-league-prefix">当前联赛方案</span>
-            <select id="strategy-mode">
-              <option value="auto">自动择优（按本联赛 What-If 历史最高分）</option>
-              <option value="balanced_v1">[S1] 二阶画像均衡方案（分组赛主推）</option>
-              <option value="pool_scavenger">[S2] 分池食腐猎手（大乱斗主推 · 蹲分池）</option>
-              <option value="whoscored_lane">[S3] WhoScored 三路专杀</option>
-              <option value="blindspot_sniper">[S4] 次热门盲区狙击（心理真空带）</option>
-              <option value="ceiling_supersub">[S5] 高上限爆点与 1.5x 奇兵</option>
-              <option value="custom">[CUS] 自定义四源权重</option>
-            </select>
-          </label>
-
-          <label class="k-control" for="group-size-k" title="当前联赛参与博弈的人数 K">
-            <span>联赛人数 K</span>
-            <input id="group-size-k" type="number" min="2" max="40" step="1" value="12">
-          </label>
-
-          <label class="k-control" for="anti-alpha" title="1.0 为画像异质性客观存活概率；调高更偏向冷门食腐，调低更敢抢中温高分点">
-            <span>防撞车系数 α</span>
-            <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.05" value="1.12">
-          </label>
-
-          <span id="pending-hint" class="pending-hint hidden">参数已改动，点击右侧应用生效</span>
-          <button id="apply-prefs" class="button button-outline apply-button" type="button">应用并重算方案 <span>↻</span></button>
+      <!-- ==================== 04 · 复盘与排行 (REVIEW) ==================== -->
+      <section class="tab-panel hidden" id="panel-review">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">POST-ROUND AUDIT & STANDINGS</p>
+            <h1>预测命中率复盘与策略积分榜</h1>
+            <p class="lead">精简呈现历史预测命中率、自动迭代校准与 5 套 What-If 策略表现；点击任意对手查看 10 场逐场明细。</p>
+          </div>
+          <span class="forecast-meta-pill" id="whatif-rounds-badge">已追踪 0 轮</span>
         </div>
 
-        <div class="weight-controls">
-          <label>
-            <span>FPL 统计</span>
-            <input type="range" id="w-fpl" min="0" max="100" step="1">
-            <input type="number" id="w-fpl-num" min="0" max="100" step="1" aria-label="FPL 统计权重">
-            <b id="w-fpl-pct">35%</b>
-          </label>
-          <label>
-            <span>Elevenify</span>
-            <input type="range" id="w-elevenify" min="0" max="100" step="1">
-            <input type="number" id="w-elevenify-num" min="0" max="100" step="1" aria-label="Elevenify 权重">
-            <b id="w-elevenify-pct">25%</b>
-          </label>
-          <label>
-            <span>市场赔率</span>
-            <input type="range" id="w-odds" min="0" max="100" step="1">
-            <input type="number" id="w-odds-num" min="0" max="100" step="1" aria-label="市场赔率权重">
-            <b id="w-odds-pct">15%</b>
-          </label>
-          <label>
-            <span>WhoScored 三路</span>
-            <input type="range" id="w-whoscored" min="0" max="100" step="1">
-            <input type="number" id="w-whoscored-num" min="0" max="100" step="1" aria-label="WhoScored 权重">
-            <b id="w-whoscored-pct">25%</b>
-          </label>
-          <span class="market-zero-pill" title="已按要求从预期得分模型中完全剔除 Market Value 身价/持有率偏置">Market Value: 0% (已剔除)</span>
-        </div>
+        <!-- Block A: Clean Opponent Top-3 Forecast Audit -->
+        <section class="swiss-box review-block" id="forecast-audit-panel"></section>
 
-        <div class="player-constraints">
-          <div class="constraint-picker">
-            <label for="must-search">Must Have <small>锁定该场必选此人</small></label>
-            <div class="player-search">
-              <input id="must-search" autocomplete="off" placeholder="搜索本轮球员姓名 / 球队缩写…">
-              <div id="must-results" class="player-suggestions hidden"></div>
-            </div>
-          </div>
-          <div class="constraint-picker">
-            <label for="exclude-search">Exclude <small>排除伤疑或不想碰的人</small></label>
-            <div class="player-search">
-              <input id="exclude-search" autocomplete="off" placeholder="搜索要排除的球员姓名…">
-              <div id="exclude-results" class="player-suggestions hidden"></div>
-            </div>
-          </div>
-          <div class="constraint-chips-row">
-            <div class="chip-group"><span>已锁定必选：</span><div id="must-chips" class="chips-wrap"></div></div>
-            <div class="chip-group"><span>已排除候选：</span><div id="exclude-chips" class="chips-wrap"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="loading-card" class="loading-card">
-        <div class="loader"></div>
-        <span id="loading-text">正在拉取 Chosen 1 赛程与计算 5 套 What-If 策略…</span>
-      </section>
-
-      <section id="dashboard" class="dashboard hidden">
-        <!-- 主推荐卡片：每页 5 人双页跑马灯 + 悬停暂停 + 一键加密同步 -->
-        <article class="lineup-card">
-          <div class="card-heading">
-            <div>
-              <p class="eyebrow"><span id="active-strat-code">S1</span> · <span id="active-gw-label">GW15</span></p>
-              <div class="lineup-title-row">
-                <h2 id="active-strat-title">本轮推荐选人</h2>
-                <span id="ddl-countdown" class="ddl-countdown">
-                  <span class="ddl-label">距离截止</span>
-                  <strong id="ddl-timer">--:--:--</strong>
-                  <small id="ddl-date"></small>
-                </span>
-              </div>
-            </div>
-            <div class="lineup-heading-actions">
-              <span id="active-strat-badge" class="formation-pill">默认主推</span>
-            </div>
-          </div>
-
-          <p id="active-strat-desc" class="strat-desc"></p>
-
-          <div class="lineup-view-tabs" role="tablist">
-            <button class="lineup-view-tab active" type="button" data-tab="recommended">推荐方案 (每页 5 人轮播)</button>
-            <button class="lineup-view-tab" type="button" data-tab="submitted">账号已提交 (<span id="submitted-count-badge">0</span>)</button>
-            <button class="lineup-view-tab" type="button" data-tab="matrix">5 套方案横向对比</button>
-          </div>
-
-          <div class="score-strip">
-            <div>
-              <small>模型预期总 EV</small>
-              <strong id="kpi-total-ev">—</strong>
-              <span id="kpi-base-xp">自身期望分 — · 单场封顶 20</span>
-            </div>
-            <div>
-              <small>平均独选存活率</small>
-              <strong id="kpi-survival">—</strong>
-              <span id="kpi-group-k">基于 K=8 小组博弈估算</span>
-            </div>
-            <div>
-              <small>预期全额分池贡献</small>
-              <strong id="kpi-pool-gain">—</strong>
-              <span>GW16+ 全额吃池（单人上限 10 / 整场上限 20 · 含 ≥10 分结界）</span>
-            </div>
-          </div>
-
-          <div id="sync-diff-banner" class="sync-diff-banner hidden" role="status"></div>
-
-          <!-- 推荐视图：每页 5 名球员，支持左右切换与自动跑马灯，悬停暂停 -->
-          <div id="picks-view-recommended" class="rec-carousel-shell">
-            <div class="carousel-bar">
-              <div class="carousel-meta">
-                <span id="rec-page-label" class="carousel-page-label">第 1 / 2 页 · 场次 1–5</span>
-                <span id="rec-autoplay-pill" class="autoplay-pill">● 自动轮播中（悬停暂停）</span>
-              </div>
-              <div class="carousel-controls">
-                <div id="rec-dots" class="carousel-dots"></div>
-                <button id="rec-prev" class="carousel-btn" type="button" aria-label="上一页">‹</button>
-                <button id="rec-next" class="carousel-btn" type="button" aria-label="下一页">›</button>
-              </div>
-            </div>
-            <div id="rec-cards-grid" class="rec-cards-grid"></div>
-          </div>
-
-          <div id="picks-view-submitted" class="picks-list hidden"></div>
-          <div id="picks-view-matrix" class="matrix-wrap hidden"></div>
-
-          <footer class="lineup-footer">
-            <div class="confidence">
-              <span id="sync-dot" class="confidence-dot"></span>
-              <span id="sync-status-text">正在核对 Chosen 1 账号提交状态…</span>
-            </div>
-            <div class="lineup-sync-actions">
-              <button id="submit-lineup" class="button button-accent" type="button">一口气同步双联赛方案 <span>→</span></button>
-            </div>
-          </footer>
-        </article>
-
-        <!-- 新增模块：每场比赛预期得分 TOP 5（双场左右跑马灯 + 按比赛筛选） -->
-        <article class="top5-showcase-card" id="top5-carousel-shell">
-          <div class="card-heading">
-            <div>
-              <p class="eyebrow">MATCH EXPECTED SCORE LEADERS · DUAL-FIXTURE MARQUEE</p>
-              <h2>每场比赛预期得分前 5 名</h2>
-            </div>
-            <div class="top5-toolbar">
-              <label class="top5-filter-label">
-                <span>按比赛筛选</span>
-                <select id="top5-fixture-filter">
-                  <option value="">全部场次（双场自动轮播）</option>
-                </select>
-              </label>
-              <span id="top5-autoplay-pill" class="autoplay-pill">● 自动轮播中（悬停暂停）</span>
-              <div class="carousel-controls">
-                <div id="top5-dots" class="carousel-dots"></div>
-                <button id="top5-prev" class="carousel-btn" type="button" aria-label="上一组两场">‹</button>
-                <button id="top5-next" class="carousel-btn" type="button" aria-label="下一组两场">›</button>
-              </div>
-            </div>
-          </div>
-          <div id="top5-dual-grid" class="top5-dual-grid"></div>
-        </article>
-
-        <!-- 左主栏：全候选球员池（支持球队筛选 + 点击表头双向排序） + What-If 5 方案长期榜单 -->
-        <div class="main-column">
-          <article class="table-card">
-            <div class="card-heading">
+        <!-- Block B: 2-Column Clean Split (What-If 5-Strategy Table + League Standings) -->
+        <div class="review-split">
+          <section class="swiss-box review-block">
+            <div class="block-head">
               <div>
-                <p class="eyebrow">CANDIDATE POOL · FOUR-EXPERT BREAKDOWN</p>
-                <h2>本轮全候选球员池</h2>
-              </div>
-              <div class="candidate-filters">
-                <label>球队
-                  <select id="filter-team"><option value="">全部球队</option></select>
-                </label>
-                <label>场次
-                  <select id="filter-fixture"><option value="">全部场次</option></select>
-                </label>
-                <label>位置
-                  <select id="filter-pos">
-                    <option value="">全部</option>
-                    <option value="GKP">GKP</option>
-                    <option value="DEF">DEF</option>
-                    <option value="MID">MID</option>
-                    <option value="FWD">FWD</option>
-                  </select>
-                </label>
-                <label>搜索
-                  <input id="filter-name" placeholder="球员姓名…">
-                </label>
+                <p class="eyebrow">WHAT-IF BENCHMARK</p>
+                <h2>5 套方案回测积分榜</h2>
               </div>
             </div>
-            <p class="card-subcopy">提示：点击下方带箭头的表头（FPL 持有、独选存活、FPL/Elv/赔/WS、自身 E[X]、分池红利、综合 EV）即可按从高到低或从低到高排序。</p>
+            <div id="expert-loss-banner" class="loss-line hidden"></div>
             <div class="table-wrap">
-              <table class="pool-table">
+              <table class="swiss-table">
                 <thead>
                   <tr>
-                    <th>球员</th>
-                    <th>对阵</th>
-                    <th class="sortable" data-sort="ownership">FPL 持有 <span class="sort-ind"></span></th>
-                    <th class="sortable" data-sort="survival">独选存活 <span class="sort-ind"></span></th>
-                    <th class="sortable" data-sort="whoscored">WS 分 <span class="sort-ind"></span></th>
-                    <th class="sortable" data-sort="elevenify">Elv 分 <span class="sort-ind"></span></th>
-                    <th class="sortable" data-sort="ownPts">自身 E[X] <span class="sort-ind"></span></th>
-                    <th class="sortable" data-sort="pool">分池 +E[B] <span class="sort-ind"></span></th>
-                    <th class="sortable is-active-sort" data-sort="ev">综合 EV <span class="sort-ind">▼</span></th>
-                  </tr>
-                </thead>
-                <tbody id="candidate-rows"></tbody>
-              </table>
-            </div>
-            <div class="candidate-pagination">
-              <span id="candidate-page-info"></span>
-              <div>
-                <button id="cand-prev" class="button button-subtle" type="button">上一页</button>
-                <button id="cand-next" class="button button-subtle" type="button">下一页</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="table-card whatif-card">
-            <div class="card-heading">
-              <div>
-                <p class="eyebrow">WHAT-IF BENCHMARK · 2–3 MONTH LIVE EXPERIMENT</p>
-                <h2>5 套方案并行回测积分榜</h2>
-              </div>
-              <span id="whatif-rounds-badge" class="formation-pill">已追踪 0 轮</span>
-            </div>
-            <p class="card-subcopy">每轮截止前自动锁定 S1–S5 各自选人快照；赛后按 Chosen 1 官方规则代入当前联赛真实房间算分，并统计后悔值 Regret Loss 与四源预测 MAE/RMSE。</p>
-            <div id="expert-loss-banner" class="expert-loss-banner hidden"></div>
-            <div class="table-wrap">
-              <table class="whatif-table">
-                <thead>
-                  <tr>
-                    <th>排名</th>
+                    <th>#</th>
                     <th>策略方案</th>
-                    <th>已测轮次</th>
-                    <th>累计总分</th>
-                    <th>轮均分</th>
-                    <th>轮均后悔 Loss</th>
-                    <th>榜首次数</th>
-                    <th>独选命中率</th>
-                    <th>本轮预期 EV</th>
-                    <th>操作</th>
+                    <th>累计分</th>
+                    <th>后悔 Loss</th>
+                    <th>独选率</th>
+                    <th>本轮 EV</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody id="whatif-leaderboard-rows"></tbody>
               </table>
             </div>
-            <div id="whatif-round-details" class="whatif-round-details"></div>
-          </article>
+          </section>
+
+          <section class="swiss-box review-block">
+            <div class="block-head">
+              <div>
+                <p class="eyebrow">LEAGUE STANDINGS</p>
+                <h2 id="standings-title">本联赛实盘总榜</h2>
+              </div>
+            </div>
+            <div id="standings-list" class="standings-list"></div>
+          </section>
         </div>
-
-        <!-- 右侧栏：同组对手画像分析（位置/价格/追高抄底/提交时间） + 小组总榜 + 核心公式 -->
-        <aside class="side-column">
-          <article class="side-card">
-            <div class="side-title">
-              <span class="mini-icon">◎</span>
-              <div>
-                <p class="eyebrow">OPPONENT PROFILING · GROUP INTEL</p>
-                <h3>同组对手选人画像</h3>
-              </div>
-            </div>
-            <p id="opponent-status-note" class="side-note">正在读取当前分组与历史选人样本…</p>
-            <div id="opponent-profiles-list" class="opponent-list"></div>
-          </article>
-
-          <article class="side-card">
-            <div class="side-title">
-              <span class="mini-icon">↑</span>
-              <div>
-                <p class="eyebrow">MY GROUP STANDINGS</p>
-                <h3>当前小组实时积分榜</h3>
-              </div>
-            </div>
-            <div id="standings-list" class="league-list"></div>
-          </article>
-
-          <article class="side-card rules-card">
-            <div class="side-title">
-              <span class="mini-icon">⌘</span>
-              <div>
-                <p class="eyebrow">MODEL ARCHITECTURE · V1.1</p>
-                <h3>核心博弈公式</h3>
-              </div>
-            </div>
-            <div class="formula">
-              EV<sub>i</sub> = (1 − p<sub>i</sub>)<sup>(K−1)α</sup> × min(20, E[X<sub>i</sub>] + E[B<sub>−i</sub>])
-            </div>
-            <div class="rule-row"><span>得分数据源</span><b>FPL + Elevenify + 赔率 + WS</b></div>
-            <div class="rule-row"><span>Market Value</span><b>已剔除 (0% 权重)</b></div>
-            <div class="rule-row"><span>替补加成建模</span><b>p<sub>sub</sub> × 1.5× 收益</b></div>
-            <div class="rule-row"><span>提交加密协议</span><b>drand 时间锁 + AES-GCM</b></div>
-          </article>
-        </aside>
       </section>
-
-      <footer>
-        <span>CHOSEN ONE STRATEGY LAB · FPL MATCHDAY ENGINE</span>
-        <span>数据生成时间 <b id="generated-at">—</b></span>
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <span>CHOSEN ONE LAB · SWISS EDITION</span>
+      <span id="data-source-footer">Market Value = 0% · GW16+ 撞选分结界与全额吃池引擎</span>
+    </footer>
   </div>
 
-  <!-- 单场与球员决策依据弹窗 -->
-  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+  <!-- Match Detail Dialog (Single Match Breakdown + Lock Must-Have) -->
+  <dialog id="detail-dialog" class="swiss-dialog">
     <div class="dialog-head">
       <div>
-        <p id="detail-eyebrow" class="eyebrow">MATCH &amp; PLAYER BREAKDOWN</p>
-        <h3 id="detail-title">决策拆解</h3>
+        <p class="eyebrow" id="detail-eyebrow">MATCH BREAKDOWN</p>
+        <h3 id="detail-title">单场决策拆解</h3>
       </div>
-      <button id="close-detail" class="icon-button" type="button" aria-label="关闭">×</button>
+      <button type="button" class="icon-btn" id="close-detail">✕</button>
     </div>
-    <div id="detail-body" class="reason-body"></div>
+    <div id="detail-body" class="dialog-body"></div>
   </dialog>
 
-  <!-- 同步提交到 Chosen 1 确认弹窗 -->
-  <dialog id="submit-confirm-dialog" aria-labelledby="submit-confirm-title">
+  <!-- Opponent 10-Match Audit Detail Dialog (keeps Review page airy!) -->
+  <dialog id="audit-opp-dialog" class="swiss-dialog">
     <div class="dialog-head">
       <div>
-        <p class="eyebrow">TIMELOCK ENCRYPTED SYNC</p>
-        <h3 id="submit-confirm-title">确认同步提交到 Chosen 1</h3>
+        <p class="eyebrow" id="audit-opp-eyebrow">OPPONENT AUDIT</p>
+        <h3 id="audit-opp-title">对手预测 vs 实际核对</h3>
       </div>
-      <button id="cancel-submit-top" class="icon-button" type="button" aria-label="关闭">×</button>
+      <button type="button" class="icon-btn" id="close-audit-opp">✕</button>
     </div>
-    <div id="submit-confirm-summary" class="submit-confirm-summary"></div>
+    <div id="audit-opp-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Dual-League Sync Confirmation Dialog -->
+  <dialog id="submit-confirm-dialog" class="swiss-dialog">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">DUAL-LEAGUE TIMELOCK SYNC</p>
+        <h3 id="submit-confirm-title">确认一口气同步双联赛方案</h3>
+      </div>
+      <button type="button" class="icon-btn" id="close-submit">✕</button>
+    </div>
+    <div id="submit-confirm-summary" class="dual-sync-wrap"></div>
     <div id="submit-token-wrap" class="hidden">
-      <label class="submit-token-label" for="submit-token">网页提交口令</label>
-      <input id="submit-token" class="submit-token-input" type="password" autocomplete="off" placeholder="输入 CHOSEN1_WEB_SUBMIT_TOKEN">
+      <label class="token-label" for="submit-token">部署安全口令</label>
+      <input id="submit-token" type="password" class="token-input" placeholder="输入 CHOSEN1_WEB_SUBMIT_TOKEN">
     </div>
-    <div id="submit-error" class="submit-token-error" role="alert"></div>
-    <div class="submit-dialog-actions">
-      <button id="cancel-submit-bottom" class="button button-subtle" type="button">取消</button>
-      <button id="confirm-submit-lineup" class="button button-accent" type="button">确认加密并同步提交</button>
+    <div id="submit-error" class="error-line"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" id="cancel-submit">取消</button>
+      <button type="button" class="btn btn-accent" id="confirm-submit-lineup">确认加密并同步</button>
     </div>
   </dialog>
 

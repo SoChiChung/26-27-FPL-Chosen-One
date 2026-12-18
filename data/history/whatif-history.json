@@ -1142,30 +1142,30 @@
             "145": 86,
             "146": 572,
             "147": 445,
-            "148": 362,
-            "149": 411,
+            "148": 368,
+            "149": 481,
             "150": 533
           },
-          "expectedEv": 44.23,
-          "expectedBaseXp": 53.46,
-          "avgSurvivalPct": 77
+          "expectedEv": 41.65,
+          "expectedBaseXp": 52.24,
+          "avgSurvivalPct": 73.8
         },
         "pool_scavenger": {
           "picks": {
-            "141": 67,
-            "142": 114,
-            "143": 36,
-            "144": 223,
-            "145": 95,
+            "141": 14,
+            "142": 127,
+            "143": 91,
+            "144": 647,
+            "145": 271,
             "146": 515,
             "147": 445,
             "148": 358,
             "149": 481,
             "150": 533
           },
-          "expectedEv": 37.16,
-          "expectedBaseXp": 41.76,
-          "avgSurvivalPct": 81.2
+          "expectedEv": 36.5,
+          "expectedBaseXp": 42.74,
+          "avgSurvivalPct": 78.1
         },
         "whoscored_lane": {
           "picks": {
@@ -1176,13 +1176,13 @@
             "145": 86,
             "146": 572,
             "147": 445,
-            "148": 362,
+            "148": 368,
             "149": 481,
             "150": 533
           },
-          "expectedEv": 43.46,
-          "expectedBaseXp": 50.72,
-          "avgSurvivalPct": 79
+          "expectedEv": 41.08,
+          "expectedBaseXp": 51.47,
+          "avgSurvivalPct": 73.8
         },
         "blindspot_sniper": {
           "picks": {
@@ -1193,13 +1193,13 @@
             "145": 86,
             "146": 572,
             "147": 445,
-            "148": 362,
+            "148": 368,
             "149": 481,
             "150": 534
           },
-          "expectedEv": 43.79,
-          "expectedBaseXp": 51.42,
-          "avgSurvivalPct": 78.8
+          "expectedEv": 41.48,
+          "expectedBaseXp": 52.06,
+          "avgSurvivalPct": 73.7
         },
         "ceiling_supersub": {
           "picks": {
@@ -1211,12 +1211,12 @@
             "146": 572,
             "147": 445,
             "148": 368,
-            "149": 411,
+            "149": 481,
             "150": 533
           },
-          "expectedEv": 44.93,
-          "expectedBaseXp": 55,
-          "avgSurvivalPct": 76.1
+          "expectedEv": 42.36,
+          "expectedBaseXp": 53.16,
+          "avgSurvivalPct": 73.8
         }
       },
       "settled": true,
@@ -1225,12 +1225,12 @@
           "roundId": "2026-15",
           "leagueId": 1,
           "event": 15,
-          "totalPoints": 56.7,
+          "totalPoints": 51.7,
           "myActualPoints": 16.4,
           "regretVsTopOpponent": 0,
           "simulatedRank": 1,
           "roomSize": 8,
-          "gapVsTopOpponent": 14,
+          "gapVsTopOpponent": 8.6,
           "uniqueHits": 7,
           "collisionCount": 3,
           "matchBreakdowns": [
@@ -1265,15 +1265,15 @@
             {
               "fixtureId": 148,
               "matchLabel": "LIV vs LEE",
-              "myPlayerId": 362,
-              "myPlayerName": "Jacquet",
+              "myPlayerId": 368,
+              "myPlayerName": "Szoboszlai",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 3,
               "poolBonusPts": 0,
-              "points": 8,
+              "points": 3,
               "collidedNames": [
                 "Stach"
               ]
@@ -1281,8 +1281,8 @@
             {
               "fixtureId": 149,
               "matchLabel": "MCI vs CHE",
-              "myPlayerId": 411,
-              "myPlayerName": "Haaland",
+              "myPlayerId": 481,
+              "myPlayerName": "Anderson",
               "status": "collision",
               "boosted": false,
               "barrierBroken": false,
@@ -1291,7 +1291,7 @@
               "poolBonusPts": 0,
               "points": 0,
               "collidedNames": [
-                "Haaland"
+                "Anderson"
               ]
             },
             {
@@ -1397,20 +1397,20 @@
           "roundId": "2026-15",
           "leagueId": 1,
           "event": 15,
-          "totalPoints": 44.9,
+          "totalPoints": 29.5,
           "myActualPoints": 16.4,
-          "regretVsTopOpponent": 0,
-          "simulatedRank": 1,
+          "regretVsTopOpponent": 9.1,
+          "simulatedRank": 5,
           "roomSize": 8,
-          "gapVsTopOpponent": 1.2,
-          "uniqueHits": 6,
-          "collisionCount": 4,
+          "gapVsTopOpponent": -9.1,
+          "uniqueHits": 5,
+          "collisionCount": 5,
           "matchBreakdowns": [
             {
               "fixtureId": 145,
               "matchLabel": "FUL vs BRE",
-              "myPlayerId": 95,
-              "myPlayerName": "O.Dango",
+              "myPlayerId": 271,
+              "myPlayerName": "Muniz",
               "status": "collision",
               "boosted": false,
               "barrierBroken": false,
@@ -1419,7 +1419,7 @@
               "poolBonusPts": 0,
               "points": 0,
               "collidedNames": [
-                "O.Dango"
+                "Muniz"
               ]
             },
             {
@@ -1471,31 +1471,32 @@
             {
               "fixtureId": 141,
               "matchLabel": "ARS vs BOU",
-              "myPlayerId": 67,
-              "myPlayerName": "Rayan",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 2,
-              "poolBonusPts": 2.5,
-              "points": 4.5,
-              "collidedNames": [
-                "Ødegaard"
-              ]
-            },
-            {
-              "fixtureId": 142,
-              "matchLabel": "BHA vs EVE",
-              "myPlayerId": 114,
-              "myPlayerName": "Boscagli",
+              "myPlayerId": 14,
+              "myPlayerName": "Eze",
               "status": "collision",
-              "boosted": false,
+              "boosted": true,
               "barrierBroken": false,
               "flashCard": false,
               "earnedPts": 0,
               "poolBonusPts": 0,
               "points": 0,
+              "collidedNames": [
+                "Ødegaard",
+                "Eze"
+              ]
+            },
+            {
+              "fixtureId": 142,
+              "matchLabel": "BHA vs EVE",
+              "myPlayerId": 127,
+              "myPlayerName": "Gomez",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 11,
+              "poolBonusPts": 0.33,
+              "points": 11.33,
               "collidedNames": [
                 "Boscagli"
               ]
@@ -1519,15 +1520,15 @@
             {
               "fixtureId": 143,
               "matchLabel": "COV vs AVL",
-              "myPlayerId": 36,
-              "myPlayerName": "Maatsen",
+              "myPlayerId": 91,
+              "myPlayerName": "Pinnock",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": -1,
               "poolBonusPts": 0.33,
-              "points": 8.33,
+              "points": -0.67,
               "collidedNames": [
                 "Thomas-Asante"
               ]
@@ -1535,17 +1536,18 @@
             {
               "fixtureId": 144,
               "matchLabel": "CRY vs MUN",
-              "myPlayerId": 223,
-              "myPlayerName": "Mateta",
-              "status": "unique",
+              "myPlayerId": 647,
+              "myPlayerName": "Osorio",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 13,
-              "poolBonusPts": 0.25,
-              "points": 13.25,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
-                "Dorgu"
+                "Dorgu",
+                "Osorio"
               ]
             },
             {
@@ -1570,12 +1572,12 @@
           "roundId": "2026-15",
           "leagueId": 1,
           "event": 15,
-          "totalPoints": 68,
+          "totalPoints": 63.1,
           "myActualPoints": 16.4,
           "regretVsTopOpponent": 0,
           "simulatedRank": 1,
           "roomSize": 8,
-          "gapVsTopOpponent": 24.9,
+          "gapVsTopOpponent": 20,
           "uniqueHits": 8,
           "collisionCount": 2,
           "matchBreakdowns": [
@@ -1610,15 +1612,15 @@
             {
               "fixtureId": 148,
               "matchLabel": "LIV vs LEE",
-              "myPlayerId": 362,
-              "myPlayerName": "Jacquet",
+              "myPlayerId": 368,
+              "myPlayerName": "Szoboszlai",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 3,
               "poolBonusPts": 0,
-              "points": 8,
+              "points": 3,
               "collidedNames": [
                 "Stach"
               ]
@@ -1741,12 +1743,12 @@
           "roundId": "2026-15",
           "leagueId": 1,
           "event": 15,
-          "totalPoints": 52.9,
+          "totalPoints": 47.9,
           "myActualPoints": 16.4,
           "regretVsTopOpponent": 0,
           "simulatedRank": 1,
           "roomSize": 8,
-          "gapVsTopOpponent": 9.6,
+          "gapVsTopOpponent": 4.6,
           "uniqueHits": 6,
           "collisionCount": 4,
           "matchBreakdowns": [
@@ -1781,15 +1783,15 @@
             {
               "fixtureId": 148,
               "matchLabel": "LIV vs LEE",
-              "myPlayerId": 362,
-              "myPlayerName": "Jacquet",
+              "myPlayerId": 368,
+              "myPlayerName": "Szoboszlai",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 3,
               "poolBonusPts": 0,
-              "points": 8,
+              "points": 3,
               "collidedNames": [
                 "Stach"
               ]
@@ -1918,7 +1920,7 @@
           "regretVsTopOpponent": 0,
           "simulatedRank": 1,
           "roomSize": 8,
-          "gapVsTopOpponent": 9,
+          "gapVsTopOpponent": 8.6,
           "uniqueHits": 7,
           "collisionCount": 3,
           "matchBreakdowns": [
@@ -1969,8 +1971,8 @@
             {
               "fixtureId": 149,
               "matchLabel": "MCI vs CHE",
-              "myPlayerId": 411,
-              "myPlayerName": "Haaland",
+              "myPlayerId": 481,
+              "myPlayerName": "Anderson",
               "status": "collision",
               "boosted": false,
               "barrierBroken": false,
@@ -1979,7 +1981,7 @@
               "poolBonusPts": 0,
               "points": 0,
               "collidedNames": [
-                "Haaland"
+                "Anderson"
               ]
             },
             {
@@ -2082,7 +2084,7 @@
           ]
         }
       },
-      "settledAt": "2026-12-18T04:44:23.936Z"
+      "settledAt": "2026-12-18T05:03:25.963Z"
     },
     "2026-15:L4": {
       "key": "2026-15:L4",
@@ -2098,73 +2100,56 @@
       "strategies": {
         "balanced_v1": {
           "picks": {
-            "141": 452,
+            "141": 31,
             "142": 504,
-            "143": 41,
-            "144": 223,
-            "145": 86,
-            "146": 572,
-            "147": 445,
-            "148": 362,
-            "149": 481,
-            "150": 533
+            "143": 183,
+            "144": 647,
+            "145": 271,
+            "146": 589,
+            "147": 459,
+            "148": 579,
+            "149": 391,
+            "150": 539
           },
-          "expectedEv": 37.63,
-          "expectedBaseXp": 47.78,
-          "avgSurvivalPct": 66.5
+          "expectedEv": 34.21,
+          "expectedBaseXp": 42.91,
+          "avgSurvivalPct": 66.1
         },
         "pool_scavenger": {
           "picks": {
-            "141": 67,
+            "141": 14,
             "142": 639,
-            "143": 36,
-            "144": 214,
-            "145": 95,
-            "146": 515,
-            "147": 459,
-            "148": 358,
-            "149": 481,
-            "150": 533
+            "143": 91,
+            "144": 647,
+            "145": 650,
+            "146": 522,
+            "147": 267,
+            "148": 339,
+            "149": 161,
+            "150": 474
           },
-          "expectedEv": 32.4,
-          "expectedBaseXp": 37.8,
-          "avgSurvivalPct": 69.1
+          "expectedEv": 30.59,
+          "expectedBaseXp": 32.64,
+          "avgSurvivalPct": 72.1
         },
         "whoscored_lane": {
           "picks": {
-            "141": 452,
+            "141": 31,
             "142": 504,
-            "143": 53,
-            "144": 223,
-            "145": 86,
+            "143": 183,
+            "144": 647,
+            "145": 650,
             "146": 572,
-            "147": 445,
-            "148": 362,
-            "149": 481,
-            "150": 533
+            "147": 459,
+            "148": 579,
+            "149": 157,
+            "150": 474
           },
-          "expectedEv": 37.71,
-          "expectedBaseXp": 49.29,
-          "avgSurvivalPct": 64.5
+          "expectedEv": 34.28,
+          "expectedBaseXp": 42.97,
+          "avgSurvivalPct": 65.7
         },
         "blindspot_sniper": {
-          "picks": {
-            "141": 15,
-            "142": 504,
-            "143": 53,
-            "144": 223,
-            "145": 86,
-            "146": 572,
-            "147": 445,
-            "148": 362,
-            "149": 481,
-            "150": 534
-          },
-          "expectedEv": 37.75,
-          "expectedBaseXp": 51.18,
-          "avgSurvivalPct": 62.3
-        },
-        "ceiling_supersub": {
           "picks": {
             "141": 15,
             "142": 504,
@@ -2174,12 +2159,29 @@
             "146": 572,
             "147": 445,
             "148": 362,
-            "149": 481,
-            "150": 533
+            "149": 391,
+            "150": 539
           },
-          "expectedEv": 38.48,
-          "expectedBaseXp": 52.48,
-          "avgSurvivalPct": 62.1
+          "expectedEv": 33.82,
+          "expectedBaseXp": 50.28,
+          "avgSurvivalPct": 56.8
+        },
+        "ceiling_supersub": {
+          "picks": {
+            "141": 31,
+            "142": 504,
+            "143": 183,
+            "144": 647,
+            "145": 271,
+            "146": 572,
+            "147": 313,
+            "148": 362,
+            "149": 391,
+            "150": 539
+          },
+          "expectedEv": 35.65,
+          "expectedBaseXp": 46.57,
+          "avgSurvivalPct": 64.2
         }
       },
       "settled": true,
@@ -2188,44 +2190,45 @@
           "roundId": "2026-15",
           "leagueId": 4,
           "event": 15,
-          "totalPoints": 84.5,
+          "totalPoints": 35.5,
           "myActualPoints": 8,
-          "regretVsTopOpponent": 0,
-          "simulatedRank": 1,
+          "regretVsTopOpponent": 12.9,
+          "simulatedRank": 3,
           "roomSize": 15,
-          "gapVsTopOpponent": 36.4,
-          "uniqueHits": 10,
-          "collisionCount": 0,
+          "gapVsTopOpponent": -12.9,
+          "uniqueHits": 8,
+          "collisionCount": 2,
           "matchBreakdowns": [
             {
               "fixtureId": 145,
               "matchLabel": "FUL vs BRE",
-              "myPlayerId": 86,
-              "myPlayerName": "Lewis-Potter",
-              "status": "unique",
+              "myPlayerId": 271,
+              "myPlayerName": "Muniz",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 9,
-              "poolBonusPts": 0.36,
-              "points": 9.36,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "Palacios",
-                "Damsgaard"
+                "Damsgaard",
+                "Muniz"
               ]
             },
             {
               "fixtureId": 147,
               "matchLabel": "IPS vs NEW",
-              "myPlayerId": 445,
-              "myPlayerName": "Thiaw",
+              "myPlayerId": 459,
+              "myPlayerName": "L.Miley",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 2,
               "poolBonusPts": 0,
-              "points": 8,
+              "points": 2,
               "collidedNames": [
                 "Elanga"
               ]
@@ -2233,8 +2236,8 @@
             {
               "fixtureId": 148,
               "matchLabel": "LIV vs LEE",
-              "myPlayerId": 362,
-              "myPlayerName": "Jacquet",
+              "myPlayerId": 579,
+              "myPlayerName": "Araujo",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
@@ -2250,15 +2253,15 @@
             {
               "fixtureId": 149,
               "matchLabel": "MCI vs CHE",
-              "myPlayerId": 481,
-              "myPlayerName": "Anderson",
+              "myPlayerId": 391,
+              "myPlayerName": "Gvardiol",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 3,
               "poolBonusPts": 1,
-              "points": 9,
+              "points": 4,
               "collidedNames": [
                 "Haaland",
                 "Lavia"
@@ -2267,15 +2270,15 @@
             {
               "fixtureId": 141,
               "matchLabel": "ARS vs BOU",
-              "myPlayerId": 452,
-              "myPlayerName": "Bruno G.",
+              "myPlayerId": 31,
+              "myPlayerName": "Konsa",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 9,
+              "earnedPts": 0,
               "poolBonusPts": 0.69,
-              "points": 9.69,
+              "points": 0.69,
               "collidedNames": [
                 "Saliba",
                 "Lewis-Skelly",
@@ -2304,15 +2307,15 @@
             {
               "fixtureId": 150,
               "matchLabel": "SUN vs NFO",
-              "myPlayerId": 533,
-              "myPlayerName": "Mukiele",
+              "myPlayerId": 539,
+              "myPlayerName": "O'Nien",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 3,
+              "earnedPts": 8,
               "poolBonusPts": 1.3,
-              "points": 4.3,
+              "points": 9.3,
               "collidedNames": [
                 "Gibbs-White",
                 "Delap"
@@ -2321,15 +2324,15 @@
             {
               "fixtureId": 143,
               "matchLabel": "COV vs AVL",
-              "myPlayerId": 41,
-              "myPlayerName": "Buendía",
+              "myPlayerId": 183,
+              "myPlayerName": "Rudoni",
               "status": "unique",
-              "boosted": true,
+              "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 6,
+              "earnedPts": 2,
               "poolBonusPts": 0.18,
-              "points": 6.18,
+              "points": 2.18,
               "collidedNames": [
                 "Sakamoto"
               ]
@@ -2337,32 +2340,33 @@
             {
               "fixtureId": 144,
               "matchLabel": "CRY vs MUN",
-              "myPlayerId": 223,
-              "myPlayerName": "Mateta",
-              "status": "unique",
+              "myPlayerId": 647,
+              "myPlayerName": "Osorio",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 13,
-              "poolBonusPts": 0.67,
-              "points": 13.67,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "B.Fernandes",
-                "Kamada"
+                "Kamada",
+                "Osorio"
               ]
             },
             {
               "fixtureId": 146,
               "matchLabel": "HUL vs TOT",
-              "myPlayerId": 572,
-              "myPlayerName": "Tzolakis",
+              "myPlayerId": 589,
+              "myPlayerName": "Gourna-Douath",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 10,
+              "earnedPts": 3,
               "poolBonusPts": 0.17,
-              "points": 10.17,
+              "points": 3.17,
               "collidedNames": [
                 "Williams-Barnett"
               ]
@@ -2373,20 +2377,53 @@
           "roundId": "2026-15",
           "leagueId": 4,
           "event": 15,
-          "totalPoints": 34.8,
+          "totalPoints": 7.8,
           "myActualPoints": 8,
-          "regretVsTopOpponent": 14.2,
-          "simulatedRank": 3,
+          "regretVsTopOpponent": 41,
+          "simulatedRank": 13,
           "roomSize": 15,
-          "gapVsTopOpponent": -14.2,
-          "uniqueHits": 7,
-          "collisionCount": 3,
+          "gapVsTopOpponent": -41,
+          "uniqueHits": 4,
+          "collisionCount": 6,
           "matchBreakdowns": [
             {
               "fixtureId": 145,
               "matchLabel": "FUL vs BRE",
-              "myPlayerId": 95,
-              "myPlayerName": "O.Dango",
+              "myPlayerId": 650,
+              "myPlayerName": "Affengruber",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 3,
+              "poolBonusPts": 0.36,
+              "points": 3.36,
+              "collidedNames": [
+                "Palacios",
+                "Damsgaard"
+              ]
+            },
+            {
+              "fixtureId": 147,
+              "matchLabel": "IPS vs NEW",
+              "myPlayerId": 267,
+              "myPlayerName": "Lukić",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 1,
+              "poolBonusPts": 0,
+              "points": 1,
+              "collidedNames": [
+                "Elanga"
+              ]
+            },
+            {
+              "fixtureId": 148,
+              "matchLabel": "LIV vs LEE",
+              "myPlayerId": 339,
+              "myPlayerName": "Longstaff",
               "status": "collision",
               "boosted": false,
               "barrierBroken": false,
@@ -2395,56 +2432,23 @@
               "poolBonusPts": 0,
               "points": 0,
               "collidedNames": [
-                "O.Dango",
-                "Palacios",
-                "Damsgaard"
-              ]
-            },
-            {
-              "fixtureId": 147,
-              "matchLabel": "IPS vs NEW",
-              "myPlayerId": 459,
-              "myPlayerName": "L.Miley",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 2,
-              "poolBonusPts": 0,
-              "points": 2,
-              "collidedNames": [
-                "Elanga"
-              ]
-            },
-            {
-              "fixtureId": 148,
-              "matchLabel": "LIV vs LEE",
-              "myPlayerId": 358,
-              "myPlayerName": "Kerkez",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 7,
-              "poolBonusPts": 0.9,
-              "points": 7.9,
-              "collidedNames": [
                 "Tanaka",
-                "Elvedi"
+                "Elvedi",
+                "Longstaff"
               ]
             },
             {
               "fixtureId": 149,
               "matchLabel": "MCI vs CHE",
-              "myPlayerId": 481,
-              "myPlayerName": "Anderson",
-              "status": "unique",
+              "myPlayerId": 161,
+              "myPlayerName": "Lavia",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
-              "poolBonusPts": 1,
-              "points": 9,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "Haaland",
                 "Lavia"
@@ -2453,15 +2457,15 @@
             {
               "fixtureId": 141,
               "matchLabel": "ARS vs BOU",
-              "myPlayerId": 67,
-              "myPlayerName": "Rayan",
-              "status": "collision",
-              "boosted": false,
+              "myPlayerId": 14,
+              "myPlayerName": "Eze",
+              "status": "unique",
+              "boosted": true,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 0,
-              "poolBonusPts": 0,
-              "points": 0,
+              "earnedPts": 1.5,
+              "poolBonusPts": 0.69,
+              "points": 2.19,
               "collidedNames": [
                 "Saliba",
                 "Lewis-Skelly",
@@ -2490,41 +2494,43 @@
             {
               "fixtureId": 150,
               "matchLabel": "SUN vs NFO",
-              "myPlayerId": 533,
-              "myPlayerName": "Mukiele",
-              "status": "unique",
+              "myPlayerId": 474,
+              "myPlayerName": "Jair Cunha",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 3,
-              "poolBonusPts": 1.3,
-              "points": 4.3,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "Gibbs-White",
-                "Delap"
+                "Delap",
+                "Jair Cunha"
               ]
             },
             {
               "fixtureId": 143,
               "matchLabel": "COV vs AVL",
-              "myPlayerId": 36,
-              "myPlayerName": "Maatsen",
-              "status": "unique",
+              "myPlayerId": 91,
+              "myPlayerName": "Pinnock",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
-              "poolBonusPts": 0.18,
-              "points": 8.18,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
+                "Pinnock",
                 "Sakamoto"
               ]
             },
             {
               "fixtureId": 144,
               "matchLabel": "CRY vs MUN",
-              "myPlayerId": 214,
-              "myPlayerName": "Kamada",
+              "myPlayerId": 647,
+              "myPlayerName": "Osorio",
               "status": "collision",
               "boosted": false,
               "barrierBroken": false,
@@ -2534,23 +2540,25 @@
               "points": 0,
               "collidedNames": [
                 "B.Fernandes",
-                "Kamada"
+                "Kamada",
+                "Osorio"
               ]
             },
             {
               "fixtureId": 146,
               "matchLabel": "HUL vs TOT",
-              "myPlayerId": 515,
-              "myPlayerName": "Maddison",
-              "status": "unique",
+              "myPlayerId": 522,
+              "myPlayerName": "Gray",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 2,
-              "poolBonusPts": 0.17,
-              "points": 2.17,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
-                "Williams-Barnett"
+                "Williams-Barnett",
+                "Gray"
               ]
             }
           ]
@@ -2559,27 +2567,27 @@
           "roundId": "2026-15",
           "leagueId": 4,
           "event": 15,
-          "totalPoints": 78.3,
+          "totalPoints": 32.5,
           "myActualPoints": 8,
-          "regretVsTopOpponent": 0,
-          "simulatedRank": 1,
+          "regretVsTopOpponent": 15.6,
+          "simulatedRank": 3,
           "roomSize": 15,
-          "gapVsTopOpponent": 30.2,
-          "uniqueHits": 9,
-          "collisionCount": 1,
+          "gapVsTopOpponent": -15.6,
+          "uniqueHits": 7,
+          "collisionCount": 3,
           "matchBreakdowns": [
             {
               "fixtureId": 145,
               "matchLabel": "FUL vs BRE",
-              "myPlayerId": 86,
-              "myPlayerName": "Lewis-Potter",
+              "myPlayerId": 650,
+              "myPlayerName": "Affengruber",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 9,
+              "earnedPts": 3,
               "poolBonusPts": 0.36,
-              "points": 9.36,
+              "points": 3.36,
               "collidedNames": [
                 "Palacios",
                 "Damsgaard"
@@ -2588,15 +2596,15 @@
             {
               "fixtureId": 147,
               "matchLabel": "IPS vs NEW",
-              "myPlayerId": 445,
-              "myPlayerName": "Thiaw",
+              "myPlayerId": 459,
+              "myPlayerName": "L.Miley",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 2,
               "poolBonusPts": 0,
-              "points": 8,
+              "points": 2,
               "collidedNames": [
                 "Elanga"
               ]
@@ -2604,8 +2612,8 @@
             {
               "fixtureId": 148,
               "matchLabel": "LIV vs LEE",
-              "myPlayerId": 362,
-              "myPlayerName": "Jacquet",
+              "myPlayerId": 579,
+              "myPlayerName": "Araujo",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
@@ -2621,32 +2629,33 @@
             {
               "fixtureId": 149,
               "matchLabel": "MCI vs CHE",
-              "myPlayerId": 481,
-              "myPlayerName": "Anderson",
-              "status": "unique",
-              "boosted": false,
+              "myPlayerId": 157,
+              "myPlayerName": "Estêvão",
+              "status": "collision",
+              "boosted": true,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
-              "poolBonusPts": 1,
-              "points": 9,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "Haaland",
+                "Estêvão",
                 "Lavia"
               ]
             },
             {
               "fixtureId": 141,
               "matchLabel": "ARS vs BOU",
-              "myPlayerId": 452,
-              "myPlayerName": "Bruno G.",
+              "myPlayerId": 31,
+              "myPlayerName": "Konsa",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 9,
+              "earnedPts": 0,
               "poolBonusPts": 0.69,
-              "points": 9.69,
+              "points": 0.69,
               "collidedNames": [
                 "Saliba",
                 "Lewis-Skelly",
@@ -2675,25 +2684,8 @@
             {
               "fixtureId": 150,
               "matchLabel": "SUN vs NFO",
-              "myPlayerId": 533,
-              "myPlayerName": "Mukiele",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 3,
-              "poolBonusPts": 1.3,
-              "points": 4.3,
-              "collidedNames": [
-                "Gibbs-White",
-                "Delap"
-              ]
-            },
-            {
-              "fixtureId": 143,
-              "matchLabel": "COV vs AVL",
-              "myPlayerId": 53,
-              "myPlayerName": "Manzambi",
+              "myPlayerId": 474,
+              "myPlayerName": "Jair Cunha",
               "status": "collision",
               "boosted": false,
               "barrierBroken": false,
@@ -2702,25 +2694,43 @@
               "poolBonusPts": 0,
               "points": 0,
               "collidedNames": [
-                "Manzambi",
+                "Gibbs-White",
+                "Delap",
+                "Jair Cunha"
+              ]
+            },
+            {
+              "fixtureId": 143,
+              "matchLabel": "COV vs AVL",
+              "myPlayerId": 183,
+              "myPlayerName": "Rudoni",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 2,
+              "poolBonusPts": 0.18,
+              "points": 2.18,
+              "collidedNames": [
                 "Sakamoto"
               ]
             },
             {
               "fixtureId": 144,
               "matchLabel": "CRY vs MUN",
-              "myPlayerId": 223,
-              "myPlayerName": "Mateta",
-              "status": "unique",
+              "myPlayerId": 647,
+              "myPlayerName": "Osorio",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 13,
-              "poolBonusPts": 0.67,
-              "points": 13.67,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "B.Fernandes",
-                "Kamada"
+                "Kamada",
+                "Osorio"
               ]
             },
             {
@@ -2742,194 +2752,6 @@
           ]
         },
         "blindspot_sniper": {
-          "roundId": "2026-15",
-          "leagueId": 4,
-          "event": 15,
-          "totalPoints": 64.3,
-          "myActualPoints": 8,
-          "regretVsTopOpponent": 0,
-          "simulatedRank": 1,
-          "roomSize": 15,
-          "gapVsTopOpponent": 16.7,
-          "uniqueHits": 7,
-          "collisionCount": 3,
-          "matchBreakdowns": [
-            {
-              "fixtureId": 145,
-              "matchLabel": "FUL vs BRE",
-              "myPlayerId": 86,
-              "myPlayerName": "Lewis-Potter",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 9,
-              "poolBonusPts": 0.36,
-              "points": 9.36,
-              "collidedNames": [
-                "Palacios",
-                "Damsgaard"
-              ]
-            },
-            {
-              "fixtureId": 147,
-              "matchLabel": "IPS vs NEW",
-              "myPlayerId": 445,
-              "myPlayerName": "Thiaw",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 8,
-              "poolBonusPts": 0,
-              "points": 8,
-              "collidedNames": [
-                "Elanga"
-              ]
-            },
-            {
-              "fixtureId": 148,
-              "matchLabel": "LIV vs LEE",
-              "myPlayerId": 362,
-              "myPlayerName": "Jacquet",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 8,
-              "poolBonusPts": 0.9,
-              "points": 8.9,
-              "collidedNames": [
-                "Tanaka",
-                "Elvedi"
-              ]
-            },
-            {
-              "fixtureId": 149,
-              "matchLabel": "MCI vs CHE",
-              "myPlayerId": 481,
-              "myPlayerName": "Anderson",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 8,
-              "poolBonusPts": 1,
-              "points": 9,
-              "collidedNames": [
-                "Haaland",
-                "Lavia"
-              ]
-            },
-            {
-              "fixtureId": 141,
-              "matchLabel": "ARS vs BOU",
-              "myPlayerId": 15,
-              "myPlayerName": "Ødegaard",
-              "status": "collision",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 0,
-              "poolBonusPts": 0,
-              "points": 0,
-              "collidedNames": [
-                "Saliba",
-                "Lewis-Skelly",
-                "Rayan",
-                "Ødegaard"
-              ]
-            },
-            {
-              "fixtureId": 142,
-              "matchLabel": "BHA vs EVE",
-              "myPlayerId": 504,
-              "myPlayerName": "Vuskovic",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 4,
-              "poolBonusPts": 1.25,
-              "points": 5.25,
-              "collidedNames": [
-                "Pickford",
-                "Hackney",
-                "Costinha",
-                "Hinshelwood"
-              ]
-            },
-            {
-              "fixtureId": 150,
-              "matchLabel": "SUN vs NFO",
-              "myPlayerId": 534,
-              "myPlayerName": "Hume",
-              "status": "collision",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 0,
-              "poolBonusPts": 0,
-              "points": 0,
-              "collidedNames": [
-                "Gibbs-White",
-                "Hume",
-                "Delap"
-              ]
-            },
-            {
-              "fixtureId": 143,
-              "matchLabel": "COV vs AVL",
-              "myPlayerId": 53,
-              "myPlayerName": "Manzambi",
-              "status": "collision",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 0,
-              "poolBonusPts": 0,
-              "points": 0,
-              "collidedNames": [
-                "Manzambi",
-                "Sakamoto"
-              ]
-            },
-            {
-              "fixtureId": 144,
-              "matchLabel": "CRY vs MUN",
-              "myPlayerId": 223,
-              "myPlayerName": "Mateta",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 13,
-              "poolBonusPts": 0.67,
-              "points": 13.67,
-              "collidedNames": [
-                "B.Fernandes",
-                "Kamada"
-              ]
-            },
-            {
-              "fixtureId": 146,
-              "matchLabel": "HUL vs TOT",
-              "myPlayerId": 572,
-              "myPlayerName": "Tzolakis",
-              "status": "unique",
-              "boosted": false,
-              "barrierBroken": false,
-              "flashCard": false,
-              "earnedPts": 10,
-              "poolBonusPts": 0.17,
-              "points": 10.17,
-              "collidedNames": [
-                "Williams-Barnett"
-              ]
-            }
-          ]
-        },
-        "ceiling_supersub": {
           "roundId": "2026-15",
           "leagueId": 4,
           "event": 15,
@@ -2995,15 +2817,15 @@
             {
               "fixtureId": 149,
               "matchLabel": "MCI vs CHE",
-              "myPlayerId": 481,
-              "myPlayerName": "Anderson",
+              "myPlayerId": 391,
+              "myPlayerName": "Gvardiol",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 8,
+              "earnedPts": 3,
               "poolBonusPts": 1,
-              "points": 9,
+              "points": 4,
               "collidedNames": [
                 "Haaland",
                 "Lavia"
@@ -3050,15 +2872,15 @@
             {
               "fixtureId": 150,
               "matchLabel": "SUN vs NFO",
-              "myPlayerId": 533,
-              "myPlayerName": "Mukiele",
+              "myPlayerId": 539,
+              "myPlayerName": "O'Nien",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 3,
+              "earnedPts": 8,
               "poolBonusPts": 1.3,
-              "points": 4.3,
+              "points": 9.3,
               "collidedNames": [
                 "Gibbs-White",
                 "Delap"
@@ -3114,9 +2936,197 @@
               ]
             }
           ]
+        },
+        "ceiling_supersub": {
+          "roundId": "2026-15",
+          "leagueId": 4,
+          "event": 15,
+          "totalPoints": 40.5,
+          "myActualPoints": 8,
+          "regretVsTopOpponent": 8.1,
+          "simulatedRank": 2,
+          "roomSize": 15,
+          "gapVsTopOpponent": -8.1,
+          "uniqueHits": 7,
+          "collisionCount": 3,
+          "matchBreakdowns": [
+            {
+              "fixtureId": 145,
+              "matchLabel": "FUL vs BRE",
+              "myPlayerId": 271,
+              "myPlayerName": "Muniz",
+              "status": "collision",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
+              "collidedNames": [
+                "Palacios",
+                "Damsgaard",
+                "Muniz"
+              ]
+            },
+            {
+              "fixtureId": 147,
+              "matchLabel": "IPS vs NEW",
+              "myPlayerId": 313,
+              "myPlayerName": "Clarke",
+              "status": "collision",
+              "boosted": true,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
+              "collidedNames": [
+                "Elanga",
+                "Clarke"
+              ]
+            },
+            {
+              "fixtureId": 148,
+              "matchLabel": "LIV vs LEE",
+              "myPlayerId": 362,
+              "myPlayerName": "Jacquet",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 8,
+              "poolBonusPts": 0.9,
+              "points": 8.9,
+              "collidedNames": [
+                "Tanaka",
+                "Elvedi"
+              ]
+            },
+            {
+              "fixtureId": 149,
+              "matchLabel": "MCI vs CHE",
+              "myPlayerId": 391,
+              "myPlayerName": "Gvardiol",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 3,
+              "poolBonusPts": 1,
+              "points": 4,
+              "collidedNames": [
+                "Haaland",
+                "Lavia"
+              ]
+            },
+            {
+              "fixtureId": 141,
+              "matchLabel": "ARS vs BOU",
+              "myPlayerId": 31,
+              "myPlayerName": "Konsa",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 0,
+              "poolBonusPts": 0.69,
+              "points": 0.69,
+              "collidedNames": [
+                "Saliba",
+                "Lewis-Skelly",
+                "Rayan"
+              ]
+            },
+            {
+              "fixtureId": 142,
+              "matchLabel": "BHA vs EVE",
+              "myPlayerId": 504,
+              "myPlayerName": "Vuskovic",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 4,
+              "poolBonusPts": 1.25,
+              "points": 5.25,
+              "collidedNames": [
+                "Pickford",
+                "Hackney",
+                "Costinha",
+                "Hinshelwood"
+              ]
+            },
+            {
+              "fixtureId": 150,
+              "matchLabel": "SUN vs NFO",
+              "myPlayerId": 539,
+              "myPlayerName": "O'Nien",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 8,
+              "poolBonusPts": 1.3,
+              "points": 9.3,
+              "collidedNames": [
+                "Gibbs-White",
+                "Delap"
+              ]
+            },
+            {
+              "fixtureId": 143,
+              "matchLabel": "COV vs AVL",
+              "myPlayerId": 183,
+              "myPlayerName": "Rudoni",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 2,
+              "poolBonusPts": 0.18,
+              "points": 2.18,
+              "collidedNames": [
+                "Sakamoto"
+              ]
+            },
+            {
+              "fixtureId": 144,
+              "matchLabel": "CRY vs MUN",
+              "myPlayerId": 647,
+              "myPlayerName": "Osorio",
+              "status": "collision",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
+              "collidedNames": [
+                "B.Fernandes",
+                "Kamada",
+                "Osorio"
+              ]
+            },
+            {
+              "fixtureId": 146,
+              "matchLabel": "HUL vs TOT",
+              "myPlayerId": 572,
+              "myPlayerName": "Tzolakis",
+              "status": "unique",
+              "boosted": false,
+              "barrierBroken": false,
+              "flashCard": false,
+              "earnedPts": 10,
+              "poolBonusPts": 0.17,
+              "points": 10.17,
+              "collidedNames": [
+                "Williams-Barnett"
+              ]
+            }
+          ]
         }
       },
-      "settledAt": "2026-12-18T04:44:25.678Z"
+      "settledAt": "2026-12-18T05:03:26.058Z"
     },
     "2026-16:L1": {
       "key": "2026-16:L1",
@@ -3127,7 +3137,7 @@
       "deadline": 1797678000000,
       "mode": "live_locked",
       "engineVersion": "2.0",
-      "lockedAt": "2026-12-18T04:44:30.233Z",
+      "lockedAt": "2026-12-18T05:27:38.254Z",
       "groupSizeK": 12,
       "strategies": {
         "balanced_v1": {
@@ -3135,68 +3145,68 @@
             "151": 31,
             "152": 60,
             "153": 82,
-            "154": 504,
+            "154": 639,
             "155": 151,
-            "156": 332,
+            "156": 256,
             "157": 350,
-            "158": 384,
-            "159": 167,
-            "160": 223
+            "158": 572,
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 74.9,
-          "expectedBaseXp": 44.7,
-          "avgSurvivalPct": 74.7
+          "expectedEv": 74.53,
+          "expectedBaseXp": 38.29,
+          "avgSurvivalPct": 77.9
         },
         "pool_scavenger": {
           "picks": {
-            "151": 417,
-            "152": 110,
-            "153": 460,
-            "154": 300,
-            "155": 161,
-            "156": 339,
-            "157": 358,
-            "158": 481,
-            "159": 167,
-            "160": 529
+            "151": 43,
+            "152": 91,
+            "153": 459,
+            "154": 316,
+            "155": 36,
+            "156": 650,
+            "157": 522,
+            "158": 589,
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 68.17,
-          "expectedBaseXp": 32.88,
-          "avgSurvivalPct": 76.7
+          "expectedEv": 67.25,
+          "expectedBaseXp": 26.65,
+          "avgSurvivalPct": 79.8
         },
         "whoscored_lane": {
           "picks": {
             "151": 31,
-            "152": 566,
+            "152": 60,
             "153": 82,
-            "154": 504,
+            "154": 639,
             "155": 151,
-            "156": 332,
+            "156": 256,
             "157": 350,
             "158": 572,
-            "159": 167,
-            "160": 223
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 74.64,
-          "expectedBaseXp": 43.7,
-          "avgSurvivalPct": 74.7
+          "expectedEv": 74.6,
+          "expectedBaseXp": 38.17,
+          "avgSurvivalPct": 77.9
         },
         "blindspot_sniper": {
           "picks": {
             "151": 31,
             "152": 60,
             "153": 82,
-            "154": 504,
+            "154": 316,
             "155": 28,
-            "156": 332,
-            "157": 350,
-            "158": 481,
+            "156": 385,
+            "157": 579,
+            "158": 572,
             "159": 249,
-            "160": 223
+            "160": 647
           },
-          "expectedEv": 74,
-          "expectedBaseXp": 46.24,
-          "avgSurvivalPct": 72.2
+          "expectedEv": 71.64,
+          "expectedBaseXp": 41.68,
+          "avgSurvivalPct": 72.7
         },
         "ceiling_supersub": {
           "picks": {
@@ -3205,15 +3215,15 @@
             "153": 82,
             "154": 119,
             "155": 151,
-            "156": 339,
+            "156": 256,
             "157": 350,
-            "158": 481,
-            "159": 167,
-            "160": 223
+            "158": 572,
+            "159": 474,
+            "160": 647
           },
-          "expectedEv": 76.9,
-          "expectedBaseXp": 45.24,
-          "avgSurvivalPct": 75
+          "expectedEv": 76.66,
+          "expectedBaseXp": 41.17,
+          "avgSurvivalPct": 77.1
         }
       },
       "settled": false,
@@ -3228,93 +3238,93 @@
       "deadline": 1797678000000,
       "mode": "live_locked",
       "engineVersion": "2.0",
-      "lockedAt": "2026-12-18T04:44:30.603Z",
+      "lockedAt": "2026-12-18T05:27:41.205Z",
       "groupSizeK": 16,
       "strategies": {
         "balanced_v1": {
           "picks": {
             "151": 31,
-            "152": 110,
+            "152": 91,
             "153": 87,
-            "154": 300,
-            "155": 151,
+            "154": 639,
+            "155": 630,
             "156": 256,
             "157": 356,
-            "158": 481,
-            "159": 249,
-            "160": 222
+            "158": 572,
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 87.73,
-          "expectedBaseXp": 32.4,
-          "avgSurvivalPct": 73.2
+          "expectedEv": 92.81,
+          "expectedBaseXp": 30.03,
+          "avgSurvivalPct": 77.7
         },
         "pool_scavenger": {
           "picks": {
             "151": 417,
-            "152": 110,
+            "152": 91,
             "153": 460,
-            "154": 300,
+            "154": 267,
             "155": 37,
-            "156": 339,
-            "157": 455,
-            "158": 481,
-            "159": 474,
-            "160": 545
+            "156": 331,
+            "157": 522,
+            "158": 589,
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 82.14,
-          "expectedBaseXp": 28.06,
-          "avgSurvivalPct": 70.9
+          "expectedEv": 85.3,
+          "expectedBaseXp": 24.31,
+          "avgSurvivalPct": 74.2
         },
         "whoscored_lane": {
           "picks": {
             "151": 31,
-            "152": 110,
+            "152": 91,
             "153": 87,
-            "154": 300,
-            "155": 151,
+            "154": 639,
+            "155": 630,
             "156": 256,
-            "157": 579,
-            "158": 481,
-            "159": 249,
-            "160": 222
+            "157": 356,
+            "158": 572,
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 88.56,
-          "expectedBaseXp": 34.48,
-          "avgSurvivalPct": 71.9
+          "expectedEv": 93.42,
+          "expectedBaseXp": 30.46,
+          "avgSurvivalPct": 77.7
         },
         "blindspot_sniper": {
           "picks": {
             "151": 31,
             "152": 60,
             "153": 87,
-            "154": 504,
-            "155": 154,
-            "156": 332,
-            "157": 362,
-            "158": 481,
-            "159": 249,
-            "160": 223
+            "154": 639,
+            "155": 53,
+            "156": 256,
+            "157": 356,
+            "158": 572,
+            "159": 229,
+            "160": 647
           },
-          "expectedEv": 85.52,
-          "expectedBaseXp": 47,
-          "avgSurvivalPct": 64
+          "expectedEv": 89.43,
+          "expectedBaseXp": 36.48,
+          "avgSurvivalPct": 71.9
         },
         "ceiling_supersub": {
           "picks": {
             "151": 31,
-            "152": 71,
-            "153": 87,
+            "152": 75,
+            "153": 620,
             "154": 119,
-            "155": 165,
-            "156": 347,
-            "157": 362,
-            "158": 481,
-            "159": 490,
-            "160": 553
+            "155": 630,
+            "156": 256,
+            "157": 368,
+            "158": 572,
+            "159": 246,
+            "160": 647
           },
-          "expectedEv": 94.7,
-          "expectedBaseXp": 31.22,
-          "avgSurvivalPct": 78.3
+          "expectedEv": 97.35,
+          "expectedBaseXp": 32.97,
+          "avgSurvivalPct": 78.4
         }
       },
       "settled": false,
@@ -3347,7 +3357,7 @@
     "15": {
       "event": 15,
       "roundId": "2026-15",
-      "updatedAt": "2026-12-18T04:44:25.679Z",
+      "updatedAt": "2026-12-18T05:03:26.059Z",
       "sampleCount": 206,
       "metrics": {
         "fpl": {
