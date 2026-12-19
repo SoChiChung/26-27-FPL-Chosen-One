@@ -16,6 +16,7 @@ import {
 import {
   archiveOpponentPicksFromRound,
   loadForecastCalibration,
+  loadLockedForecastForRound,
   loadOpponentArchiveSummary,
   loadOpponentForecastAuditSummary,
   loadPreferences,
@@ -419,6 +420,117 @@ export async function buildDashboardPayload({
         };
       });
 
+      // Build opponentForecasts for UI: if DDL passed & Chosen 1 revealed real picks (`round.results.matches`),
+      // attach actual picks + actual collisions directly alongside our locked pre-deadline predictions!
+      const lockedSnap = isDeadlinePassed ? loadLockedForecastForRound(round.id, lg.id) : null;
+      const lockedFxById = new Map((lockedSnap?.fixtures || []).map(f => [Number(f.fixtureId), f]));
+      const resultsByFx = new Map((round.results?.matches || []).map(m => [Number(m.fixture), m]));
+      const snapPlayerById = new Map((round.snapshot?.players || []).map(p => [Number(p.id), p]));
+      const fplById = new Map((fplData.players || []).map(p => [Number(p.id), p]));
+      const totalMemberIdByName = new Map(
+        (round.results?.totals || []).filter(t => t.name && t.memberId).map(t => [String(t.name).toLowerCase(), String(t.memberId)])
+      );
+      const myAcctLower = String(client.user?.name || cfg.chosen1Username || '').toLowerCase();
+
+      const enrichedOpponentForecasts = evaluation.fixtures.map(fx => {
+        const lockedFx = lockedFxById.get(Number(fx.fixtureId));
+        const baseOpps = (lockedFx?.opponents?.length ? lockedFx.opponents : fx.opponentForecasts) || [];
+        const baseRadar = lockedFx?.forecastRadar || fx.forecastRadar || null;
+
+        // Ensure every player in top3 & radar has FPL `code` for avatars
+        const patchCode = obj => ({
+          ...obj,
+          code: obj.code ?? snapPlayerById.get(Number(obj.playerId))?.code ?? fplById.get(Number(obj.playerId))?.code ?? null,
+        });
+        const radarWithCodes = baseRadar
+          ? {
+              ...baseRadar,
+              mostTargetedPlayers: (baseRadar.mostTargetedPlayers || []).map(patchCode),
+              zeroTargetSafePicks: (baseRadar.zeroTargetSafePicks || []).map(patchCode),
+            }
+          : null;
+
+        const mRes = resultsByFx.get(Number(fx.fixtureId));
+        const hasRevealed = Boolean(mRes && !mRes.void && (mRes.entries || []).some(e => e.player != null));
+
+        const counts = new Map();
+        const actualEntryByMemberId = new Map();
+        const actualEntryByName = new Map();
+        if (hasRevealed) {
+          for (const ent of mRes.entries || []) {
+            if (ent.player != null) {
+              const pid = Number(ent.player);
+              counts.set(pid, (counts.get(pid) || 0) + 1);
+              if (ent.name && String(ent.name).toLowerCase() !== myAcctLower) {
+                const nmLow = String(ent.name).toLowerCase();
+                actualEntryByName.set(nmLow, pid);
+                const mid = totalMemberIdByName.get(nmLow);
+                if (mid) actualEntryByMemberId.set(mid, pid);
+              }
+            }
+          }
+        }
+
+        const actualCollisions = hasRevealed
+          ? [...counts.entries()]
+              .filter(([, cnt]) => cnt >= 2)
+              .sort((a, b) => b[1] - a[1])
+              .map(([pid, cnt]) => {
+                const sp = snapPlayerById.get(pid);
+                const fp = fplById.get(pid);
+                return {
+                  playerId: pid,
+                  code: sp?.code ?? fp?.code ?? null,
+                  name: sp?.name || fp?.web_name || String(pid),
+                  pos: ['?', 'GKP', 'DEF', 'MID', 'FWD'][sp?.position] || fp?.pos || 'MID',
+                  ownership: Number(toFloat(sp?.ownership ?? fp?.selected_by_percent, 0).toFixed(1)),
+                  count: cnt,
+                };
+              })
+          : [];
+
+        const actualCountsByPlayerId = hasRevealed ? Object.fromEntries(counts.entries()) : null;
+
+        const opponents = baseOpps.map(o => {
+          const top3 = (o.top3 || []).map(patchCode);
+          let actualPick = null;
+          if (hasRevealed) {
+            const actPid =
+              (o.memberId && actualEntryByMemberId.get(String(o.memberId))) ??
+              actualEntryByName.get(String(o.name).toLowerCase()) ??
+              null;
+            if (actPid != null) {
+              const sp = snapPlayerById.get(actPid);
+              const fp = fplById.get(actPid);
+              const hitIdx = top3.findIndex(x => Number(x.playerId) === actPid);
+              actualPick = {
+                playerId: actPid,
+                code: sp?.code ?? fp?.code ?? null,
+                name: sp?.name || fp?.web_name || String(actPid),
+                pos: ['?', 'GKP', 'DEF', 'MID', 'FWD'][sp?.position] || fp?.pos || 'MID',
+                ownership: Number(toFloat(sp?.ownership ?? fp?.selected_by_percent, 0).toFixed(1)),
+                collided: (counts.get(actPid) || 0) >= 2,
+                colliderCount: counts.get(actPid) || 1,
+                hitRank: hitIdx >= 0 ? hitIdx + 1 : null,
+              };
+            }
+          }
+          return { ...o, top3, actualPick };
+        });
+
+        return {
+          fixtureId: fx.fixtureId,
+          matchLabel: `${fx.homeTeam.abbr} vs ${fx.awayTeam.abbr}`,
+          archetype: fx.archetype,
+          revealed: hasRevealed,
+          forecastMode: lockedSnap?.mode || 'live_forecast',
+          forecastRadar: radarWithCodes,
+          actualCollisions,
+          actualCountsByPlayerId,
+          opponents,
+        };
+      });
+
       leagueBundles[String(lg.id)] = {
         league: {
           ...lg,
@@ -482,13 +594,7 @@ export async function buildDashboardPayload({
         },
         whatIf: whatIfSummary,
         opponents: opponentSummary,
-        opponentForecasts: evaluation.fixtures.map(fx => ({
-          fixtureId: fx.fixtureId,
-          matchLabel: `${fx.homeTeam.abbr} vs ${fx.awayTeam.abbr}`,
-          archetype: fx.archetype,
-          forecastRadar: fx.forecastRadar,
-          opponents: fx.opponentForecasts,
-        })),
+        opponentForecasts: enrichedOpponentForecasts,
         forecastAudit: forecastAuditSummary,
         standings,
         _teamsPlayingMap: evaluation.fixtures,

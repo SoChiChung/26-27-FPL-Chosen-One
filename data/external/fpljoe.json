@@ -1,8 +1,8 @@
 {
   "source": "fpljoe",
   "season": "2026-27",
-  "retrievedAt": "2026-12-18T05:03:17.742Z",
-  "sourceUpdatedAt": "2026-12-18T04:50:49Z",
+  "retrievedAt": "2026-12-19T08:55:33.177Z",
+  "sourceUpdatedAt": "2026-12-19T08:45:49Z",
   "oddsMarketPeriods": [
     1,
     2,
@@ -347,8 +347,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 1.2545365894348528
+            "homeRating": -1.02472560054357,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -370,8 +370,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.2791936784454656,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.2747173963793281,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -393,8 +393,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -416,8 +416,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.7770554244641008,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.7688973951743422,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -439,8 +439,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -462,8 +462,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -485,8 +485,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -508,8 +508,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 1.1095694650319636
+            "homeRating": 0.010491844006279782,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -531,8 +531,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.19847410225436235
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -554,8 +554,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.011944140411170201
           }
         }
       ]
@@ -823,8 +823,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": -0.2425190706916167
+            "homeRating": 0.5050610470736938,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -846,8 +846,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -869,8 +869,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -892,8 +892,8 @@
           "difficulty": {
             "home": 1,
             "away": 2,
-            "homeRating": -0.9967427082488131,
-            "awayRating": -0.46827376036522717
+            "homeRating": -1.0052545851927333,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -915,8 +915,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -938,8 +938,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.4567241191530891
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -961,8 +961,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -984,8 +984,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.49881217244586473,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.4959766545465192,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -1007,8 +1007,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.2987740598438724
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -1030,8 +1030,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.36083512274743246
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.373780946724408
           }
         }
       ]
@@ -1299,8 +1299,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.26929030202408444,
-            "awayRating": -0.4749232349410186
+            "homeRating": 0.2613930875375383,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -1322,8 +1322,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.19847410225436235
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -1345,8 +1345,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -1368,8 +1368,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -1391,8 +1391,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -1414,8 +1414,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 1.1095694650319636
+            "homeRating": -1.02472560054357,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -1437,8 +1437,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -1460,8 +1460,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.1974483646063434,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.1824725990321059,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -1483,8 +1483,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -1506,8 +1506,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.12451294858405504,
+            "awayRating": 1.2519908141497298
           }
         }
       ]
@@ -1775,8 +1775,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -1798,8 +1798,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -1821,8 +1821,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.4567241191530891
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -1844,8 +1844,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": -0.2425190706916167
+            "homeRating": -1.0213728341438206,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -1867,8 +1867,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -1890,8 +1890,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -1913,8 +1913,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": -0.29598901191656934
+            "homeRating": 0.6932630167295424,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -1936,8 +1936,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.195591817055925,
-            "awayRating": -0.46827376036522717
+            "homeRating": 0.20681806390784674,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -1959,8 +1959,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.2987740598438724
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -1982,8 +1982,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.4357543984532031
           }
         }
       ]
@@ -2251,8 +2251,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -2274,8 +2274,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -2297,8 +2297,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.74833234729342
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -2320,8 +2320,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.14431122669758478
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -2343,8 +2343,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.19847410225436235
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -2366,8 +2366,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.28579959568626245
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -2389,8 +2389,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -2412,8 +2412,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.7688973951743422,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -2435,8 +2435,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.540877813208321
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -2458,8 +2458,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.011944140411170201
           }
         }
       ]
@@ -2727,8 +2727,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.0599800849296801,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -2750,8 +2750,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -2773,8 +2773,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.4567241191530891
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -2796,8 +2796,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.49881217244586473,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.4959766545465192,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -2819,8 +2819,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": -0.29598901191656934
+            "homeRating": 0.20681806390784674,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -2842,8 +2842,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -2865,8 +2865,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.20432880554210242,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.19649557864628386,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -2888,8 +2888,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.3695523201549278,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.3709969422257582,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -2911,8 +2911,8 @@
           "difficulty": {
             "home": 4,
             "away": 5,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.8701292411685588
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -2934,8 +2934,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.3478937645797868,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.34382094132979235,
+            "awayRating": -0.46304980523739325
           }
         }
       ]
@@ -3203,8 +3203,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -3226,8 +3226,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.4337997736704482
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -3249,8 +3249,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.014054071426908399
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -3272,8 +3272,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 1.1095694650319636
+            "homeRating": -1.0213728341438206,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -3295,8 +3295,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -3318,8 +3318,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -3341,8 +3341,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -3364,8 +3364,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -3387,8 +3387,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.28579959568626245
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -3410,8 +3410,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.49156308768741064
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -3679,8 +3679,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.20432880554210242,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.19649557864628386,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -3702,8 +3702,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.36083512274743246
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -3725,8 +3725,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.3709969422257582,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -3748,8 +3748,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.49881217244586473,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.4959766545465192,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -3771,8 +3771,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -3794,8 +3794,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3478937645797868,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.34382094132979235,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -3817,8 +3817,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.13316572218730638,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.12736585914076204,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -3840,8 +3840,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.8701292411685588
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -3863,8 +3863,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.2987740598438724
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -3886,8 +3886,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.0599800849296801,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -4155,8 +4155,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -4178,8 +4178,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -4201,8 +4201,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -4224,8 +4224,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.7770554244641008,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.7688973951743422,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -4247,8 +4247,8 @@
           "difficulty": {
             "home": 1,
             "away": 2,
-            "homeRating": -1.0226957979291535,
-            "awayRating": -0.47632875415505604
+            "homeRating": -1.0213728341438206,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -4270,8 +4270,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.195591817055925,
-            "awayRating": 1.1095694650319636
+            "homeRating": 0.20681806390784674,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -4293,8 +4293,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -4316,8 +4316,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -4339,8 +4339,8 @@
           "difficulty": {
             "home": 4,
             "away": 5,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.8701292411685588
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -4362,8 +4362,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.20128614339831774
           }
         }
       ]
@@ -4631,8 +4631,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.14431122669758478
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -4654,8 +4654,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -4677,8 +4677,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 1.2545365894348528
+            "homeRating": -1.0052545851927333,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -4700,8 +4700,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -4723,8 +4723,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.28579959568626245
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -4746,8 +4746,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -4769,8 +4769,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": -0.2425190706916167
+            "homeRating": 0.2613930875375383,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -4792,8 +4792,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.002673506197309772,
-            "awayRating": -0.4749232349410186
+            "homeRating": 0.010491844006279782,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -4815,8 +4815,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.12451294858405504,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -4838,8 +4838,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.2985005452208478
           }
         }
       ]
@@ -5107,8 +5107,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.4959766545465192,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -5130,8 +5130,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -5153,8 +5153,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -5176,8 +5176,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -5199,8 +5199,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.8031956368941631,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.8047240867742362,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -5222,8 +5222,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.49156308768741064
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -5245,8 +5245,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.19847410225436235
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -5268,8 +5268,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.195591817055925,
-            "awayRating": -0.47632875415505604
+            "homeRating": 0.20681806390784674,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -5291,8 +5291,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -5314,8 +5314,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.43807512197187926
           }
         }
       ]
@@ -5583,8 +5583,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -5606,8 +5606,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.4407337524550279
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -5629,8 +5629,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -5652,8 +5652,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.1974483646063434,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.1824725990321059,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -5675,8 +5675,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.14431122669758478
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -5698,8 +5698,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -5721,8 +5721,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": -0.2425190706916167
+            "homeRating": -1.0052545851927333,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -5744,8 +5744,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.014054071426908399
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -5767,8 +5767,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.03829559709531272,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -5790,8 +5790,8 @@
           "difficulty": {
             "home": 4,
             "away": 5,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 1.2545365894348528
+            "homeRating": 0.5050610470736938,
+            "awayRating": 1.2519908141497298
           }
         }
       ]
@@ -6059,8 +6059,8 @@
           "difficulty": {
             "home": 1,
             "away": 2,
-            "homeRating": -1.0226957979291535,
-            "awayRating": -0.46827376036522717
+            "homeRating": -1.0213728341438206,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -6082,8 +6082,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -6105,8 +6105,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.20432880554210242,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.19649557864628386,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -6128,8 +6128,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -6151,8 +6151,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.0599800849296801,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -6174,8 +6174,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -6197,8 +6197,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.540877813208321
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -6220,8 +6220,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.4337997736704482
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -6243,8 +6243,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -6266,8 +6266,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -6535,8 +6535,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.4567241191530891
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -6558,8 +6558,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -6581,8 +6581,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.540877813208321
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -6604,8 +6604,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.4407337524550279
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -6627,8 +6627,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.2987740598438724
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -6650,8 +6650,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.28579959568626245
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -6673,8 +6673,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.4337997736704482
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -6696,8 +6696,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -6719,8 +6719,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -6742,8 +6742,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.49156308768741064
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -7011,8 +7011,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -7034,8 +7034,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.3478937645797868,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.34382094132979235,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -7057,8 +7057,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -7080,8 +7080,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.12451294858405504,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -7103,8 +7103,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 1.2545365894348528
+            "homeRating": 0.010491844006279782,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -7126,8 +7126,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -7149,8 +7149,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.20432880554210242,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.19649557864628386,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -7172,8 +7172,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.1974483646063434,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.1824725990321059,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -7195,8 +7195,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.2791936784454656,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.2747173963793281,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -7218,8 +7218,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.03189094003947113,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.03829559709531272,
+            "awayRating": -0.49172224331400427
           }
         }
       ]
@@ -7231,8 +7231,8 @@
             {
               "opp": "NEW",
               "venue": "H",
-              "oddsGoals": 1.8024167128360835,
-              "oddsCs": 0.2772,
+              "oddsGoals": 1.7710960259603574,
+              "oddsCs": 0.2635,
               "elevenifyGoals": 1.81,
               "elevenifyCs": 0.27
             }
@@ -7243,8 +7243,8 @@
             {
               "opp": "BRE",
               "venue": "A",
-              "oddsGoals": 1.2828429812213304,
-              "oddsCs": 0.1649,
+              "oddsGoals": 1.33381697729003,
+              "oddsCs": 0.1701,
               "elevenifyGoals": 1.31,
               "elevenifyCs": 0.16
             }
@@ -7255,8 +7255,8 @@
             {
               "opp": "COV",
               "venue": "H",
-              "oddsGoals": 2.3227862816914397,
-              "oddsCs": 0.4158,
+              "oddsGoals": 2.3001424886606987,
+              "oddsCs": 0.4049,
               "elevenifyGoals": 2.3,
               "elevenifyCs": 0.4
             }
@@ -7267,8 +7267,8 @@
             {
               "opp": "BOU",
               "venue": "A",
-              "oddsGoals": 0.8776588026172361,
-              "oddsCs": 0.098,
+              "oddsGoals": 0.9042213061679476,
+              "oddsCs": 0.1002,
               "elevenifyGoals": 0.93,
               "elevenifyCs": 0.1
             }
@@ -7279,8 +7279,8 @@
             {
               "opp": "FUL",
               "venue": "H",
-              "oddsGoals": 1.6269270679440184,
-              "oddsCs": 0.3889,
+              "oddsGoals": 1.5620737284267716,
+              "oddsCs": 0.3894,
               "elevenifyGoals": 1.49,
               "elevenifyCs": 0.34
             }
@@ -7291,8 +7291,8 @@
             {
               "opp": "LEE",
               "venue": "A",
-              "oddsGoals": 0.9443578862424602,
-              "oddsCs": 0.1965,
+              "oddsGoals": 0.943174979964454,
+              "oddsCs": 0.2097,
               "elevenifyGoals": 1.09,
               "elevenifyCs": 0.23
             }
@@ -7303,8 +7303,8 @@
             {
               "opp": "HUL",
               "venue": "H",
-              "oddsGoals": 2.7398233619488073,
-              "oddsCs": 0.4538,
+              "oddsGoals": 2.759633174147062,
+              "oddsCs": 0.4881,
               "elevenifyGoals": 2.83,
               "elevenifyCs": 0.44
             }
@@ -7315,8 +7315,8 @@
             {
               "opp": "MCI",
               "venue": "A",
-              "oddsGoals": 0.7901382192922073,
-              "oddsCs": 0.0646,
+              "oddsGoals": 0.7172523755588518,
+              "oddsCs": 0.0633,
               "elevenifyGoals": 0.83,
               "elevenifyCs": 0.06
             }
@@ -7327,8 +7327,8 @@
             {
               "opp": "TOT",
               "venue": "H",
-              "oddsGoals": 1.8499012444167802,
-              "oddsCs": 0.2985,
+              "oddsGoals": 1.9549213610830483,
+              "oddsCs": 0.2539,
               "elevenifyGoals": 1.71,
               "elevenifyCs": 0.34
             }
@@ -7339,8 +7339,8 @@
             {
               "opp": "LIV",
               "venue": "A",
-              "oddsGoals": 1.2088658429797885,
-              "oddsCs": 0.1573,
+              "oddsGoals": 1.3709605278826598,
+              "oddsCs": 0.1416,
               "elevenifyGoals": 1.08,
               "elevenifyCs": 0.18
             }
@@ -7351,8 +7351,8 @@
             {
               "opp": "IPS",
               "venue": "H",
-              "oddsGoals": 2.436658094732274,
-              "oddsCs": 0.452,
+              "oddsGoals": 2.435271410371013,
+              "oddsCs": 0.4566,
               "elevenifyGoals": 2.24,
               "elevenifyCs": 0.41
             }
@@ -7363,8 +7363,8 @@
             {
               "opp": "BHA",
               "venue": "A",
-              "oddsGoals": 0.7940633752424642,
-              "oddsCs": 0.0875,
+              "oddsGoals": 0.7838871123511852,
+              "oddsCs": 0.0876,
               "elevenifyGoals": 0.89,
               "elevenifyCs": 0.11
             }
@@ -7375,8 +7375,8 @@
             {
               "opp": "EVE",
               "venue": "H",
-              "oddsGoals": 1.4402327498142062,
-              "oddsCs": 0.34,
+              "oddsGoals": 1.4640232738192958,
+              "oddsCs": 0.3406,
               "elevenifyGoals": 1.44,
               "elevenifyCs": 0.32
             }
@@ -7387,8 +7387,8 @@
             {
               "opp": "NFO",
               "venue": "A",
-              "oddsGoals": 1.0788218966300294,
-              "oddsCs": 0.2369,
+              "oddsGoals": 1.0771885523236002,
+              "oddsCs": 0.2313,
               "elevenifyGoals": 1.14,
               "elevenifyCs": 0.24
             }
@@ -7399,8 +7399,8 @@
             {
               "opp": "CRY",
               "venue": "H",
-              "oddsGoals": 1.3969988890591223,
-              "oddsCs": 0.3067,
+              "oddsGoals": 1.384094805536197,
+              "oddsCs": 0.3088,
               "elevenifyGoals": 1.53,
               "elevenifyCs": 0.3
             }
@@ -7411,8 +7411,8 @@
             {
               "opp": "SUN",
               "venue": "A",
-              "oddsGoals": 1.1819395106379025,
-              "oddsCs": 0.2473,
+              "oddsGoals": 1.175131229008266,
+              "oddsCs": 0.2506,
               "elevenifyGoals": 1.21,
               "elevenifyCs": 0.22
             }
@@ -7423,8 +7423,8 @@
             {
               "opp": "MUN",
               "venue": "H",
-              "oddsGoals": 2.46027230896304,
-              "oddsCs": 0.3864,
+              "oddsGoals": 2.454365259008566,
+              "oddsCs": 0.3844,
               "elevenifyGoals": 2.13,
               "elevenifyCs": 0.39
             }
@@ -7435,8 +7435,8 @@
             {
               "opp": "ARS",
               "venue": "A",
-              "oddsGoals": 0.9507823058992138,
-              "oddsCs": 0.0854,
+              "oddsGoals": 0.9560408242941785,
+              "oddsCs": 0.0859,
               "elevenifyGoals": 0.95,
               "elevenifyCs": 0.12
             }
@@ -7447,8 +7447,8 @@
             {
               "opp": "AVL",
               "venue": "H",
-              "oddsGoals": 1.8284222980686695,
-              "oddsCs": 0.2562,
+              "oddsGoals": 1.82866998451368,
+              "oddsCs": 0.2416,
               "elevenifyGoals": 1.86,
               "elevenifyCs": 0.24
             }
@@ -7459,8 +7459,8 @@
             {
               "opp": "CHE",
               "venue": "A",
-              "oddsGoals": 1.361939340074653,
-              "oddsCs": 0.1607,
+              "oddsGoals": 1.4204425777406735,
+              "oddsCs": 0.1606,
               "elevenifyGoals": 1.41,
               "elevenifyCs": 0.16
             }
@@ -7473,10 +7473,10 @@
           "away": "NEW",
           "kickoff": "2026-12-19T12:30:00.000Z",
           "odds": {
-            "homeGoals": 1.8024167128360835,
-            "awayGoals": 1.2828429812213304,
-            "homeCs": 0.2772,
-            "awayCs": 0.1649
+            "homeGoals": 1.7710960259603574,
+            "awayGoals": 1.33381697729003,
+            "homeCs": 0.2635,
+            "awayCs": 0.1701
           },
           "elevenify": {
             "homeGoals": 1.81,
@@ -7487,8 +7487,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -7496,10 +7496,10 @@
           "away": "COV",
           "kickoff": "2026-12-19T15:00:00.000Z",
           "odds": {
-            "homeGoals": 2.3227862816914397,
-            "awayGoals": 0.8776588026172361,
-            "homeCs": 0.4158,
-            "awayCs": 0.098
+            "homeGoals": 2.3001424886606987,
+            "awayGoals": 0.9042213061679476,
+            "homeCs": 0.4049,
+            "awayCs": 0.1002
           },
           "elevenify": {
             "homeGoals": 2.3,
@@ -7510,8 +7510,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.540877813208321
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -7519,10 +7519,10 @@
           "away": "FUL",
           "kickoff": "2026-12-19T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.6269270679440184,
-            "awayGoals": 0.9443578862424602,
-            "homeCs": 0.3889,
-            "awayCs": 0.1965
+            "homeGoals": 1.5620737284267716,
+            "awayGoals": 0.943174979964454,
+            "homeCs": 0.3894,
+            "awayCs": 0.2097
           },
           "elevenify": {
             "homeGoals": 1.49,
@@ -7533,8 +7533,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -7542,10 +7542,10 @@
           "away": "HUL",
           "kickoff": "2026-12-19T15:00:00.000Z",
           "odds": {
-            "homeGoals": 2.7398233619488073,
-            "awayGoals": 0.7901382192922073,
-            "homeCs": 0.4538,
-            "awayCs": 0.0646
+            "homeGoals": 2.759633174147062,
+            "awayGoals": 0.7172523755588518,
+            "homeCs": 0.4881,
+            "awayCs": 0.0633
           },
           "elevenify": {
             "homeGoals": 2.83,
@@ -7556,8 +7556,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 1.1095694650319636
+            "homeRating": -1.0052545851927333,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -7565,10 +7565,10 @@
           "away": "TOT",
           "kickoff": "2026-12-19T17:30:00.000Z",
           "odds": {
-            "homeGoals": 1.8499012444167802,
-            "awayGoals": 1.2088658429797885,
-            "homeCs": 0.2985,
-            "awayCs": 0.1573
+            "homeGoals": 1.9549213610830483,
+            "awayGoals": 1.3709605278826598,
+            "homeCs": 0.2539,
+            "awayCs": 0.1416
           },
           "elevenify": {
             "homeGoals": 1.71,
@@ -7579,8 +7579,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -7588,10 +7588,10 @@
           "away": "IPS",
           "kickoff": "2026-12-20T14:00:00.000Z",
           "odds": {
-            "homeGoals": 2.436658094732274,
-            "awayGoals": 0.7940633752424642,
-            "homeCs": 0.452,
-            "awayCs": 0.0875
+            "homeGoals": 2.435271410371013,
+            "awayGoals": 0.7838871123511852,
+            "homeCs": 0.4566,
+            "awayCs": 0.0876
           },
           "elevenify": {
             "homeGoals": 2.24,
@@ -7602,8 +7602,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.74833234729342
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -7611,10 +7611,10 @@
           "away": "EVE",
           "kickoff": "2026-12-20T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.4402327498142062,
-            "awayGoals": 1.0788218966300294,
-            "homeCs": 0.34,
-            "awayCs": 0.2369
+            "homeGoals": 1.4640232738192958,
+            "awayGoals": 1.0771885523236002,
+            "homeCs": 0.3406,
+            "awayCs": 0.2313
           },
           "elevenify": {
             "homeGoals": 1.44,
@@ -7625,8 +7625,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -7634,10 +7634,10 @@
           "away": "CRY",
           "kickoff": "2026-12-20T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.3969988890591223,
-            "awayGoals": 1.1819395106379025,
-            "homeCs": 0.3067,
-            "awayCs": 0.2473
+            "homeGoals": 1.384094805536197,
+            "awayGoals": 1.175131229008266,
+            "homeCs": 0.3088,
+            "awayCs": 0.2506
           },
           "elevenify": {
             "homeGoals": 1.53,
@@ -7648,8 +7648,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.8031956368941631,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.8047240867742362,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -7657,10 +7657,10 @@
           "away": "MUN",
           "kickoff": "2026-12-20T16:30:00.000Z",
           "odds": {
-            "homeGoals": 2.46027230896304,
-            "awayGoals": 0.9507823058992138,
-            "homeCs": 0.3864,
-            "awayCs": 0.0854
+            "homeGoals": 2.454365259008566,
+            "awayGoals": 0.9560408242941785,
+            "homeCs": 0.3844,
+            "awayCs": 0.0859
           },
           "elevenify": {
             "homeGoals": 2.13,
@@ -7671,8 +7671,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.2747173963793281,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -7680,10 +7680,10 @@
           "away": "AVL",
           "kickoff": "2026-12-21T20:00:00.000Z",
           "odds": {
-            "homeGoals": 1.8284222980686695,
-            "awayGoals": 1.361939340074653,
-            "homeCs": 0.2562,
-            "awayCs": 0.1607
+            "homeGoals": 1.82866998451368,
+            "awayGoals": 1.4204425777406735,
+            "homeCs": 0.2416,
+            "awayCs": 0.1606
           },
           "elevenify": {
             "homeGoals": 1.86,
@@ -7694,8 +7694,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.4423578739794243
           }
         }
       ]
@@ -7707,8 +7707,8 @@
             {
               "opp": "LEE",
               "venue": "H",
-              "oddsGoals": 1.4596231500450996,
-              "oddsCs": 0.2903,
+              "oddsGoals": 1.4623031903103865,
+              "oddsCs": 0.2888,
               "elevenifyGoals": 1.48,
               "elevenifyCs": 0.28
             }
@@ -7719,8 +7719,8 @@
             {
               "opp": "AVL",
               "venue": "A",
-              "oddsGoals": 1.236926915285511,
-              "oddsCs": 0.2323,
+              "oddsGoals": 1.241996034046645,
+              "oddsCs": 0.2317,
               "elevenifyGoals": 1.28,
               "elevenifyCs": 0.23
             }
@@ -7731,8 +7731,8 @@
             {
               "opp": "SUN",
               "venue": "H",
-              "oddsGoals": 1.5488248453172877,
-              "oddsCs": 0.4017,
+              "oddsGoals": 1.559316623155142,
+              "oddsCs": 0.4006,
               "elevenifyGoals": 1.42,
               "elevenifyCs": 0.34
             }
@@ -7743,8 +7743,8 @@
             {
               "opp": "EVE",
               "venue": "A",
-              "oddsGoals": 0.9120560123317987,
-              "oddsCs": 0.2125,
+              "oddsGoals": 0.9147352981130257,
+              "oddsCs": 0.2103,
               "elevenifyGoals": 1.06,
               "elevenifyCs": 0.24
             }
@@ -7755,8 +7755,8 @@
             {
               "opp": "BHA",
               "venue": "H",
-              "oddsGoals": 1.173137883040937,
-              "oddsCs": 0.1892,
+              "oddsGoals": 1.1760069174764958,
+              "oddsCs": 0.1891,
               "elevenifyGoals": 1.26,
               "elevenifyCs": 0.21
             }
@@ -7767,8 +7767,8 @@
             {
               "opp": "FUL",
               "venue": "A",
-              "oddsGoals": 1.6648949362477623,
-              "oddsCs": 0.3094,
+              "oddsGoals": 1.665396604719903,
+              "oddsCs": 0.3085,
               "elevenifyGoals": 1.56,
               "elevenifyCs": 0.28
             }
@@ -7779,8 +7779,8 @@
             {
               "opp": "BRE",
               "venue": "H",
-              "oddsGoals": 1.1756266695231998,
-              "oddsCs": 0.1581,
+              "oddsGoals": 1.171319964937672,
+              "oddsCs": 0.157,
               "elevenifyGoals": 1.15,
               "elevenifyCs": 0.16
             }
@@ -7791,8 +7791,8 @@
             {
               "opp": "IPS",
               "venue": "A",
-              "oddsGoals": 1.8447049170482455,
-              "oddsCs": 0.3086,
+              "oddsGoals": 1.8514870602726048,
+              "oddsCs": 0.31,
               "elevenifyGoals": 1.84,
               "elevenifyCs": 0.32
             }
@@ -7803,8 +7803,8 @@
             {
               "opp": "BOU",
               "venue": "H",
-              "oddsGoals": 1.5997733465647292,
-              "oddsCs": 0.2931,
+              "oddsGoals": 1.5832460488738804,
+              "oddsCs": 0.2881,
               "elevenifyGoals": 1.39,
               "elevenifyCs": 0.27
             }
@@ -7815,8 +7815,8 @@
             {
               "opp": "TOT",
               "venue": "A",
-              "oddsGoals": 1.2273040305615628,
-              "oddsCs": 0.2019,
+              "oddsGoals": 1.2444178803755803,
+              "oddsCs": 0.2053,
               "elevenifyGoals": 1.3,
               "elevenifyCs": 0.25
             }
@@ -7827,8 +7827,8 @@
             {
               "opp": "LIV",
               "venue": "H",
-              "oddsGoals": 1.04405757835173,
-              "oddsCs": 0.1296,
+              "oddsGoals": 1.0377934827191782,
+              "oddsCs": 0.1291,
               "elevenifyGoals": 0.98,
               "elevenifyCs": 0.11
             }
@@ -7839,8 +7839,8 @@
             {
               "opp": "HUL",
               "venue": "A",
-              "oddsGoals": 2.043530643476403,
-              "oddsCs": 0.352,
+              "oddsGoals": 2.047501141933748,
+              "oddsCs": 0.3542,
               "elevenifyGoals": 2.16,
               "elevenifyCs": 0.37
             }
@@ -7851,8 +7851,8 @@
             {
               "opp": "MCI",
               "venue": "H",
-              "oddsGoals": 1.2816551251081378,
-              "oddsCs": 0.1409,
+              "oddsGoals": 1.2870504874652702,
+              "oddsCs": 0.1416,
               "elevenifyGoals": 1.3,
               "elevenifyCs": 0.13
             }
@@ -7863,8 +7863,8 @@
             {
               "opp": "NEW",
               "venue": "A",
-              "oddsGoals": 1.9594057974197119,
-              "oddsCs": 0.2776,
+              "oddsGoals": 1.9547048151747872,
+              "oddsCs": 0.2761,
               "elevenifyGoals": 2.01,
               "elevenifyCs": 0.27
             }
@@ -7875,8 +7875,8 @@
             {
               "opp": "CHE",
               "venue": "H",
-              "oddsGoals": 1.192654739422022,
-              "oddsCs": 0.1353,
+              "oddsGoals": 1.1891313150668101,
+              "oddsCs": 0.1351,
               "elevenifyGoals": 1.15,
               "elevenifyCs": 0.13
             }
@@ -7887,8 +7887,8 @@
             {
               "opp": "COV",
               "venue": "A",
-              "oddsGoals": 2.000504629007572,
-              "oddsCs": 0.3034,
+              "oddsGoals": 2.0019220738351735,
+              "oddsCs": 0.3045,
               "elevenifyGoals": 2.07,
               "elevenifyCs": 0.32
             }
@@ -7899,8 +7899,8 @@
             {
               "opp": "NFO",
               "venue": "H",
-              "oddsGoals": 1.5855260257413435,
-              "oddsCs": 0.294,
+              "oddsGoals": 1.5861583016990317,
+              "oddsCs": 0.2944,
               "elevenifyGoals": 1.71,
               "elevenifyCs": 0.26
             }
@@ -7911,8 +7911,8 @@
             {
               "opp": "MUN",
               "venue": "A",
-              "oddsGoals": 1.2243091584662031,
-              "oddsCs": 0.2048,
+              "oddsGoals": 1.2226467788482034,
+              "oddsCs": 0.2047,
               "elevenifyGoals": 1.33,
               "elevenifyCs": 0.18
             }
@@ -7923,7 +7923,7 @@
             {
               "opp": "ARS",
               "venue": "H",
-              "oddsGoals": 0.9274388603708668,
+              "oddsGoals": 0.9243155544363335,
               "oddsCs": 0.11,
               "elevenifyGoals": 0.85,
               "elevenifyCs": 0.12
@@ -7935,8 +7935,8 @@
             {
               "opp": "CRY",
               "venue": "A",
-              "oddsGoals": 2.206943568312793,
-              "oddsCs": 0.3956,
+              "oddsGoals": 2.2072948089745488,
+              "oddsCs": 0.3968,
               "elevenifyGoals": 2.09,
               "elevenifyCs": 0.43
             }
@@ -7949,10 +7949,10 @@
           "away": "LEE",
           "kickoff": "2026-12-26T12:30:00.000Z",
           "odds": {
-            "homeGoals": 1.4596231500450996,
-            "awayGoals": 1.236926915285511,
-            "homeCs": 0.2903,
-            "awayCs": 0.2323
+            "homeGoals": 1.4623031903103865,
+            "awayGoals": 1.241996034046645,
+            "homeCs": 0.2888,
+            "awayCs": 0.2317
           },
           "elevenify": {
             "homeGoals": 1.48,
@@ -7963,8 +7963,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -7972,10 +7972,10 @@
           "away": "SUN",
           "kickoff": "2026-12-26T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.5488248453172877,
-            "awayGoals": 0.9120560123317987,
-            "homeCs": 0.4017,
-            "awayCs": 0.2125
+            "homeGoals": 1.559316623155142,
+            "awayGoals": 0.9147352981130257,
+            "homeCs": 0.4006,
+            "awayCs": 0.2103
           },
           "elevenify": {
             "homeGoals": 1.42,
@@ -7986,8 +7986,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -7995,10 +7995,10 @@
           "away": "BHA",
           "kickoff": "2026-12-26T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.173137883040937,
-            "awayGoals": 1.6648949362477623,
-            "homeCs": 0.1892,
-            "awayCs": 0.3094
+            "homeGoals": 1.1760069174764958,
+            "awayGoals": 1.665396604719903,
+            "homeCs": 0.1891,
+            "awayCs": 0.3085
           },
           "elevenify": {
             "homeGoals": 1.26,
@@ -8009,8 +8009,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.014054071426908399
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -8018,10 +8018,10 @@
           "away": "BRE",
           "kickoff": "2026-12-26T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.1756266695231998,
-            "awayGoals": 1.8447049170482455,
-            "homeCs": 0.1581,
-            "awayCs": 0.3086
+            "homeGoals": 1.171319964937672,
+            "awayGoals": 1.8514870602726048,
+            "homeCs": 0.157,
+            "awayCs": 0.31
           },
           "elevenify": {
             "homeGoals": 1.15,
@@ -8032,8 +8032,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.13316572218730638,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.12736585914076204,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -8041,10 +8041,10 @@
           "away": "BOU",
           "kickoff": "2026-12-26T15:00:00.000Z",
           "odds": {
-            "homeGoals": 1.5997733465647292,
-            "awayGoals": 1.2273040305615628,
-            "homeCs": 0.2931,
-            "awayCs": 0.2019
+            "homeGoals": 1.5832460488738804,
+            "awayGoals": 1.2444178803755803,
+            "homeCs": 0.2881,
+            "awayCs": 0.2053
           },
           "elevenify": {
             "homeGoals": 1.39,
@@ -8055,8 +8055,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.49156308768741064
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -8064,10 +8064,10 @@
           "away": "LIV",
           "kickoff": "2026-12-26T17:30:00.000Z",
           "odds": {
-            "homeGoals": 1.04405757835173,
-            "awayGoals": 2.043530643476403,
-            "homeCs": 0.1296,
-            "awayCs": 0.352
+            "homeGoals": 1.0377934827191782,
+            "awayGoals": 2.047501141933748,
+            "homeCs": 0.1291,
+            "awayCs": 0.3542
           },
           "elevenify": {
             "homeGoals": 0.98,
@@ -8078,8 +8078,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.26929030202408444,
-            "awayRating": -0.47632875415505604
+            "homeRating": 0.2613930875375383,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -8087,10 +8087,10 @@
           "away": "MCI",
           "kickoff": "2026-12-26T20:00:00.000Z",
           "odds": {
-            "homeGoals": 1.2816551251081378,
-            "awayGoals": 1.9594057974197119,
-            "homeCs": 0.1409,
-            "awayCs": 0.2776
+            "homeGoals": 1.2870504874652702,
+            "awayGoals": 1.9547048151747872,
+            "homeCs": 0.1416,
+            "awayCs": 0.2761
           },
           "elevenify": {
             "homeGoals": 1.3,
@@ -8101,8 +8101,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.19847410225436235
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -8110,10 +8110,10 @@
           "away": "CHE",
           "kickoff": "2026-12-27T14:00:00.000Z",
           "odds": {
-            "homeGoals": 1.192654739422022,
-            "awayGoals": 2.000504629007572,
-            "homeCs": 0.1353,
-            "awayCs": 0.3034
+            "homeGoals": 1.1891313150668101,
+            "awayGoals": 2.0019220738351735,
+            "homeCs": 0.1351,
+            "awayCs": 0.3045
           },
           "elevenify": {
             "homeGoals": 1.15,
@@ -8124,8 +8124,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.11234367441394788,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.12451294858405504,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -8133,10 +8133,10 @@
           "away": "NFO",
           "kickoff": "2026-12-27T16:30:00.000Z",
           "odds": {
-            "homeGoals": 1.5855260257413435,
-            "awayGoals": 1.2243091584662031,
-            "homeCs": 0.294,
-            "awayCs": 0.2048
+            "homeGoals": 1.5861583016990317,
+            "awayGoals": 1.2226467788482034,
+            "homeCs": 0.2944,
+            "awayCs": 0.2047
           },
           "elevenify": {
             "homeGoals": 1.71,
@@ -8147,8 +8147,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -8156,10 +8156,10 @@
           "away": "ARS",
           "kickoff": "2026-12-27T19:00:00.000Z",
           "odds": {
-            "homeGoals": 0.9274388603708668,
-            "awayGoals": 2.206943568312793,
+            "homeGoals": 0.9243155544363335,
+            "awayGoals": 2.2072948089745488,
             "homeCs": 0.11,
-            "awayCs": 0.3956
+            "awayCs": 0.3968
           },
           "elevenify": {
             "homeGoals": 0.85,
@@ -8170,8 +8170,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": -0.2425190706916167
+            "homeRating": 0.6932630167295424,
+            "awayRating": -0.248492345963073
           }
         }
       ]
@@ -8439,8 +8439,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.059944142822719204,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.0599800849296801,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -8462,8 +8462,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.49156308768741064
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -8485,8 +8485,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.14431122669758478
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -8508,8 +8508,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.13316572218730638,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.12736585914076204,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -8531,8 +8531,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": -0.2425190706916167
+            "homeRating": 0.010491844006279782,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -8554,8 +8554,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.014054071426908399
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -8577,8 +8577,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -8600,8 +8600,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -8623,8 +8623,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.36083512274743246
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -8646,8 +8646,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.11234367441394788,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.12451294858405504,
+            "awayRating": -0.47898567783535717
           }
         }
       ]
@@ -8915,8 +8915,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -8938,8 +8938,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -8961,8 +8961,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 1.2545365894348528
+            "homeRating": -1.0213728341438206,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -8984,8 +8984,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -9007,8 +9007,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.8701292411685588
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -9030,8 +9030,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -9053,8 +9053,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": -0.29598901191656934
+            "homeRating": -1.0052545851927333,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -9076,8 +9076,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -9099,8 +9099,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -9122,8 +9122,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.03829559709531272,
+            "awayRating": 1.104366847079592
           }
         }
       ]
@@ -9391,8 +9391,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.12736585914076204,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -9414,8 +9414,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.74833234729342
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -9437,8 +9437,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -9460,8 +9460,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.28579959568626245
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -9483,8 +9483,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": -0.29598901191656934
+            "homeRating": 0.2613930875375383,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -9506,8 +9506,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.12451294858405504,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -9529,8 +9529,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -9552,8 +9552,8 @@
           "difficulty": {
             "home": 1,
             "away": 2,
-            "homeRating": -1.0349658894556377,
-            "awayRating": -0.4749232349410186
+            "homeRating": -1.02472560054357,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -9575,8 +9575,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.4407337524550279
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -9598,8 +9598,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.2985005452208478
           }
         }
       ]
@@ -9867,8 +9867,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.3695523201549278,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.3709969422257582,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -9890,8 +9890,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -9913,8 +9913,8 @@
           "difficulty": {
             "home": 4,
             "away": 2,
-            "homeRating": 0.690324531511173,
-            "awayRating": -0.47632875415505604
+            "homeRating": 0.6932630167295424,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -9936,8 +9936,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -9959,8 +9959,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.19649557864628386,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -9982,8 +9982,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -10005,8 +10005,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -10028,8 +10028,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.540877813208321
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -10051,8 +10051,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -10074,8 +10074,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.4337997736704482
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.43807512197187926
           }
         }
       ]
@@ -10343,8 +10343,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -10366,8 +10366,8 @@
           "difficulty": {
             "home": 1,
             "away": 2,
-            "homeRating": -0.9967427082488131,
-            "awayRating": -0.4749232349410186
+            "homeRating": -1.0052545851927333,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -10389,8 +10389,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.34382094132979235,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -10412,8 +10412,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.74833234729342
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -10435,8 +10435,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.03829559709531272,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -10458,8 +10458,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -10481,8 +10481,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.28579959568626245
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -10504,8 +10504,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": -0.29598901191656934
+            "homeRating": -1.02472560054357,
+            "awayRating": -0.29261288937156116
           }
         },
         {
@@ -10527,8 +10527,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.2987740598438724
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -10550,8 +10550,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.4357543984532031
           }
         }
       ]
@@ -10819,8 +10819,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -10842,8 +10842,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.36083512274743246
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -10865,8 +10865,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.19847410225436235
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -10888,8 +10888,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -10911,8 +10911,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -10934,8 +10934,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.059944142822719204,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.0599800849296801,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -10957,8 +10957,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.8031956368941631,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.8047240867742362,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -10980,8 +10980,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -11003,8 +11003,8 @@
           "difficulty": {
             "home": 4,
             "away": 5,
-            "homeRating": 0.690324531511173,
-            "awayRating": 1.1095694650319636
+            "homeRating": 0.6932630167295424,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -11026,8 +11026,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.43807512197187926
           }
         }
       ]
@@ -11295,8 +11295,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 1.2545365894348528
+            "homeRating": 0.2613930875375383,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -11318,8 +11318,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.74833234729342
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -11341,8 +11341,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": -0.2425190706916167
+            "homeRating": -1.02472560054357,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -11364,8 +11364,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -11387,8 +11387,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.014054071426908399
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -11410,8 +11410,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.03189094003947113,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.03829559709531272,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -11433,8 +11433,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.4407337524550279
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -11456,8 +11456,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -11479,8 +11479,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -11502,8 +11502,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.1824725990321059,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -11771,8 +11771,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.36083512274743246
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -11794,8 +11794,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.26929030202408444,
-            "awayRating": -0.46827376036522717
+            "homeRating": 0.2613930875375383,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -11817,8 +11817,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.12736585914076204,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -11840,8 +11840,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -11863,8 +11863,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -11886,8 +11886,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.7770554244641008,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.7688973951743422,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -11909,8 +11909,8 @@
           "difficulty": {
             "home": 4,
             "away": 2,
-            "homeRating": 0.690324531511173,
-            "awayRating": -0.4749232349410186
+            "homeRating": 0.6932630167295424,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -11932,8 +11932,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.2987740598438724
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -11955,8 +11955,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -11978,8 +11978,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.49156308768741064
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -12247,8 +12247,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.4959766545465192,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -12270,8 +12270,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -12293,8 +12293,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.4337997736704482
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -12316,8 +12316,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -12339,8 +12339,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.4567241191530891
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -12362,8 +12362,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -12385,8 +12385,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.8701292411685588
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -12408,8 +12408,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.34382094132979235,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -12431,8 +12431,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -12454,8 +12454,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3695523201549278,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.3709969422257582,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -12723,8 +12723,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -12746,8 +12746,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.002673506197309772,
-            "awayRating": -0.46827376036522717
+            "homeRating": 0.010491844006279782,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -12769,8 +12769,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.7770554244641008,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.7688973951743422,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -12792,8 +12792,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -12815,8 +12815,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -12838,8 +12838,8 @@
           "difficulty": {
             "home": 4,
             "away": 2,
-            "homeRating": 0.5029812425856013,
-            "awayRating": -0.47632875415505604
+            "homeRating": 0.5050610470736938,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -12861,8 +12861,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.195591817055925,
-            "awayRating": -0.4749232349410186
+            "homeRating": 0.20681806390784674,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -12884,8 +12884,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.2987740598438724
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -12907,8 +12907,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -12930,8 +12930,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.49156308768741064
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -13199,8 +13199,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.8047240867742362,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -13222,8 +13222,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -13245,8 +13245,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.4337997736704482
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -13268,8 +13268,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -13291,8 +13291,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.4567241191530891
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -13314,8 +13314,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.4407337524550279
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -13337,8 +13337,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -13360,8 +13360,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.3709969422257582,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -13383,8 +13383,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -13406,8 +13406,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.2791936784454656,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.2747173963793281,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -13675,8 +13675,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.36083512274743246
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -13698,8 +13698,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -13721,8 +13721,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.4567241191530891
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -13744,8 +13744,8 @@
           "difficulty": {
             "home": 4,
             "away": 2,
-            "homeRating": 0.5029812425856013,
-            "awayRating": -0.46827376036522717
+            "homeRating": 0.5050610470736938,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -13767,8 +13767,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.49881217244586473,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.4959766545465192,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -13790,8 +13790,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.4407337524550279
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -13813,8 +13813,8 @@
           "difficulty": {
             "home": 1,
             "away": 5,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.8701292411685588
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -13836,8 +13836,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -13859,8 +13859,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -13882,8 +13882,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.13316572218730638,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.12736585914076204,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -14151,8 +14151,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.7688973951743422,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -14174,8 +14174,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.4337997736704482
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -14197,8 +14197,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.74833234729342
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -14220,8 +14220,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.14431122669758478
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -14243,8 +14243,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.014054071426908399
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -14266,8 +14266,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.11234367441394788,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.12451294858405504,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -14289,8 +14289,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.8031956368941631,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.8047240867742362,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -14312,8 +14312,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.2747173963793281,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -14335,8 +14335,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -14358,8 +14358,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.2914393008813434
           }
         }
       ]
@@ -14627,8 +14627,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.36083512274743246
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -14650,8 +14650,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.540877813208321
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -14673,8 +14673,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -14696,8 +14696,8 @@
           "difficulty": {
             "home": 4,
             "away": 2,
-            "homeRating": 0.690324531511173,
-            "awayRating": -0.46827376036522717
+            "homeRating": 0.6932630167295424,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -14719,8 +14719,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3695523201549278,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.3709969422257582,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -14742,8 +14742,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -14765,8 +14765,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -14788,8 +14788,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.2987740598438724
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -14811,8 +14811,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.485548521624521
           }
         },
         {
@@ -14834,8 +14834,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": -0.29598901191656934
+            "homeRating": -1.0213728341438206,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -15103,8 +15103,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.1824725990321059,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -15126,8 +15126,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -15149,8 +15149,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -15172,8 +15172,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.14431122669758478
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -15195,8 +15195,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -15218,8 +15218,8 @@
           "difficulty": {
             "home": 1,
             "away": 2,
-            "homeRating": -1.0349658894556377,
-            "awayRating": -0.47632875415505604
+            "homeRating": -1.02472560054357,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -15241,8 +15241,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.2791936784454656,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.2747173963793281,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -15264,8 +15264,8 @@
           "difficulty": {
             "home": 2,
             "away": 5,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.8047240867742362,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -15287,8 +15287,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -15310,8 +15310,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.28579959568626245
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.2914393008813434
           }
         }
       ]
@@ -15579,8 +15579,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.36083512274743246
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -15602,8 +15602,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.540877813208321
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -15625,8 +15625,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -15648,8 +15648,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.5029812425856013,
-            "awayRating": 0.4567241191530891
+            "homeRating": 0.5050610470736938,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -15671,8 +15671,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": 0.14431122669758478
+            "homeRating": 0.20681806390784674,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -15694,8 +15694,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.4407337524550279
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -15717,8 +15717,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -15740,8 +15740,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.19847410225436235
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -15763,8 +15763,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -15786,8 +15786,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.49156308768741064
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -16055,8 +16055,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.03829559709531272,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -16078,8 +16078,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.19649557864628386,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -16101,8 +16101,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.2791936784454656,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.2747173963793281,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -16124,8 +16124,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.1974483646063434,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.1824725990321059,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -16147,8 +16147,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.014054071426908399
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -16170,8 +16170,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": 0.002673506197309772,
-            "awayRating": -0.47632875415505604
+            "homeRating": 0.010491844006279782,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -16193,8 +16193,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.059944142822719204,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.0599800849296801,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -16216,8 +16216,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -16239,8 +16239,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.12736585914076204,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -16262,8 +16262,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.3478937645797868,
-            "awayRating": -0.29598901191656934
+            "homeRating": -0.34382094132979235,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -16531,8 +16531,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -16554,8 +16554,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 0.4337997736704482
+            "homeRating": -0.1824725990321059,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -16577,8 +16577,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.74833234729342
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -16600,8 +16600,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.14431122669758478
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -16623,8 +16623,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.014054071426908399
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -16646,8 +16646,8 @@
           "difficulty": {
             "home": 4,
             "away": 4,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.4407337524550279
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -16669,8 +16669,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 1.1095694650319636
+            "homeRating": 0.2613930875375383,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -16692,8 +16692,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.19847410225436235
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -16715,8 +16715,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.28579959568626245
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -16738,8 +16738,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -17007,8 +17007,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.20432880554210242,
-            "awayRating": 1.2545365894348528
+            "homeRating": -0.19649557864628386,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -17030,8 +17030,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3478937645797868,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.34382094132979235,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -17053,8 +17053,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.3695523201549278,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.3709969422257582,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -17076,8 +17076,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.03189094003947113,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.03829559709531272,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -17099,8 +17099,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.195591817055925,
-            "awayRating": -0.2425190706916167
+            "homeRating": 0.20681806390784674,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -17122,8 +17122,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.49881217244586473,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.4959766545465192,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -17145,8 +17145,8 @@
           "difficulty": {
             "home": 4,
             "away": 2,
-            "homeRating": 0.5029812425856013,
-            "awayRating": -0.4749232349410186
+            "homeRating": 0.5050610470736938,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -17168,8 +17168,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.8701292411685588
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -17191,8 +17191,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.0599800849296801,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -17214,8 +17214,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": 0.002673506197309772,
-            "awayRating": -0.29598901191656934
+            "homeRating": 0.010491844006279782,
+            "awayRating": -0.29261288937156116
           }
         }
       ]
@@ -17483,8 +17483,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.11234367441394788,
-            "awayRating": 0.540877813208321
+            "homeRating": -0.12451294858405504,
+            "awayRating": 0.5461489040997114
           }
         },
         {
@@ -17506,8 +17506,8 @@
           "difficulty": {
             "home": 1,
             "away": 4,
-            "homeRating": -0.9967427082488131,
-            "awayRating": 0.4337997736704482
+            "homeRating": -1.0052545851927333,
+            "awayRating": 0.43807512197187926
           }
         },
         {
@@ -17529,8 +17529,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": 0.26929030202408444,
-            "awayRating": 0.74833234729342
+            "homeRating": 0.2613930875375383,
+            "awayRating": 0.7550885342835298
           }
         },
         {
@@ -17552,8 +17552,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.690324531511173,
-            "awayRating": 0.14431122669758478
+            "homeRating": 0.6932630167295424,
+            "awayRating": 0.14122437400969745
           }
         },
         {
@@ -17575,8 +17575,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0349658894556377,
-            "awayRating": 0.014054071426908399
+            "homeRating": -1.02472560054357,
+            "awayRating": 0.011944140411170201
           }
         },
         {
@@ -17598,8 +17598,8 @@
           "difficulty": {
             "home": 2,
             "away": 4,
-            "homeRating": -0.7770554244641008,
-            "awayRating": 0.4407337524550279
+            "homeRating": -0.7688973951743422,
+            "awayRating": 0.4357543984532031
           }
         },
         {
@@ -17621,8 +17621,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": -0.1974483646063434,
-            "awayRating": 1.1095694650319636
+            "homeRating": -0.1824725990321059,
+            "awayRating": 1.104366847079592
           }
         },
         {
@@ -17644,8 +17644,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.8031956368941631,
-            "awayRating": 0.19847410225436235
+            "homeRating": -0.8047240867742362,
+            "awayRating": 0.20128614339831774
           }
         },
         {
@@ -17667,8 +17667,8 @@
           "difficulty": {
             "home": 1,
             "away": 3,
-            "homeRating": -1.0226957979291535,
-            "awayRating": 0.28579959568626245
+            "homeRating": -1.0213728341438206,
+            "awayRating": 0.2914393008813434
           }
         },
         {
@@ -17690,8 +17690,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.2791936784454656,
-            "awayRating": 0.49156308768741064
+            "homeRating": -0.2747173963793281,
+            "awayRating": 0.485548521624521
           }
         }
       ]
@@ -17959,8 +17959,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.195591817055925,
-            "awayRating": 1.2545365894348528
+            "homeRating": 0.20681806390784674,
+            "awayRating": 1.2519908141497298
           }
         },
         {
@@ -17982,8 +17982,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.03189094003947113,
-            "awayRating": 0.36083512274743246
+            "homeRating": -0.03829559709531272,
+            "awayRating": 0.373780946724408
           }
         },
         {
@@ -18005,8 +18005,8 @@
           "difficulty": {
             "home": 3,
             "away": 4,
-            "homeRating": -0.13316572218730638,
-            "awayRating": 0.4567241191530891
+            "homeRating": -0.12736585914076204,
+            "awayRating": 0.4423578739794243
           }
         },
         {
@@ -18028,8 +18028,8 @@
           "difficulty": {
             "home": 3,
             "away": 2,
-            "homeRating": -0.20432880554210242,
-            "awayRating": -0.46827376036522717
+            "homeRating": -0.19649557864628386,
+            "awayRating": -0.46304980523739325
           }
         },
         {
@@ -18051,8 +18051,8 @@
           "difficulty": {
             "home": 3,
             "away": 3,
-            "homeRating": -0.059944142822719204,
-            "awayRating": -0.2425190706916167
+            "homeRating": -0.0599800849296801,
+            "awayRating": -0.248492345963073
           }
         },
         {
@@ -18074,8 +18074,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.3478937645797868,
-            "awayRating": -0.47632875415505604
+            "homeRating": -0.34382094132979235,
+            "awayRating": -0.49172224331400427
           }
         },
         {
@@ -18097,8 +18097,8 @@
           "difficulty": {
             "home": 2,
             "away": 2,
-            "homeRating": -0.3695523201549278,
-            "awayRating": -0.4749232349410186
+            "homeRating": -0.3709969422257582,
+            "awayRating": -0.47898567783535717
           }
         },
         {
@@ -18120,8 +18120,8 @@
           "difficulty": {
             "home": 3,
             "away": 5,
-            "homeRating": 0.002673506197309772,
-            "awayRating": 0.8701292411685588
+            "homeRating": 0.010491844006279782,
+            "awayRating": 0.8609379187477422
           }
         },
         {
@@ -18143,8 +18143,8 @@
           "difficulty": {
             "home": 2,
             "away": 3,
-            "homeRating": -0.49881217244586473,
-            "awayRating": 0.2987740598438724
+            "homeRating": -0.4959766545465192,
+            "awayRating": 0.2985005452208478
           }
         },
         {
@@ -18166,8 +18166,8 @@
           "difficulty": {
             "home": 4,
             "away": 3,
-            "homeRating": 0.5029812425856013,
-            "awayRating": -0.29598901191656934
+            "homeRating": 0.5050610470736938,
+            "awayRating": -0.29261288937156116
           }
         }
       ]

@@ -589,6 +589,7 @@ export function forecastOpponentsForFixture(
       return {
         rank: rankIdx + 1,
         playerId: c.id,
+        code: c.code ?? null,
         name: c.name,
         teamAbbr: c.teamAbbr,
         pos: c.pos,
@@ -674,6 +675,7 @@ export function forecastOpponentsForFixture(
     .slice(0, 5)
     .map(c => ({
       playerId: c.id,
+      code: c.code ?? null,
       name: c.name,
       teamAbbr: c.teamAbbr,
       pos: c.pos,
@@ -690,6 +692,7 @@ export function forecastOpponentsForFixture(
     .slice(0, 3)
     .map(c => ({
       playerId: c.id,
+      code: c.code ?? null,
       name: c.name,
       teamAbbr: c.teamAbbr,
       pos: c.pos,

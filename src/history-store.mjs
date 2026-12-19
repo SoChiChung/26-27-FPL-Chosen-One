@@ -794,6 +794,24 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
       timingTag,
       dualLeagueTag,
       tacticalRead,
+      recentPicks: [...picks]
+        .sort((a, b) => Number(b.event) - Number(a.event) || Number(a.fixtureId) - Number(b.fixtureId))
+        .slice(0, 20)
+        .map(pk => ({
+          roundId: pk.roundId,
+          event: pk.event,
+          fixtureId: pk.fixtureId,
+          matchLabel: pk.matchLabel,
+          playerId: pk.playerId,
+          code: fplById.get(Number(pk.playerId))?.code ?? null,
+          playerName: pk.playerName,
+          pos: pk.pos,
+          ownership: Number(toFloat(pk.ownership, 0).toFixed(1)),
+          price: pk.price,
+          form: pk.form,
+          collided: Boolean(pk.collided),
+          points: pk.points,
+        })),
     });
   }
 
@@ -884,7 +902,10 @@ export function auditOpponentForecastOnSettledRound({
   const byFixture = [];
 
   for (const m of results.matches) {
-    if (m.void || !m.scored) continue;
+    if (m.void) continue;
+    // Allow immediate post-DDL audit as soon as opponent picks are revealed (even before matches finish/score!)
+    const hasRevealedEntries = (m.entries || []).some(e => e.player != null);
+    if (!hasRevealedEntries) continue;
     const fxF = fxForecastById.get(Number(m.fixture));
     if (!fxF) continue;
 
@@ -1066,6 +1087,7 @@ export function auditOpponentForecastOnSettledRound({
         })),
         actualPick: {
           playerId: actualPid,
+          code: sp?.code ?? fp?.code ?? null,
           name: sp?.name || fp?.web_name || String(actualPid),
           pos: actualPos,
           ownership: Number(actualOwn.toFixed(1)),
@@ -1344,8 +1366,10 @@ export function updateOpponentForecastLedger({
     }
 
     if (entry?.fixtures?.length) {
-      const anyScored = round.results.matches.some(m => m.scored && !m.void);
-      if (anyScored && (!entry.audit || !entry.audit.final || forceReevaluate)) {
+      const anyRevealed = round.results.matches.some(
+        m => !m.void && (m.entries || []).some(e => e.player != null)
+      );
+      if (anyRevealed && (!entry.audit || !entry.audit.final || forceReevaluate)) {
         entry.audit = auditOpponentForecastOnSettledRound({
           round,
           forecastFixtures: entry.fixtures,
@@ -1368,6 +1392,11 @@ export function loadOpponentForecastAuditSummary(leagueId = null) {
     calibration: null,
   };
   return buildOpponentForecastAuditSummary(doc, leagueId);
+}
+
+export function loadLockedForecastForRound(roundId, leagueId = 1) {
+  const doc = readDataJson(FORECASTS_PATH, { rounds: {}, calibration: null }) || { rounds: {} };
+  return doc.rounds?.[`${roundId}:L${Number(leagueId)}`] || null;
 }
 
 function buildOpponentForecastAuditSummary(doc, leagueId = null) {

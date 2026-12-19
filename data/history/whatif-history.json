@@ -3137,7 +3137,7 @@
       "deadline": 1797678000000,
       "mode": "live_locked",
       "engineVersion": "2.0",
-      "lockedAt": "2026-12-18T05:27:38.254Z",
+      "lockedAt": "2026-12-19T09:01:18.336Z",
       "groupSizeK": 12,
       "strategies": {
         "balanced_v1": {
@@ -3148,31 +3148,31 @@
             "154": 639,
             "155": 151,
             "156": 256,
-            "157": 350,
+            "157": 112,
             "158": 572,
             "159": 246,
             "160": 647
           },
-          "expectedEv": 74.53,
-          "expectedBaseXp": 38.29,
-          "avgSurvivalPct": 77.9
+          "expectedEv": 75.6,
+          "expectedBaseXp": 37.7,
+          "avgSurvivalPct": 79
         },
         "pool_scavenger": {
           "picks": {
-            "151": 43,
+            "151": 417,
             "152": 91,
             "153": 459,
-            "154": 316,
+            "154": 300,
             "155": 36,
             "156": 650,
-            "157": 522,
+            "157": 515,
             "158": 589,
             "159": 246,
             "160": 647
           },
-          "expectedEv": 67.25,
-          "expectedBaseXp": 26.65,
-          "avgSurvivalPct": 79.8
+          "expectedEv": 68.53,
+          "expectedBaseXp": 27,
+          "avgSurvivalPct": 80.3
         },
         "whoscored_lane": {
           "picks": {
@@ -3182,31 +3182,31 @@
             "154": 639,
             "155": 151,
             "156": 256,
-            "157": 350,
+            "157": 112,
             "158": 572,
             "159": 246,
             "160": 647
           },
-          "expectedEv": 74.6,
-          "expectedBaseXp": 38.17,
-          "avgSurvivalPct": 77.9
+          "expectedEv": 75.7,
+          "expectedBaseXp": 37.7,
+          "avgSurvivalPct": 79
         },
         "blindspot_sniper": {
           "picks": {
             "151": 31,
             "152": 60,
             "153": 82,
-            "154": 316,
+            "154": 138,
             "155": 28,
             "156": 385,
-            "157": 579,
+            "157": 502,
             "158": 572,
             "159": 249,
             "160": 647
           },
-          "expectedEv": 71.64,
-          "expectedBaseXp": 41.68,
-          "avgSurvivalPct": 72.7
+          "expectedEv": 72.6,
+          "expectedBaseXp": 41.62,
+          "avgSurvivalPct": 73.1
         },
         "ceiling_supersub": {
           "picks": {
@@ -3221,9 +3221,9 @@
             "159": 474,
             "160": 647
           },
-          "expectedEv": 76.66,
-          "expectedBaseXp": 41.17,
-          "avgSurvivalPct": 77.1
+          "expectedEv": 77.74,
+          "expectedBaseXp": 41.12,
+          "avgSurvivalPct": 77.4
         }
       },
       "settled": false,
@@ -3238,14 +3238,14 @@
       "deadline": 1797678000000,
       "mode": "live_locked",
       "engineVersion": "2.0",
-      "lockedAt": "2026-12-18T05:27:41.205Z",
-      "groupSizeK": 16,
+      "lockedAt": "2026-12-19T09:01:17.865Z",
+      "groupSizeK": 17,
       "strategies": {
         "balanced_v1": {
           "picks": {
             "151": 31,
             "152": 91,
-            "153": 87,
+            "153": 106,
             "154": 639,
             "155": 630,
             "156": 256,
@@ -3254,32 +3254,32 @@
             "159": 246,
             "160": 647
           },
-          "expectedEv": 92.81,
-          "expectedBaseXp": 30.03,
-          "avgSurvivalPct": 77.7
+          "expectedEv": 100.76,
+          "expectedBaseXp": 29.05,
+          "avgSurvivalPct": 77.4
         },
         "pool_scavenger": {
           "picks": {
             "151": 417,
             "152": 91,
             "153": 460,
-            "154": 267,
-            "155": 37,
+            "154": 300,
+            "155": 36,
             "156": 331,
             "157": 522,
             "158": 589,
             "159": 246,
             "160": 647
           },
-          "expectedEv": 85.3,
-          "expectedBaseXp": 24.31,
-          "avgSurvivalPct": 74.2
+          "expectedEv": 93.46,
+          "expectedBaseXp": 24.89,
+          "avgSurvivalPct": 73.1
         },
         "whoscored_lane": {
           "picks": {
             "151": 31,
             "152": 91,
-            "153": 87,
+            "153": 593,
             "154": 639,
             "155": 630,
             "156": 256,
@@ -3288,26 +3288,26 @@
             "159": 246,
             "160": 647
           },
-          "expectedEv": 93.42,
-          "expectedBaseXp": 30.46,
-          "avgSurvivalPct": 77.7
+          "expectedEv": 101.43,
+          "expectedBaseXp": 28.09,
+          "avgSurvivalPct": 78.1
         },
         "blindspot_sniper": {
           "picks": {
             "151": 31,
             "152": 60,
             "153": 87,
-            "154": 639,
-            "155": 53,
+            "154": 504,
+            "155": 630,
             "156": 256,
             "157": 356,
             "158": 572,
             "159": 229,
-            "160": 647
+            "160": 204
           },
-          "expectedEv": 89.43,
-          "expectedBaseXp": 36.48,
-          "avgSurvivalPct": 71.9
+          "expectedEv": 96.79,
+          "expectedBaseXp": 35.07,
+          "avgSurvivalPct": 72.8
         },
         "ceiling_supersub": {
           "picks": {
@@ -3317,14 +3317,14 @@
             "154": 119,
             "155": 630,
             "156": 256,
-            "157": 368,
+            "157": 356,
             "158": 572,
             "159": 246,
             "160": 647
           },
-          "expectedEv": 97.35,
-          "expectedBaseXp": 32.97,
-          "avgSurvivalPct": 78.4
+          "expectedEv": 105.99,
+          "expectedBaseXp": 28.63,
+          "avgSurvivalPct": 80.5
         }
       },
       "settled": false,

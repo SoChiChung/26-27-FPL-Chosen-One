@@ -207,21 +207,39 @@
       <section class="tab-panel hidden" id="panel-forecasts">
         <div class="section-intro">
           <div>
-            <p class="eyebrow">OPPONENT TOP-3 PROBABILITY FORECAST</p>
-            <h1 id="forecast-section-title">本轮逐对手选人概率预测</h1>
-            <p class="lead" id="forecast-section-sub">先按每位同组对手的历史风格预测单场 Top-3 选人概率，再反向求解我方数学最优反制解。</p>
+            <p class="eyebrow">02A · FIXTURE COLLISION RADAR</p>
+            <h1 id="forecast-section-title">本轮赛程撞车雷达与玩家全图景预测</h1>
+            <p class="lead" id="forecast-section-sub">上方按赛程查看多人 Top-3 扎堆撞率；下方点开任意玩家手风琴查看其本轮完整 10 场 Top 1–3 预测，点击「画像与历史」弹窗查看深度选人分析。</p>
           </div>
           <div class="forecast-meta-pill" id="forecast-league-pill">—</div>
         </div>
 
-        <!-- 10-Fixture Pill Selector -->
-        <div class="fixture-pill-bar" id="forecast-fixture-pills" role="tablist" aria-label="选择场次查看对手预测"></div>
+        <!-- 02A: 10-Fixture Interactive Selector + Match Collision Hotspot Radar -->
+        <div class="radar-module">
+          <div class="fixture-pill-bar" id="forecast-fixture-pills" role="tablist" aria-label="选择赛程查看撞车热点"></div>
+          <div class="radar-banner" id="forecast-radar-banner"></div>
+        </div>
 
-        <!-- Selected Match Collision Radar + Our Counter-Pick Banner -->
-        <div class="radar-banner" id="forecast-radar-banner"></div>
+        <!-- 02B: Per-Player Accordion (Full Scouting Profile + All 10 Matches Top 1/2/3 Blueprint) -->
+        <div class="accordion-module">
+          <div class="acc-toolbar">
+            <div>
+              <p class="eyebrow">02B · PLAYER SCOUTING &amp; 10-MATCH BLUEPRINT</p>
+              <h2 class="acc-heading">同组玩家画像与全 10 场预测手风琴</h2>
+            </div>
+            <div class="acc-controls">
+              <div class="acc-filter-pills" id="opp-style-filters">
+                <button type="button" class="subtab active" data-style-filter="all">全部</button>
+                <button type="button" class="subtab" data-style-filter="chalk">高热追星</button>
+                <button type="button" class="subtab" data-style-filter="mid">中温实力</button>
+                <button type="button" class="subtab" data-style-filter="cold">极寒/两极</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="toggle-all-accordions">全部展开</button>
+            </div>
+          </div>
 
-        <!-- Spacious 3-Column Swiss Grid of Named Opponents' Top-3 Probability Cards -->
-        <div class="opp-forecast-grid" id="opp-forecast-cards"></div>
+          <div class="player-acc-list" id="opp-accordion-list"></div>
+        </div>
       </section>
 
       <!-- ==================== 03 · 球员池与 TOP 5 (POOL) ==================== -->
@@ -354,6 +372,18 @@
       <button type="button" class="icon-btn" id="close-detail">✕</button>
     </div>
     <div id="detail-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Opponent Full Scouting Profile + Historical Picks + Forecast Modal -->
+  <dialog id="opp-profile-dialog" class="swiss-dialog swiss-dialog-wide">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow" id="opp-profile-eyebrow">OPPONENT SCOUTING DOSSIER</p>
+        <h3 id="opp-profile-title">对手画像与历史选人</h3>
+      </div>
+      <button type="button" class="icon-btn" id="close-opp-profile">✕</button>
+    </div>
+    <div id="opp-profile-body" class="dialog-body"></div>
   </dialog>
 
   <!-- Opponent 10-Match Audit Detail Dialog (keeps Review page airy!) -->
