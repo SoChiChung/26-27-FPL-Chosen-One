@@ -1146,9 +1146,9 @@
             "149": 481,
             "150": 533
           },
-          "expectedEv": 41.65,
+          "expectedEv": 41.66,
           "expectedBaseXp": 52.24,
-          "avgSurvivalPct": 73.8
+          "avgSurvivalPct": 73.7
         },
         "pool_scavenger": {
           "picks": {
@@ -1163,7 +1163,7 @@
             "149": 481,
             "150": 533
           },
-          "expectedEv": 36.5,
+          "expectedEv": 36.61,
           "expectedBaseXp": 42.74,
           "avgSurvivalPct": 78.1
         },
@@ -1180,9 +1180,9 @@
             "149": 481,
             "150": 533
           },
-          "expectedEv": 41.08,
+          "expectedEv": 41.13,
           "expectedBaseXp": 51.47,
-          "avgSurvivalPct": 73.8
+          "avgSurvivalPct": 73.7
         },
         "blindspot_sniper": {
           "picks": {
@@ -1197,7 +1197,7 @@
             "149": 481,
             "150": 534
           },
-          "expectedEv": 41.48,
+          "expectedEv": 41.5,
           "expectedBaseXp": 52.06,
           "avgSurvivalPct": 73.7
         },
@@ -1214,9 +1214,9 @@
             "149": 481,
             "150": 533
           },
-          "expectedEv": 42.36,
+          "expectedEv": 42.37,
           "expectedBaseXp": 53.16,
-          "avgSurvivalPct": 73.8
+          "avgSurvivalPct": 73.7
         }
       },
       "settled": true,
@@ -2084,7 +2084,7 @@
           ]
         }
       },
-      "settledAt": "2026-12-18T05:03:25.963Z"
+      "settledAt": "2026-12-19T11:06:59.021Z"
     },
     "2026-15:L4": {
       "key": "2026-15:L4",
@@ -2105,15 +2105,15 @@
             "143": 183,
             "144": 647,
             "145": 271,
-            "146": 589,
+            "146": 572,
             "147": 459,
             "148": 579,
             "149": 391,
             "150": 539
           },
-          "expectedEv": 34.21,
-          "expectedBaseXp": 42.91,
-          "avgSurvivalPct": 66.1
+          "expectedEv": 34.57,
+          "expectedBaseXp": 45.07,
+          "avgSurvivalPct": 63.6
         },
         "pool_scavenger": {
           "picks": {
@@ -2128,9 +2128,9 @@
             "149": 161,
             "150": 474
           },
-          "expectedEv": 30.59,
+          "expectedEv": 30.64,
           "expectedBaseXp": 32.64,
-          "avgSurvivalPct": 72.1
+          "avgSurvivalPct": 71.9
         },
         "whoscored_lane": {
           "picks": {
@@ -2147,14 +2147,14 @@
           },
           "expectedEv": 34.28,
           "expectedBaseXp": 42.97,
-          "avgSurvivalPct": 65.7
+          "avgSurvivalPct": 65.5
         },
         "blindspot_sniper": {
           "picks": {
             "141": 15,
             "142": 504,
             "143": 183,
-            "144": 223,
+            "144": 647,
             "145": 86,
             "146": 572,
             "147": 445,
@@ -2162,9 +2162,9 @@
             "149": 391,
             "150": 539
           },
-          "expectedEv": 33.82,
-          "expectedBaseXp": 50.28,
-          "avgSurvivalPct": 56.8
+          "expectedEv": 34.51,
+          "expectedBaseXp": 48.58,
+          "avgSurvivalPct": 59.7
         },
         "ceiling_supersub": {
           "picks": {
@@ -2179,9 +2179,9 @@
             "149": 391,
             "150": 539
           },
-          "expectedEv": 35.65,
+          "expectedEv": 35.74,
           "expectedBaseXp": 46.57,
-          "avgSurvivalPct": 64.2
+          "avgSurvivalPct": 64.1
         }
       },
       "settled": true,
@@ -2190,12 +2190,12 @@
           "roundId": "2026-15",
           "leagueId": 4,
           "event": 15,
-          "totalPoints": 35.5,
+          "totalPoints": 42.5,
           "myActualPoints": 8,
-          "regretVsTopOpponent": 12.9,
-          "simulatedRank": 3,
+          "regretVsTopOpponent": 5.9,
+          "simulatedRank": 2,
           "roomSize": 15,
-          "gapVsTopOpponent": -12.9,
+          "gapVsTopOpponent": -5.9,
           "uniqueHits": 8,
           "collisionCount": 2,
           "matchBreakdowns": [
@@ -2358,15 +2358,15 @@
             {
               "fixtureId": 146,
               "matchLabel": "HUL vs TOT",
-              "myPlayerId": 589,
-              "myPlayerName": "Gourna-Douath",
+              "myPlayerId": 572,
+              "myPlayerName": "Tzolakis",
               "status": "unique",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 3,
+              "earnedPts": 10,
               "poolBonusPts": 0.17,
-              "points": 3.17,
+              "points": 10.17,
               "collidedNames": [
                 "Williams-Barnett"
               ]
@@ -2755,14 +2755,14 @@
           "roundId": "2026-15",
           "leagueId": 4,
           "event": 15,
-          "totalPoints": 70.8,
+          "totalPoints": 57.2,
           "myActualPoints": 8,
           "regretVsTopOpponent": 0,
           "simulatedRank": 1,
           "roomSize": 15,
-          "gapVsTopOpponent": 25.3,
-          "uniqueHits": 9,
-          "collisionCount": 1,
+          "gapVsTopOpponent": 18.6,
+          "uniqueHits": 8,
+          "collisionCount": 2,
           "matchBreakdowns": [
             {
               "fixtureId": 145,
@@ -2905,18 +2905,19 @@
             {
               "fixtureId": 144,
               "matchLabel": "CRY vs MUN",
-              "myPlayerId": 223,
-              "myPlayerName": "Mateta",
-              "status": "unique",
+              "myPlayerId": 647,
+              "myPlayerName": "Osorio",
+              "status": "collision",
               "boosted": false,
               "barrierBroken": false,
               "flashCard": false,
-              "earnedPts": 13,
-              "poolBonusPts": 0.67,
-              "points": 13.67,
+              "earnedPts": 0,
+              "poolBonusPts": 0,
+              "points": 0,
               "collidedNames": [
                 "B.Fernandes",
-                "Kamada"
+                "Kamada",
+                "Osorio"
               ]
             },
             {
@@ -3126,7 +3127,7 @@
           ]
         }
       },
-      "settledAt": "2026-12-18T05:03:26.058Z"
+      "settledAt": "2026-12-19T11:06:59.354Z"
     },
     "2026-16:L1": {
       "key": "2026-16:L1",
@@ -3329,6 +3330,208 @@
       },
       "settled": false,
       "outcomes": null
+    },
+    "2026-17:L1": {
+      "key": "2026-17:L1",
+      "roundId": "2026-17",
+      "leagueId": 1,
+      "leagueName": "南极组",
+      "event": 17,
+      "deadline": 1798282800000,
+      "mode": "live_locked",
+      "engineVersion": "2.0",
+      "lockedAt": "2026-12-19T11:07:02.095Z",
+      "groupSizeK": 12,
+      "strategies": {
+        "balanced_v1": {
+          "picks": {
+            "161": 54,
+            "162": 151,
+            "163": 31,
+            "164": 246,
+            "165": 256,
+            "166": 572,
+            "167": 82,
+            "168": 167,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 73.62,
+          "expectedBaseXp": 39.28,
+          "avgSurvivalPct": 76.4
+        },
+        "pool_scavenger": {
+          "picks": {
+            "161": 54,
+            "162": 91,
+            "163": 647,
+            "164": 246,
+            "165": 271,
+            "166": 589,
+            "167": 316,
+            "168": 167,
+            "169": 459,
+            "170": 502
+          },
+          "expectedEv": 69.27,
+          "expectedBaseXp": 31.95,
+          "avgSurvivalPct": 78.8
+        },
+        "whoscored_lane": {
+          "picks": {
+            "161": 54,
+            "162": 151,
+            "163": 647,
+            "164": 246,
+            "165": 256,
+            "166": 572,
+            "167": 300,
+            "168": 167,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 73.6,
+          "expectedBaseXp": 36.47,
+          "avgSurvivalPct": 78.7
+        },
+        "blindspot_sniper": {
+          "picks": {
+            "161": 385,
+            "162": 151,
+            "163": 31,
+            "164": 529,
+            "165": 569,
+            "166": 572,
+            "167": 82,
+            "168": 167,
+            "169": 449,
+            "170": 502
+          },
+          "expectedEv": 71.34,
+          "expectedBaseXp": 38.29,
+          "avgSurvivalPct": 75.2
+        },
+        "ceiling_supersub": {
+          "picks": {
+            "161": 54,
+            "162": 151,
+            "163": 31,
+            "164": 246,
+            "165": 119,
+            "166": 572,
+            "167": 82,
+            "168": 167,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 75.5,
+          "expectedBaseXp": 40.93,
+          "avgSurvivalPct": 76.3
+        }
+      },
+      "settled": false,
+      "outcomes": null
+    },
+    "2026-17:L4": {
+      "key": "2026-17:L4",
+      "roundId": "2026-17",
+      "leagueId": 4,
+      "leagueName": "企鹅大乱斗",
+      "event": 17,
+      "deadline": 1798282800000,
+      "mode": "live_locked",
+      "engineVersion": "2.0",
+      "lockedAt": "2026-12-19T11:07:02.282Z",
+      "groupSizeK": 19,
+      "strategies": {
+        "balanced_v1": {
+          "picks": {
+            "161": 630,
+            "162": 91,
+            "163": 647,
+            "164": 246,
+            "165": 639,
+            "166": 356,
+            "167": 300,
+            "168": 419,
+            "169": 449,
+            "170": 401
+          },
+          "expectedEv": 112.77,
+          "expectedBaseXp": 25.31,
+          "avgSurvivalPct": 76.2
+        },
+        "pool_scavenger": {
+          "picks": {
+            "161": 331,
+            "162": 91,
+            "163": 647,
+            "164": 246,
+            "165": 580,
+            "166": 589,
+            "167": 267,
+            "168": 419,
+            "169": 459,
+            "170": 522
+          },
+          "expectedEv": 108.07,
+          "expectedBaseXp": 25.82,
+          "avgSurvivalPct": 73
+        },
+        "whoscored_lane": {
+          "picks": {
+            "161": 630,
+            "162": 91,
+            "163": 647,
+            "164": 246,
+            "165": 639,
+            "166": 356,
+            "167": 300,
+            "168": 419,
+            "169": 449,
+            "170": 526
+          },
+          "expectedEv": 113.98,
+          "expectedBaseXp": 26.36,
+          "avgSurvivalPct": 76.3
+        },
+        "blindspot_sniper": {
+          "picks": {
+            "161": 331,
+            "162": 91,
+            "163": 204,
+            "164": 246,
+            "165": 639,
+            "166": 356,
+            "167": 300,
+            "168": 419,
+            "169": 449,
+            "170": 502
+          },
+          "expectedEv": 109.6,
+          "expectedBaseXp": 23.66,
+          "avgSurvivalPct": 75
+        },
+        "ceiling_supersub": {
+          "picks": {
+            "161": 630,
+            "162": 655,
+            "163": 647,
+            "164": 548,
+            "165": 130,
+            "166": 589,
+            "167": 620,
+            "168": 440,
+            "169": 634,
+            "170": 75
+          },
+          "expectedEv": 122.63,
+          "expectedBaseXp": 20.21,
+          "avgSurvivalPct": 84
+        }
+      },
+      "settled": false,
+      "outcomes": null
     }
   },
   "submissions": [
@@ -3357,7 +3560,7 @@
     "15": {
       "event": 15,
       "roundId": "2026-15",
-      "updatedAt": "2026-12-18T05:03:26.059Z",
+      "updatedAt": "2026-12-19T11:06:59.355Z",
       "sampleCount": 206,
       "metrics": {
         "fpl": {
