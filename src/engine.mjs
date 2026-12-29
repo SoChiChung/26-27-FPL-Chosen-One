@@ -26,11 +26,11 @@ export const STRATEGY_PROFILES = {
     id: 'balanced_v1',
     code: 'S1',
     name: '二阶画像均衡方案',
-    badge: '分组赛主推 · GW16新规',
-    description: 'GW16+ 全额吃池 + 10分结界模型：四源 Loss 校准权重 + 同组对手画像预测撞车，避开大热与 0.3% 网红踩踏区，优先高存活吃满全额分池。',
-    weights: { fpl: 0.42, elevenify: 0.18, odds: 0.12, whoscored: 0.28 },
-    antiCollisionAlpha: 1.25,
-    minStartProb: 0.62,
+    badge: '分组赛主推 · GW17新规',
+    description: 'GW17 无上限 + 人数加权分池模型：结合近轮衰减对手画像，在分散局强抓 0 重叠高分主力冲无上限爆发，在踩踏局稳吃加权撞车池。',
+    weights: { fpl: 0.44, elevenify: 0.16, odds: 0.12, whoscored: 0.28 },
+    antiCollisionAlpha: 1.06,
+    minStartProb: 0.65,
     superSubMultiplier: 1.05,
     modeType: 'balanced',
   },
@@ -38,10 +38,10 @@ export const STRATEGY_PROFILES = {
     id: 'pool_scavenger',
     code: 'S2',
     name: '分池食腐猎手',
-    badge: '大乱斗主推 · 全额蹲池',
-    description: 'GW16 新规版本答案：在多热门对撞的富矿局里故意锁定极低热度 (0.1%–2.5%) 非网红静默铁主力，坐等热门撞车全额白嫖高达 +10 分/人的公共池冲顶 20 分闪卡。',
-    weights: { fpl: 0.34, elevenify: 0.24, odds: 0.16, whoscored: 0.26 },
-    antiCollisionAlpha: 1.65,
+    badge: '大乱斗主推 · 踩踏收割',
+    description: 'GW16 大乱斗实盘 88.3 分季军方案升级版：专抓多人撞选人数加权富矿局，锁定 0 对手指向的健康高产首发（自动拉黑伤疑与 0% 高 Form 妖人陷阱），兼吃个人无上限分 + 高倍率撞车池。',
+    weights: { fpl: 0.40, elevenify: 0.18, odds: 0.14, whoscored: 0.28 },
+    antiCollisionAlpha: 1.24,
     minStartProb: 0.72,
     superSubMultiplier: 0.95,
     modeType: 'scavenger',
@@ -50,11 +50,11 @@ export const STRATEGY_PROFILES = {
     id: 'whoscored_lane',
     code: 'S3',
     name: 'WhoScored 三路专杀',
-    badge: '战术错位',
-    description: '重仓最新 GW10-GW15 三路攻防镜像错位与定位球空霸特征，叠加 GW16 全额分池收益，挖掘战术盲区爆点。',
-    weights: { fpl: 0.25, elevenify: 0.13, odds: 0.10, whoscored: 0.52 },
-    antiCollisionAlpha: 1.15,
-    minStartProb: 0.60,
+    badge: 'GW11-16 战术错位',
+    description: '重仓最新 GW11-GW16 三路攻防镜像错位与定位球空霸特征，借无 20 分上限新规放大单场战术克制爆点。',
+    weights: { fpl: 0.26, elevenify: 0.12, odds: 0.10, whoscored: 0.52 },
+    antiCollisionAlpha: 1.10,
+    minStartProb: 0.62,
     superSubMultiplier: 1.05,
     modeType: 'tactical',
   },
@@ -62,22 +62,22 @@ export const STRATEGY_PROFILES = {
     id: 'blindspot_sniper',
     code: 'S4',
     name: '次热门盲区狙击',
-    badge: '心理真空带',
-    description: '针对“半数玩家不敢选球星、扎堆 0.2% 冷门”的群体心理，精准狙击 2.5%–20% 持有率的二线高产出核心，稳吃独选池与自身高分。',
-    weights: { fpl: 0.44, elevenify: 0.18, odds: 0.12, whoscored: 0.26 },
+    badge: '无上限高产核心',
+    description: '针对社区向 1%–12% 迁移的最新生态，精准狙击 0–1 人 Top-3 指向的二线高开火权核心，吃满无上限个人高分 + 分池。',
+    weights: { fpl: 0.45, elevenify: 0.17, odds: 0.12, whoscored: 0.26 },
     antiCollisionAlpha: 1.00,
-    minStartProb: 0.65,
+    minStartProb: 0.66,
     superSubMultiplier: 1.05,
     modeType: 'blindspot',
   },
   ceiling_supersub: {
     id: 'ceiling_supersub',
     code: 'S5',
-    name: '高上限爆点与 1.5x 奇兵',
-    badge: '高爆发 · 闪卡冲刺',
-    description: '强抓近期高状态开火权核心与强队常规进攻替补 (1.5× 倍率)，兼顾 ≥10 分撞选结界回血与 20 分满额闪卡爆发。',
+    name: '无上限爆点与 1.5x 奇兵',
+    badge: '≥15分闪卡冲刺',
+    description: '受益于 GW17 取消 20 分上限 + 15 分闪卡门槛：强抓高上限核心与强队常规进攻替补 (1.5×)，兼顾 ≥10 分破结界回血。',
     weights: { fpl: 0.48, elevenify: 0.14, odds: 0.10, whoscored: 0.28 },
-    antiCollisionAlpha: 0.90,
+    antiCollisionAlpha: 0.88,
     minStartProb: 0.28,
     superSubMultiplier: 1.32,
     modeType: 'ceiling',
@@ -322,16 +322,33 @@ function getOwnershipZone(own) {
 }
 
 export const DEFAULT_OPPONENT_CALIBRATION = {
-  version: '3.1',
-  shrinkK: 8.0,
-  temperature: 1.0,
+  version: '4.2',
+  shrinkK: 10.5,
+  maxSampleWeight: 0.80,
+  temperature: 0.98,
   zeroOwnPenalty: 0.62,
-  subBoost: 0.55,
+  subBoost: 0.58,
   chalkPow: 0.75,
   zoneSmooth: 2.2,
   fdrGain: 0.08,
-  logOwnGain: 0.08,
+  logOwnGain: 0.06,
   formGain: 0.08,
+  capWeight: 0.45,
+  midOwnSalience: true,
+  // v4.1 位置降权 + 冷门自然归中场机制（N=1081 实证：<1% 极冷选人 61.9% 落在 MID）
+  posExp: 0.50,
+  posClipLo: 0.68,
+  posClipHi: 1.42,
+  coldMidBoost: 0.14,
+  // v4.1 双阶强弱心态（强队虐菜暴分 vs 弱队低负博冷）
+  stage1MidShift: 0.12,
+  stage2SwGain: 0.09,
+  haulBonus: 0.10,
+  underdogBonus: 0.14,
+  // v4.2 上轮表现出色暗调视觉概率 + 上轮0分钟冷板凳降噪 + 狡诈玩家变招因子
+  lastGwGain: 0.26,
+  dnpDamp: 0.44,
+  cunningGain: 0.75,
   perOpponentTemp: {},
 };
 
@@ -347,13 +364,28 @@ const POS_ZH = { GKP: '门将', DEF: '后卫', MID: '中场', FWD: '前锋' };
 function buildOppPickReasons(c, opp, zPref, pPref, hRank) {
   const reasons = [];
   const z = getOwnershipZone(c.ownership);
+  const cSup = toFloat(c.teamSupremacy, 0);
+  const swTilt = toFloat(opp.strongWeakTilt, 0);
+  if (cSup >= 0.48 && swTilt >= 0.20 && (c.pos === 'MID' || c.pos === 'FWD' || c.ownership >= 5)) {
+    reasons.push('强队暴分心态');
+  } else if (cSup <= -0.48 && swTilt <= -0.18 && c.ownership < 3.5) {
+    reasons.push('弱旅低负博冷');
+  }
+  if (c.lastGwPts != null && c.lastGwPts >= 6) {
+    reasons.push(`上轮${c.lastGwPts}分入视野`);
+  }
+  if (toFloat(opp.cunningScore, 0) >= 0.56 && c.ownership >= 1.0 && c.ownership <= 12.0) {
+    reasons.push('狡诈换档次热区');
+  }
   if (z === 'chalk' && c.ownership >= 20) {
     reasons.push(`高热置顶(${c.ownership}%)`);
   } else if (zPref[z] >= 0.32) {
     reasons.push(`契合${ZONE_ZH[z]}偏好(${Math.round(zPref[z] * 100)}%)`);
   }
-  if ((pPref[c.pos] || 0) >= 0.36) {
-    reasons.push(`命中${POS_ZH[c.pos]}癖好(${Math.round(pPref[c.pos] * 100)}%)`);
+  if (z === 'ultraCold' && c.pos === 'MID') {
+    reasons.push('冷门自然归中场');
+  } else if ((pPref[c.pos] || 0) >= 0.42) {
+    reasons.push(`偏爱${POS_ZH[c.pos]}(${Math.round(pPref[c.pos] * 100)}%)`);
   }
   if (hRank && hRank <= 2) {
     reasons.push('显眼冷门踩踏点');
@@ -393,35 +425,43 @@ export function forecastOpponentsForFixture(
     },
   };
 
-  // Identify "Hipster Magnets" STRICTLY inside ultraCold (<1.0%) — prevents 1.0–1.5% low-zone players from double-dipping!
+  // Identify "Hipster Magnets" STRICTLY inside ultraCold (<1.0%) — INCLUDING 0.0% high-Form geek traps & last-GW standouts!
+  const lastGwGainCal = toFloat(cal.lastGwGain, 0.26);
   const ultraColdActive = [...candidates]
-    .filter(
-      c =>
+    .filter(c => {
+      const playedLast = c.lastGwMins == null ? true : c.lastGwMins > 0 || c.availability.startProb >= 0.60;
+      return (
         c.ownership < 1.0 &&
         c.availability.health > 0.4 &&
-        (c.availability.startProb >= 0.30 || c.minutes >= 250)
-    )
-    .sort(
-      (a, b) =>
-        b.ownership * 5.0 +
-        b.form * 1.1 +
+        playedLast &&
+        (c.availability.startProb >= 0.30 || c.minutes >= 220 || c.form >= 3.6)
+      );
+    })
+    .sort((a, b) => {
+      const lLiftA = lastGwGainCal > 0 && a.lastGwPts != null ? Math.max(0, a.lastGwPts - 3) * 0.45 : 0;
+      const lLiftB = lastGwGainCal > 0 && b.lastGwPts != null ? Math.max(0, b.lastGwPts - 3) * 0.45 : 0;
+      return (
+        b.ownership * 4.5 +
+        b.form * 1.5 +
         b.ppg * 0.9 +
-        b.availability.startProb * 1.8 -
-        (a.ownership * 5.0 + a.form * 1.1 + a.ppg * 0.9 + a.availability.startProb * 1.8)
-    );
+        b.availability.startProb * 1.7 +
+        lLiftB -
+        (a.ownership * 4.5 + a.form * 1.5 + a.ppg * 0.9 + a.availability.startProb * 1.7 + lLiftA)
+      );
+    });
   const hipsterMagnetRank = new Map(ultraColdActive.slice(0, 5).map((c, idx) => [c.id, idx + 1]));
 
-  // Default calibrated Chosen 1 community prior (fitted on GW15 N=362 empirical picks)
+  // Calibrated Chosen 1 community prior (updated on GW15+GW16 N=742 empirical picks reflecting migration into 1–15%)
   const COMMUNITY_PRIOR = {
     memberId: null,
     name: '社区平均玩家',
     isVirtual: true,
     styleTag: '社区双峰先验',
     posTag: '均衡',
-    zoneShares: { ultraCold: 0.44, low: 0.21, mid: 0.21, chalk: 0.14 },
+    zoneShares: { ultraCold: 0.37, low: 0.22, mid: 0.27, chalk: 0.14 },
     posShares: { GKP: 8, DEF: 26, MID: 49, FWD: 17 },
-    avgForm: 3.6,
-    avgLogOwn: Math.log(2.0),
+    avgForm: 3.7,
+    avgLogOwn: Math.log(2.4),
     stdLogOwn: 1.55,
     sampleWeight: 0.0,
     picksCount: 0,
@@ -431,18 +471,40 @@ export function forecastOpponentsForFixture(
   const activeOpps = [];
   const inLeagueNamed = (opponentProfiles || [])
     .filter(p => p.isInActiveLeague)
-    .sort((a, b) => Number(Boolean(b.hasSamples)) - Number(Boolean(a.hasSamples)) || (b.picksCount || 0) - (a.picksCount || 0));
+    .sort(
+      (a, b) =>
+        (a.standingRank ?? 999) - (b.standingRank ?? 999) ||
+        Number(Boolean(b.hasSamples)) - Number(Boolean(a.hasSamples)) ||
+        (b.picksCount || 0) - (a.picksCount || 0)
+    );
 
   for (const kp of inLeagueNamed.slice(0, targetOpponentCount)) {
     const picksN = kp.hasSamples ? kp.picksCount || 10 : 0;
-    const sw = picksN > 0 ? clip(picksN / (picksN + cal.shrinkK), 0.30, 0.88) : 0.0;
+    const maxSw = toFloat(cal.maxSampleWeight, 0.80);
+    const cunning = toFloat(kp.cunningStats?.cunningScore ?? kp.cunningScore, 0.35);
+    const cunningGain = toFloat(cal.cunningGain, 0.75);
+    let sw = picksN > 0 ? clip(picksN / (picksN + cal.shrinkK), 0.25, maxSw) : 0.0;
+    if (cunningGain > 0 && kp.hasSamples) {
+      // Cunning/volatile players unlock historical rigidity; steady honest players lock in tighter!
+      sw = clip(sw * (1.10 - 0.42 * cunningGain * cunning), 0.20, 0.85);
+    }
     activeOpps.push({
       memberId: kp.memberId || null,
       name: kp.name,
+      playerCode: kp.playerCode || null,
+      standingRank: kp.standingRank || null,
       isVirtual: false,
       hasSamples: Boolean(kp.hasSamples),
       styleTag: kp.styleTag || '待建档',
       posTag: kp.posTag || '均衡',
+      strongWeakTag: kp.strongWeakTag || '强弱均衡派',
+      strongWeakGroup: kp.strongWeakGroup || 'balanced',
+      strongWeakTilt: toFloat(kp.strongWeakStats?.strongWeakTilt ?? kp.strongWeakTilt, 0),
+      cunningTag: kp.cunningTag || '常规微调派',
+      cunningGroup: kp.cunningGroup || 'adaptive',
+      cunningScore: cunning,
+      lastCollRate: toFloat(kp.cunningStats?.lastCollRate, 0.30),
+      lastMeanOwn: toFloat(kp.cunningStats?.lastMeanOwn, 5.0),
       zoneShares: kp.zoneShares || COMMUNITY_PRIOR.zoneShares,
       posShares: kp.posBreakdownPct || COMMUNITY_PRIOR.posShares,
       avgForm: kp.pastScoreStats?.avgForm ?? COMMUNITY_PRIOR.avgForm,
@@ -456,10 +518,23 @@ export function forecastOpponentsForFixture(
     activeOpps.push({
       ...COMMUNITY_PRIOR,
       name: `未知对手#${activeOpps.length + 1}`,
+      strongWeakTag: '强弱均衡派',
+      strongWeakGroup: 'balanced',
+      strongWeakTilt: 0,
+      cunningTag: '常规微调派',
+      cunningGroup: 'adaptive',
+      cunningScore: 0.35,
+      lastCollRate: 0.30,
+      lastMeanOwn: 5.0,
       isVirtual: true,
       hasSamples: false,
     });
   }
+
+  // Match-level Strong-vs-Weak asymmetry (|teamSupremacy| >= 0.48 indicates clear favorite vs underdog)
+  const matchSupAbs = candidates.length ? Math.max(...candidates.map(c => Math.abs(toFloat(c.teamSupremacy, 0)))) : 0;
+  const isLopsidedMatch = matchSupAbs >= 0.48;
+  const lopCentered = clip((matchSupAbs - 0.42) / 0.65, -0.35, 1.0);
 
   // Count playable candidates per zone in this match to convert zone preference into per-candidate density
   const zoneCounts = { ultraCold: 1, low: 1, mid: 1, chalk: 1 };
@@ -476,14 +551,59 @@ export function forecastOpponentsForFixture(
   const opponentForecasts = [];
   const top3HitMap = new Map(); // playerId -> [{ name, rank, probPct }]
 
+  const CUNNING_PIVOT_ZONE = { ultraCold: 0.28, low: 0.32, mid: 0.30, chalk: 0.10 };
+
   for (const opp of activeOpps) {
     const sw = opp.sampleWeight;
+    const cunning = toFloat(opp.cunningScore, 0.35);
+    const cunningGain = toFloat(cal.cunningGain, 0.75);
+    const pivotBlend =
+      cunningGain > 0 && opp.hasSamples
+        ? cunningGain * clip(0.18 * cunning + (toFloat(opp.lastCollRate, 0) >= 0.45 ? 0.14 : 0), 0, 0.28)
+        : 0;
+    const priorZ =
+      pivotBlend > 0
+        ? {
+            ultraCold: (1 - pivotBlend) * COMMUNITY_PRIOR.zoneShares.ultraCold + pivotBlend * CUNNING_PIVOT_ZONE.ultraCold,
+            low: (1 - pivotBlend) * COMMUNITY_PRIOR.zoneShares.low + pivotBlend * CUNNING_PIVOT_ZONE.low,
+            mid: (1 - pivotBlend) * COMMUNITY_PRIOR.zoneShares.mid + pivotBlend * CUNNING_PIVOT_ZONE.mid,
+            chalk: (1 - pivotBlend) * COMMUNITY_PRIOR.zoneShares.chalk + pivotBlend * CUNNING_PIVOT_ZONE.chalk,
+          }
+        : COMMUNITY_PRIOR.zoneShares;
+
     const zPref = {
-      ultraCold: sw * toFloat(opp.zoneShares?.ultraCold, 0.44) + (1 - sw) * COMMUNITY_PRIOR.zoneShares.ultraCold,
-      low: sw * toFloat(opp.zoneShares?.low, 0.21) + (1 - sw) * COMMUNITY_PRIOR.zoneShares.low,
-      mid: sw * toFloat(opp.zoneShares?.mid, 0.21) + (1 - sw) * COMMUNITY_PRIOR.zoneShares.mid,
-      chalk: sw * toFloat(opp.zoneShares?.chalk, 0.14) + (1 - sw) * COMMUNITY_PRIOR.zoneShares.chalk,
+      ultraCold: sw * toFloat(opp.zoneShares?.ultraCold, 0.37) + (1 - sw) * priorZ.ultraCold,
+      low: sw * toFloat(opp.zoneShares?.low, 0.22) + (1 - sw) * priorZ.low,
+      mid: sw * toFloat(opp.zoneShares?.mid, 0.27) + (1 - sw) * priorZ.mid,
+      chalk: sw * toFloat(opp.zoneShares?.chalk, 0.14) + (1 - sw) * priorZ.chalk,
     };
+
+    // v4.2 Post-Collision Tactical Counter-Pivot ("狡诈玩家撞痛后反向换策略"):
+    if (cunningGain > 0 && opp.hasSamples) {
+      if (toFloat(opp.lastCollRate, 0) >= 0.45 && toFloat(opp.lastMeanOwn, 5) >= 11.0) {
+        const moved = zPref.chalk * (0.22 * cunningGain);
+        zPref.chalk -= moved;
+        zPref.low += 0.55 * moved;
+        zPref.mid += 0.45 * moved;
+      } else if (toFloat(opp.lastCollRate, 0) >= 0.50 && toFloat(opp.lastMeanOwn, 5) <= 4.0) {
+        const moved = zPref.ultraCold * (0.18 * cunningGain);
+        zPref.ultraCold -= moved;
+        zPref.mid += 0.60 * moved;
+        zPref.chalk += 0.40 * moved;
+      }
+    }
+    const swTilt = toFloat(opp.strongWeakTilt, 0);
+    const stage1MidShift = toFloat(cal.stage1MidShift, 0.12);
+    if (stage1MidShift > 0) {
+      const macroShift = lopCentered * (0.45 + 0.55 * swTilt) * stage1MidShift;
+      zPref.mid = Math.max(0.03, zPref.mid * Math.exp(0.95 * macroShift));
+      zPref.chalk = Math.max(0.02, zPref.chalk * Math.exp(0.45 * macroShift));
+      zPref.low = Math.max(0.03, zPref.low * Math.exp(-0.30 * macroShift));
+      zPref.ultraCold = Math.max(0.03, zPref.ultraCold * Math.exp(-0.55 * macroShift));
+      const zSum = zPref.chalk + zPref.mid + zPref.low + zPref.ultraCold;
+      for (const zk of ['ultraCold', 'low', 'mid', 'chalk']) zPref[zk] /= zSum;
+    }
+
     const pPref = {
       GKP: sw * (toFloat(opp.posShares?.GKP, 8) / 100) + (1 - sw) * 0.08,
       DEF: sw * (toFloat(opp.posShares?.DEF, 26) / 100) + (1 - sw) * 0.26,
@@ -491,19 +611,25 @@ export function forecastOpponentsForFixture(
       FWD: sw * (toFloat(opp.posShares?.FWD, 17) / 100) + (1 - sw) * 0.17,
     };
     const formSlope = clip((toFloat(opp.avgForm, 3.6) - 3.1) * cal.formGain, -0.06, 0.22);
-    const targetLogOwn = sw * toFloat(opp.avgLogOwn, Math.log(2.0)) + (1 - sw) * Math.log(2.0);
+    const targetLogOwn = sw * toFloat(opp.avgLogOwn, Math.log(2.4)) + (1 - sw) * Math.log(2.4);
     const logOwnStd = Math.max(1.0, toFloat(opp.stdLogOwn, 1.55));
     const oppKey = opp.memberId ? `id:${opp.memberId}` : `name:${opp.name}`;
+    const baseOppTemp = toFloat(cal.perOpponentTemp?.[oppKey] ?? cal.perOpponentTemp?.[opp.name], cal.temperature);
     const effTemp = clip(
-      toFloat(cal.perOpponentTemp?.[oppKey] ?? cal.perOpponentTemp?.[opp.name], cal.temperature),
-      0.75,
+      cunningGain > 0 ? baseOppTemp * (1.08 - 0.16 * cunning) : baseOppTemp,
+      0.78,
       1.35
     );
 
+    const posExp = toFloat(cal.posExp, 0.50);
+    const posClipLo = toFloat(cal.posClipLo, 0.68);
+    const posClipHi = toFloat(cal.posClipHi, 1.42);
+    const coldMidBoost = toFloat(cal.coldMidBoost, 0.14);
+    const stage2SwGain = toFloat(cal.stage2SwGain, 0.09);
+    const haulBonus = toFloat(cal.haulBonus, 0.10);
+    const underdogBonus = toFloat(cal.underdogBonus, 0.14);
+
     // Two-Stage Hierarchical Zone-Normalized Choice Model:
-    //   Stage 1: Opponent chooses ownership zone z with probability proportional to zPref[z] * avail(z)
-    //   Stage 2: Within zone z, opponent chooses player i proportional to position/starter/salience/form
-    //   => Strictly preserves each opponent's true zone habit without distorting 1–3.5% vs <1% or >15% chalk!
     const byZone = { ultraCold: [], low: [], mid: [], chalk: [] };
     for (let idx = 0; idx < candidates.length; idx++) {
       const c = candidates[idx];
@@ -521,11 +647,28 @@ export function forecastOpponentsForFixture(
       const subWeight = (c.pos === 'MID' || c.pos === 'FWD') && c.minutes >= 150 ? cal.subBoost : 0.25;
       const playBase =
         c.availability.health * (0.05 + 0.84 * c.availability.startProb + subWeight * c.availability.subProb);
-      const posMult = clip(pPref[c.pos] / ({ GKP: 0.08, DEF: 0.26, MID: 0.49, FWD: 0.17 }[c.pos] || 0.25), 0.38, 2.15);
+
+      // v4.1 Damped Position Preference + Cold-MID Natural Drift ("选冷门最终都会选中场": N=404 <1% 样本中 MID 占 61.9%)
+      const rawPosRatio = pPref[c.pos] / ({ GKP: 0.08, DEF: 0.26, MID: 0.49, FWD: 0.17 }[c.pos] || 0.25);
+      const coldDrift =
+        coldMidBoost > 0 && zone === 'ultraCold'
+          ? c.pos === 'MID'
+            ? 1.0 + coldMidBoost
+            : c.pos === 'GKP'
+              ? 0.72
+              : c.pos === 'FWD'
+                ? 0.90
+                : 1.0
+          : 1.0;
+      const posMult = coldDrift * clip(Math.pow(rawPosRatio, posExp), posClipLo, posClipHi);
 
       // Within-zone salience (strictly scoped to its own zone!)
       const chalkSalience =
-        zone === 'chalk' ? Math.pow(Math.max(15.0, c.ownership) / 15.0, cal.chalkPow ?? 0.75) : 1.0;
+        zone === 'chalk'
+          ? Math.pow(Math.max(15.0, c.ownership) / 15.0, cal.chalkPow ?? 0.75)
+          : cal.midOwnSalience && zone === 'mid'
+            ? Math.pow(Math.max(3.5, c.ownership) / 6.5, 0.22)
+            : 1.0;
       const hRank = zone === 'ultraCold' ? hipsterMagnetRank.get(c.id) : null;
       const hipsterSalience = hRank === 1 ? 1.90 : hRank === 2 ? 1.55 : hRank === 3 ? 1.25 : 0.90;
 
@@ -536,29 +679,59 @@ export function forecastOpponentsForFixture(
           ? clip(Math.exp(-cal.logOwnGain * Math.pow((lo - targetLogOwn) / logOwnStd, 2)), 0.60, 1.20)
           : 1.0;
 
-      const fdrMult = Math.exp(cal.fdrGain * toFloat(c.fdrAdv, 0));
+      // v4.1 Stage-2 Strong-vs-Weak Mentality (强队虐菜暴分 vs 弱队低负博冷)
+      const cSup = clip(toFloat(c.teamSupremacy, toFloat(c.fdrAdv, 0) * 0.4), -1.6, 1.6);
+      let fdrMult = Math.exp(cal.fdrGain * toFloat(c.fdrAdv, 0));
+      if (stage2SwGain > 0) {
+        let deltaExp = stage2SwGain * swTilt * cSup;
+        if (isLopsidedMatch) {
+          const isStrongHauler =
+            cSup >= 0.48 &&
+            (c.pos === 'MID' || c.pos === 'FWD') &&
+            (toFloat(c.experts90?.fpl, 3.5) >= 4.2 || c.form >= 3.8);
+          const isWeakCold = cSup <= -0.48 && c.ownership < 3.5;
+          if (isStrongHauler && swTilt > 0) deltaExp += haulBonus * swTilt;
+          if (isWeakCold && swTilt < 0) deltaExp += underdogBonus * (-swTilt);
+        }
+        fdrMult *= clip(Math.exp(deltaExp), 0.74, 1.38);
+      }
       const formMult = clip(1.0 + formSlope * (c.form - 3.0), 0.58, 2.05);
-      const zeroOwnPen = c.ownership < 0.05 ? cal.zeroOwnPenalty : 1.0;
+      // GW16 lesson (`Osorio 0% Form 4.2 x3`): geeks actively filter 0.0% players with high Form/PPG, so do NOT discount them!
+      const isFormGeekMagnet = c.ownership < 0.2 && (c.form >= 3.5 || c.ppg >= 3.8);
+      const zeroOwnPen = c.ownership < 0.05 && !isFormGeekMagnet ? cal.zeroOwnPenalty : 1.0;
+
+      // v4.2 Subtle Last-GW Standout Visual Salience ("上轮表现出色暗暗调高被选概率") + 0-minute bench noise filter
+      let lastGwMult = 1.0;
+      const dnpDamp = toFloat(cal.dnpDamp, 0.44);
+      if (c.lastGwMins != null) {
+        if (dnpDamp < 1.0 && c.lastGwMins === 0 && c.ownership < 12.0) {
+          lastGwMult *= c.availability.startProb >= 0.75 ? 0.72 : dnpDamp;
+        } else if (dnpDamp < 1.0 && c.lastGwMins >= 60 && zone !== 'chalk') {
+          lastGwMult *= 1.08;
+        }
+      }
+      if (lastGwGainCal > 0 && c.lastGwPts != null && c.lastGwPts >= 5) {
+        const eyeSens = 0.88 + 0.28 * cunning;
+        const rawLift = Math.min(1.5, Math.pow(c.lastGwPts - 4.0, 0.75) / 3.8);
+        lastGwMult *= 1.0 + lastGwGainCal * eyeSens * rawLift;
+      }
 
       const score = Math.max(
         0.00001,
-        playBase * posMult * chalkSalience * hipsterSalience * logOwnMult * fdrMult * formMult * zeroOwnPen
+        playBase * posMult * chalkSalience * hipsterSalience * logOwnMult * fdrMult * formMult * zeroOwnPen * lastGwMult
       );
       byZone[zone].push({ idx, w: Math.pow(score, effTemp) });
     }
 
     // Capacity-regularized Hierarchical Zone Choice:
-    //   Normalizes each zone by `0.55 * BASE_ZONE_CAPACITY[z] + 0.45 * sumW` so:
-    //   1) A sparse zone (e.g. only 1-2 players in 1–3.5%) never explodes into a fake magnet;
-    //   2) High-ownership chalk stars (e.g. 45–77% Haaland/De Cuyper) cleanly dominate per-player crowding;
-    //   3) Extreme <1% opponents still concentrate real mass inside <1% active starters!
     const BASE_ZONE_CAPACITY = { ultraCold: 15.0, low: 5.0, mid: 4.5, chalk: 1.5 };
+    const capW = clip(toFloat(cal.capWeight, 0.45), 0.25, 0.75);
     const rawProbs = new Array(candidates.length).fill(0);
     let totalProbMass = 0;
     for (const z of ['ultraCold', 'low', 'mid', 'chalk']) {
       const sumW = byZone[z].reduce((s, r) => s + r.w, 0);
       if (sumW <= 1e-6) continue;
-      const effDenom = 0.55 * BASE_ZONE_CAPACITY[z] + 0.45 * sumW;
+      const effDenom = capW * BASE_ZONE_CAPACITY[z] + (1 - capW) * sumW;
       const zScale = Math.max(0.005, zPref[z]) / effDenom;
       for (const r of byZone[z]) {
         const val = zScale * r.w;
@@ -602,23 +775,38 @@ export function forecastOpponentsForFixture(
     });
 
     if (!opp.isVirtual) {
+      const probByPid = {};
+      for (const r of rankedIdx) {
+        if (r.p >= 0.0002) {
+          probByPid[candidates[r.idx].id] = Number(r.p.toFixed(5));
+        }
+      }
       opponentForecasts.push({
         memberId: opp.memberId,
         name: opp.name,
+        playerCode: opp.playerCode || null,
+        standingRank: opp.standingRank || null,
         hasSamples: Boolean(opp.hasSamples),
         picksCount: opp.picksCount,
         styleTag: opp.styleTag,
         posTag: opp.posTag,
+        strongWeakTag: opp.strongWeakTag,
+        strongWeakGroup: opp.strongWeakGroup,
+        strongWeakTilt: opp.strongWeakTilt,
+        cunningTag: opp.cunningTag,
+        cunningGroup: opp.cunningGroup,
+        cunningScore: Number(cunning.toFixed(3)),
         sampleWeight: opp.sampleWeight,
         calibrationTemp: Number(effTemp.toFixed(2)),
         top3,
         top3CoveragePct: Number((top3Mass * 100).toFixed(1)),
         otherTailPct: Number(((1 - top3Mass) * 100).toFixed(1)),
-        top10: rankedIdx.slice(0, 10).map(r => ({
+        top10: rankedIdx.slice(0, 12).map(r => ({
           playerId: candidates[r.idx].id,
-          prob: Number(r.p.toFixed(4)),
+          prob: Number(r.p.toFixed(5)),
         })),
-        sumProbSq: Number(sumProbSq.toFixed(5)),
+        probByPid,
+        sumProbSq: Number(sumProbSq.toFixed(6)),
         activeCandidateCount: Math.max(10, activeCandidateCount),
       });
     }
@@ -721,6 +909,7 @@ export function evaluateRoundAllStrategies({
   fplData,
   oddsData,
   wsProfile,
+  prevGwLive = null,
   groupSizeK = 12,
   opponentProfiles = [],
   opponentCalibration = null,
@@ -806,6 +995,20 @@ export function evaluateRoundAllStrategies({
       r => r.home === homeTeam.abbr && r.away === awayTeam.abbr
     ) || null;
 
+    // Signed Home-vs-Away Team Supremacy (blending Bookmaker/Elevenify goal diff + FDR/xG diff) for Strong-vs-Weak Mentality
+    const homeXgBase = xgPmByTeam[homeTeam.fplTeamId] ?? leagueAvgXgPm;
+    const awayXgBase = xgPmByTeam[awayTeam.fplTeamId] ?? leagueAvgXgPm;
+    const empHomeGoalDiff = 0.85 * (homeXgBase - awayXgBase) + 0.22;
+    let fixtureHomeGoalDiff = empHomeGoalDiff;
+    if (oddsFixture?.odds?.homeGoals != null && oddsFixture?.odds?.awayGoals != null) {
+      fixtureHomeGoalDiff = toFloat(oddsFixture.odds.homeGoals) - toFloat(oddsFixture.odds.awayGoals);
+    } else if (oddsFixture?.elevenify?.homeGoals != null && oddsFixture?.elevenify?.awayGoals != null) {
+      fixtureHomeGoalDiff = toFloat(oddsFixture.elevenify.homeGoals) - toFloat(oddsFixture.elevenify.awayGoals);
+    }
+    const homeTeamSupremacy = Number(
+      (0.65 * fixtureHomeGoalDiff + 0.35 * (0.55 * (fdrPair.awayFdr - fdrPair.homeFdr))).toFixed(3)
+    );
+
     const matchPlayers = (snapshot.players || []).filter(
       sp => Number(sp.team) === Number(homeSnapId) || Number(sp.team) === Number(awaySnapId)
     );
@@ -818,6 +1021,7 @@ export function evaluateRoundAllStrategies({
       const fdr = isHome ? fdrPair.homeFdr : fdrPair.awayFdr;
       const oppFdr = isHome ? fdrPair.awayFdr : fdrPair.homeFdr;
       const fdrAdv = oppFdr - fdr;
+      const teamSupremacy = isHome ? homeTeamSupremacy : -homeTeamSupremacy;
 
       const fplP = fplById.get(Number(sp.id)) || fplByCode.get(Number(sp.code)) || null;
       const pos = POS_MAP[sp.position] || fplP?.pos || 'MID';
@@ -960,6 +1164,9 @@ export function evaluateRoundAllStrategies({
       });
       const yWhoscored = wsRes.wsXp;
       const wsPlayerMeta = wsProfile?.players?.[String(fplP?.id ?? sp.id)] || null;
+      const prevElStats = prevGwLive?.[String(sp.id)]?.stats || prevGwLive?.[String(fplP?.id)]?.stats || null;
+      const lastGwPts = prevElStats?.total_points != null ? toFloat(prevElStats.total_points, 0) : null;
+      const lastGwMins = prevElStats?.minutes != null ? toFloat(prevElStats.minutes, 0) : null;
 
       rawCandidates.push({
         id: Number(sp.id),
@@ -977,10 +1184,13 @@ export function evaluateRoundAllStrategies({
         price: fplP?.price ?? 5.0,
         form: Number(formVal.toFixed(1)),
         ppg: Number(rawPpg.toFixed(2)),
+        lastGwPts,
+        lastGwMins,
         minutes,
         starts: toFloat(fplP?.starts, 0),
         fdr,
         fdrAdv,
+        teamSupremacy,
         penaltiesOrder: fplP?.penalties_order ?? null,
         tacticalTag: wsPlayerMeta?.tactical_tag || null,
         primaryLane: wsPlayerMeta?.primary_lane || null,
@@ -1080,7 +1290,7 @@ export function evaluateRoundAllStrategies({
     roundId: round.id,
     leagueId: round.leagueId ?? null,
     event: eventGw,
-    ruleMode: eventGw >= 16 ? 'gw16_barrier' : 'legacy_split',
+    ruleMode: eventGw >= 17 ? 'gw17_weighted_pool' : eventGw === 16 ? 'gw16_full_pool' : 'legacy_split',
     deadline: round.deadline,
     groupSizeK: K,
     fixtures: fixturesEvaluated,
@@ -1092,12 +1302,12 @@ function normalizeWeights(w) {
   const keys = ['fpl', 'elevenify', 'odds', 'whoscored'];
   const raw = Object.fromEntries(keys.map(k => [k, Math.max(0, toFloat(w?.[k], 0))]));
   const sum = keys.reduce((s, k) => s + raw[k], 0);
-  if (sum <= 1e-6) return { fpl: 0.42, elevenify: 0.18, odds: 0.12, whoscored: 0.28 };
+  if (sum <= 1e-6) return { fpl: 0.44, elevenify: 0.16, odds: 0.12, whoscored: 0.28 };
   return Object.fromEntries(keys.map(k => [k, Number((raw[k] / sum).toFixed(4))]));
 }
 
 /**
- * 确定性 3 点右偏得分分布（保留精确期望 mu，反映 FPL 低迷/常态/爆发三档，用于 GW16+ 10 分结界与 20 分上限凹函数截断）
+ * 确定性 3 点右偏得分分布（保留精确期望 mu，反映 FPL 低迷/常态/爆发三档，用于 ≥10 分撞选结界与 ≥15/20 分闪卡积分）
  */
 function buildPlayerScoreQuadrature(mu, playProb = 0.8) {
   const mean = toFloat(mu, 0);
@@ -1111,8 +1321,10 @@ function buildPlayerScoreQuadrature(mu, playProb = 0.8) {
   ];
 }
 
-function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16, mustHaveSet, excludeSet }) {
-  const isGw16BarrierRule = Number(eventGw) >= 16;
+function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17, mustHaveSet, excludeSet }) {
+  const isGw17WeightedRule = Number(eventGw) >= 17;
+  const isGw16FullPoolRule = Number(eventGw) === 16;
+  const hasBarrierRule = Number(eventGw) >= 16;
   const M = Math.max(1, Number(K || 12) - 1);
   const w = normalizeWeights(strat.weights);
   const picks = {};
@@ -1140,7 +1352,6 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
 
       const playProb = clip(c.availability.health * (c.availability.startProb + c.availability.subProb), 0, 1);
       const quad = buildPlayerScoreQuadrature(expectedOwnPts, playProb);
-      // GW16+: 每名撞选球员对每位独选玩家的贡献上限为 10 分，负分照扣
       const expectedCapped10 = quad.reduce((s, q) => s + q.w * Math.min(10.0, q.x), 0);
 
       return {
@@ -1153,100 +1364,186 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
     });
 
     const enriched = scored.map(cand => {
-      let expectedPoolTotal = 0;
+      let expectedPoolShare = 0;
       let expectedPoolVar = 0;
-      let expectedOtherUniques = 0;
 
-      for (const other of scored) {
-        if (other.id === cand.id) continue;
-        if (isGw16BarrierRule) {
-          // GW16+ 新规：每位独选玩家全额获得每名撞选球员的完整得分（单人最多贡献 10 分，负分照扣），不再除以独选人数！
-          const contrib = other.expectedCapped10;
-          expectedPoolTotal += other.oppCollideProb * contrib;
-          expectedPoolVar += other.oppCollideProb * (1.0 - other.oppCollideProb) * contrib * contrib;
-        } else {
-          expectedPoolTotal += other.oppCollideProb * other.expectedOwnPts;
+      if (isGw17WeightedRule) {
+        // GW17+ 官方新规：
+        //   1) 独选奖励 = Σ_{c_j >= 2} (c_j * X_j) / n_unique（按撞选人数加权后由本场独选玩家平分！）
+        //   2) 精确代数恒等式：E[C_j * I(C_j >= 2)] = E[C_j] - P(C_j = 1) = expectedOppCount - oppExactlyOneProb
+        //   3) 令 N_coll 为本场撞选对手总人数，则 n_unique = 1 + M - N_coll，通过 3 点凸函数积分包含负相关凸性增益！
+        let muCollOpps = 0;
+        let varCollOpps = 0;
+        let weightedPtsSum = 0;
+
+        for (const other of scored) {
+          if (other.id === cand.id) continue;
+          const expOppJ = other.expectedOppCount ?? M * other.oppPickProb;
+          const expCollidersJ = Math.max(0, expOppJ - other.oppExactlyOneProb);
+          muCollOpps += expCollidersJ;
+          weightedPtsSum += expCollidersJ * other.expectedOwnPts;
+          if (other.oppCollideProb > 1e-4) {
+            const condSize = Math.max(2.0, expCollidersJ / other.oppCollideProb);
+            varCollOpps += other.oppCollideProb * (1.0 - other.oppCollideProb) * condSize * condSize;
+          }
         }
-        expectedOtherUniques += other.oppExactlyOneProb;
-      }
 
-      const expectedPoolShare = isGw16BarrierRule
-        ? expectedPoolTotal
-        : expectedPoolTotal / (1.0 + expectedOtherUniques);
+        const avgPtsPerCollider = muCollOpps > 1e-4 ? weightedPtsSum / muCollOpps : 0;
+        const sigmaColl = Math.sqrt(Math.max(0, varCollOpps));
+        const nLo = clip(muCollOpps - 1.0 * sigmaColl, 0, Math.max(0, M - 0.25));
+        const nMid = clip(muCollOpps, 0, Math.max(0, M - 0.25));
+        const nHi = clip(muCollOpps + 1.0 * sigmaColl, 0, Math.max(0, M - 0.25));
+
+        const bLo = (nLo / Math.max(1.0, 1.0 + M - nLo)) * avgPtsPerCollider;
+        const bMid = (nMid / Math.max(1.0, 1.0 + M - nMid)) * avgPtsPerCollider;
+        const bHi = (nHi / Math.max(1.0, 1.0 + M - nHi)) * avgPtsPerCollider;
+
+        expectedPoolShare = 0.25 * bLo + 0.50 * bMid + 0.25 * bHi;
+        expectedPoolVar =
+          0.25 * Math.pow(bLo - expectedPoolShare, 2) +
+          0.50 * Math.pow(bMid - expectedPoolShare, 2) +
+          0.25 * Math.pow(bHi - expectedPoolShare, 2);
+      } else if (isGw16FullPoolRule) {
+        // GW16 规则：全额吃池，但整场撞选总奖励上限为 10 分
+        let rawPool = 0;
+        for (const other of scored) {
+          if (other.id === cand.id) continue;
+          const contrib = other.expectedCapped10;
+          rawPool += other.oppCollideProb * contrib;
+          expectedPoolVar += other.oppCollideProb * (1.0 - other.oppCollideProb) * contrib * contrib;
+        }
+        expectedPoolShare = Math.min(10.0, rawPool);
+      } else {
+        // GW15 及以前旧规则：不乘撞选人数，直接除以独选人数
+        let expectedPoolTotal = 0;
+        let expectedOtherUniques = 0;
+        for (const other of scored) {
+          if (other.id === cand.id) continue;
+          expectedPoolTotal += other.oppCollideProb * other.expectedOwnPts;
+          expectedOtherUniques += other.oppExactlyOneProb;
+        }
+        expectedPoolShare = expectedPoolTotal / (1.0 + expectedOtherUniques);
+      }
 
       const trueSurvival = cand.heteroSurvivalProb;
       // Apply user/strategy antiCollisionAlpha directly in log-survival space: S_eff = S_true^alpha
       const effectiveSurvival = Math.pow(trueSurvival, toFloat(strat.antiCollisionAlpha, 1.0));
 
-      const activePlayProb = cand.availability.startProb + 0.6 * cand.availability.subProb;
+      const effectiveStartProb = cand.availability.health * cand.availability.startProb;
+      const activePlayProb = cand.availability.health * (cand.availability.startProb + 0.6 * cand.availability.subProb);
+      const isAttackingSuperSub =
+        cand.availability.health >= 0.85 &&
+        strat.superSubMultiplier >= 1.2 &&
+        (cand.pos === 'MID' || cand.pos === 'FWD') &&
+        cand.y90 >= 4.4 &&
+        activePlayProb >= 0.42;
+      const effMinStart =
+        strat.modeType === 'ceiling' && (cand.pos === 'GKP' || cand.pos === 'DEF') ? 0.62 : strat.minStartProb;
+
       let reliabilityMult = 1.0;
       if (cand.availability.health <= 0.05 || (cand.minutes <= 0 && cand.form <= 0)) {
         reliabilityMult = 0.05;
-      } else if (
-        cand.availability.startProb < strat.minStartProb &&
-        !(strat.superSubMultiplier >= 1.2 && activePlayProb >= 0.40)
-      ) {
-        reliabilityMult = clip(cand.availability.startProb / Math.max(0.1, strat.minStartProb), 0.25, 1.0);
+      } else {
+        if (cand.availability.health < 0.85) {
+          // 伤病/停赛存疑球员（如 25%/50% 黄红标）严禁伪装成健康主力靠高存活率“白嫖分池”
+          reliabilityMult *= Math.pow(cand.availability.health, 0.85);
+        }
+        if (effectiveStartProb < effMinStart && !isAttackingSuperSub) {
+          reliabilityMult *= clip(effectiveStartProb / Math.max(0.1, effMinStart), 0.25, 1.0);
+        }
+      }
+      if (!isAttackingSuperSub && toFloat(cand.starts, 0) <= 3 && effectiveStartProb < 0.75) {
+        reliabilityMult *= 0.80;
       }
 
-      // Mode-specific game-theoretic tactical shaping (directly coupled to Opponent Top-3 Forecasts):
+      // Mode-specific game-theoretic tactical shaping (strictly driven by Opponent Top-3 Forecast Matrix + GW17 Post-DDL Lessons!):
       let tacticalShapeMult = 1.0;
+      const cSup = toFloat(cand.teamSupremacy, 0);
+      const isColdDefOrGkp = cand.ownership < 1.2 && (cand.pos === 'DEF' || cand.pos === 'GKP');
+      const isColdMidCrowdZone = cand.ownership < 1.0 && cand.pos === 'MID';
+      // GW17 实盘教训：10 组 <1% 撞车 100% 全是中场 (Hackney×4/Andrés×3/Longstaff×3/Anthony×3)，而 <1% 铁打后卫/门将 7/7 全独选！
       if (strat.modeType === 'scavenger') {
-        // 分池食腐猎手：当本场由对手预测矩阵推导出高撞车池 (expectedPoolShare >= 4.5 或 A/B 类局 或 大乱斗 K>=14) 时，
-        // 优先锁定 0 名对手 Top-3 指向、低持有且非网红踩踏点的静默铁主力，坐等对手预测撞车点互撞，全额白嫖撞车池！
-        const richPoolThreshold = isGw16BarrierRule ? 4.5 : 0.85;
+        const richPoolThreshold = isGw17WeightedRule ? 2.4 : isGw16FullPoolRule ? 4.5 : 0.85;
         const isRichPool =
           expectedPoolShare >= richPoolThreshold || fx.archetype === 'A' || fx.archetype === 'B' || K >= 14;
         if (isRichPool) {
-          if (cand.top3Mentions === 0 && cand.ownership <= 2.5 && !cand.isHipsterMagnet && cand.availability.startProb >= 0.65) {
-            tacticalShapeMult *= 1.35;
-          } else if (cand.top3Mentions === 0 && cand.ownership <= 4.0 && !cand.isHipsterMagnet && cand.availability.startProb >= 0.70) {
-            tacticalShapeMult *= 1.15;
-          } else if (cand.top3Mentions >= 2 || cand.isHipsterMagnet) {
-            tacticalShapeMult *= 0.72;
-          } else if (cand.ownership >= 8.0) {
-            tacticalShapeMult *= 0.46;
-          } else if (cand.ownership > 4.0) {
-            tacticalShapeMult *= 0.72;
+          const top3Share = cand.top3Mentions / Math.max(1, M);
+          if (
+            top3Share <= 0.06 &&
+            !cand.isHipsterMagnet &&
+            trueSurvival >= 0.63 &&
+            effectiveStartProb >= 0.68 &&
+            cand.expectedOwnPts >= 3.2
+          ) {
+            tacticalShapeMult *= isColdDefOrGkp ? 1.12 : 1.08;
+          } else if (
+            top3Share <= 0.06 &&
+            !cand.isHipsterMagnet &&
+            trueSurvival >= 0.64 &&
+            effectiveStartProb >= 0.64 &&
+            cand.expectedOwnPts >= 2.7
+          ) {
+            tacticalShapeMult *= isColdDefOrGkp ? 1.07 : 1.03;
+          } else if (top3Share >= 0.22 || cand.isHipsterMagnet || trueSurvival < 0.54) {
+            tacticalShapeMult *= 0.82;
+          }
+          if (isColdMidCrowdZone && cand.expectedOwnPts < 3.6) {
+            tacticalShapeMult *= 0.94;
           }
         }
+      } else if (strat.modeType === 'balanced') {
+        // S1 二阶画像均衡：规避 Osorio(0.1%)×3 / Maddison(1.5%)×4 / Delap(2.4%)×2 式的低持有高热手攻击手撞车，并在强弱悬殊局鼓励 0 指向错位吃池
+        if (
+          cand.ownership <= 4.5 &&
+          (cand.pos === 'MID' || cand.pos === 'FWD') &&
+          cand.form >= 4.0 &&
+          cand.top3Mentions >= 2
+        ) {
+          tacticalShapeMult *= 0.87;
+        } else if (Math.abs(cSup) >= 0.55 && cand.top3Mentions === 0 && trueSurvival >= 0.72 && effectiveStartProb >= 0.70) {
+          tacticalShapeMult *= 1.05;
+        }
       } else if (strat.modeType === 'blindspot') {
-        // 次热门心理盲区狙击：奖励 2.0% - 20.0% 持有率区间且避开对手 Top-3 扎堆的高产主力
-        if (cand.ownership >= 2.0 && cand.ownership <= 20.0 && cand.top3Mentions <= 1) {
-          tacticalShapeMult *= 1.18;
+        if (cand.ownership >= 2.0 && cand.ownership <= 22.0 && cand.top3Mentions <= 1) {
+          tacticalShapeMult *= 1.15;
         } else if (cand.top3Mentions >= 3 || (cand.ownership < 0.8 && cand.isHipsterMagnet)) {
           tacticalShapeMult *= 0.82;
         } else if (cand.ownership > 30.0) {
           tacticalShapeMult *= 0.78;
         }
+      } else if (strat.modeType === 'ceiling') {
+        // S5 无上限爆点：在 GW17 取消 20 分上限后，适度奖励高 y90 爆发上限
+        if (cand.y90 >= 5.2) tacticalShapeMult *= 1.08;
       }
 
-      let cappedIfUnique = Math.min(20.0, cand.expectedOwnPts + expectedPoolShare);
+      let cappedIfUnique = cand.expectedOwnPts + expectedPoolShare;
       let shapedPayoff = cappedIfUnique;
       let barrierCollideEv = 0;
       let flashCardProb = 0;
 
-      if (isGw16BarrierRule) {
-        // 3×3 凹函数截断积分：精确评估 min(20, X_i + FullPool) 与 20 分闪卡概率
+      if (hasBarrierRule) {
         const poolSigma = Math.sqrt(Math.max(0, expectedPoolVar));
         const poolGrid = [
-          { q: 0.25, p: Math.max(0, expectedPoolShare - 1.1 * poolSigma) },
+          { q: 0.25, p: Math.max(0, expectedPoolShare - 1.05 * poolSigma) },
           { q: 0.50, p: expectedPoolShare },
-          { q: 0.25, p: expectedPoolShare + 1.1 * poolSigma },
+          { q: 0.25, p: expectedPoolShare + 1.05 * poolSigma },
         ];
+        const capVal = isGw17WeightedRule ? Infinity : 20.0;
+        const foilThreshold = isGw17WeightedRule ? 15.0 : 20.0;
+
         let uPay = 0;
         let fProb = 0;
         for (const xNode of cand._quad) {
           for (const pNode of poolGrid) {
             const rawTotal = xNode.x + pNode.p;
-            uPay += xNode.w * pNode.q * Math.min(20.0, rawTotal);
-            if (rawTotal >= 20.0) fProb += xNode.w * pNode.q;
+            uPay += xNode.w * pNode.q * Math.min(capVal, rawTotal);
+            if (rawTotal >= foilThreshold) fProb += xNode.w * pNode.q;
           }
         }
         cappedIfUnique = uPay;
         flashCardProb = trueSurvival * fProb;
 
-        // GW16+ 撞选分结界（>=10 分平分）：直接由对手预测矩阵的精确期望人数 ΣP_m(i) 算条件撞选人数 c_i >= 2
+        // GW16/GW17+ 撞选结界（有效分 >=10 分平分）：直接由对手预测矩阵的精确期望人数 ΣP_m(i) 算条件撞选人数 c_i >= 2
         const pCollideSelf = Math.max(0, 1.0 - trueSurvival);
         const exactExpOpp = cand.expectedOppCount ?? M * cand.oppPickProb;
         const condOtherPickers =
@@ -1258,9 +1555,12 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
         );
         barrierCollideEv = pCollideSelf * condBarrierPayoff;
 
-        const poolBoost = strat.modeType === 'scavenger' ? 1.15 : 1.0;
-        shapedPayoff = Math.min(20.0, cappedIfUnique * (poolBoost > 1 ? 1.0 + 0.08 * (expectedPoolShare / 10) : 1.0));
+        const poolWeight = strat.modeType === 'scavenger' ? (isGw17WeightedRule ? 1.12 : 1.22) : 1.0;
+        shapedPayoff = isGw17WeightedRule
+          ? cand.expectedOwnPts + poolWeight * expectedPoolShare
+          : Math.min(20.0, cappedIfUnique * (poolWeight > 1 ? 1.0 + 0.08 * (expectedPoolShare / 10) : 1.0));
       } else {
+        cappedIfUnique = Math.min(20.0, cand.expectedOwnPts + expectedPoolShare);
         const poolWeight = strat.modeType === 'scavenger' ? 1.38 : 1.0;
         shapedPayoff = Math.min(20.0, cand.expectedOwnPts + poolWeight * expectedPoolShare);
       }
@@ -1319,7 +1619,7 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 16
         topCandidates: sorted.slice(0, 8).map(summarizeCandidate),
         topExpected5,
         allCandidates: activeCandidates,
-        reason: buildPickReason(winner, fx, strat),
+        reason: buildPickReason(winner, fx, strat, eventGw),
       });
     }
   }
@@ -1360,6 +1660,8 @@ function summarizeCandidate(c) {
     price: c.price,
     form: c.form,
     ppg: c.ppg,
+    lastGwPts: c.lastGwPts ?? null,
+    lastGwMins: c.lastGwMins ?? null,
     minutes: c.minutes,
     fdr: c.fdr,
     tacticalTag: c.tacticalTag,
@@ -1388,18 +1690,20 @@ function summarizeCandidate(c) {
   };
 }
 
-function buildPickReason(winner, fx, strat) {
+function buildPickReason(winner, fx, strat, eventGw = 17) {
   const chalkNames = fx.topChalkPlayers
     .slice(0, 2)
     .map(p => `${p.name}(${p.top3Mentions ? `${p.top3Mentions}人Top3/` : ''}撞${p.collideProbPct ?? p.oppPickProbPct}%)`)
     .join('、');
   const tagPart = winner.tacticalTag ? ` · WS「${winner.tacticalTag}」` : '';
-  const flashPart = winner.flashCardPct >= 10 ? ` · 冲20分闪卡 ${winner.flashCardPct}%` : '';
+  const foilThreshold = Number(eventGw) >= 17 ? 15 : 20;
+  const flashPart = winner.flashCardPct >= 10 ? ` · 冲${foilThreshold}分闪卡 ${winner.flashCardPct}%` : '';
+  const poolLabel = Number(eventGw) >= 17 ? '加权分池' : Number(eventGw) === 16 ? '全额池' : '分池';
   const oppAvoidPart =
     winner.top3Mentions === 0
       ? ' · 0位对手Top3指向(完全错位)'
       : ` · ${winner.top3Mentions}位对手Top3指向(${(winner.top3TargetedBy || []).slice(0, 2).join(',')})`;
-  return `预测对手扎堆 ${chalkNames || '分散'}${oppAvoidPart}，独选存活 ${(winner.survivalProb * 100).toFixed(0)}%，自身 ${winner.expectedOwnPts.toFixed(1)} + 全额池 +${winner.expectedPoolShare.toFixed(1)}${flashPart}${tagPart} → EV ${winner.ev.toFixed(2)}（${strat.code}）。`;
+  return `预测对手扎堆 ${chalkNames || '分散'}${oppAvoidPart}，独选存活 ${(winner.survivalProb * 100).toFixed(0)}%，自身 ${winner.expectedOwnPts.toFixed(1)} + ${poolLabel} +${winner.expectedPoolShare.toFixed(1)}${flashPart}${tagPart} → EV ${winner.ev.toFixed(2)}（${strat.code}）。`;
 }
 
 /**
@@ -1565,25 +1869,36 @@ export function simulateWhatIfOnSettledRound({
 
       const uniquePickers = roomEntries.filter(re => re.player != null && counts.get(re.player) === 1);
       const nUnique = uniquePickers.length;
-      const useBarrierRule = Number(round.event) >= 16;
+      const evNum = Number(round.event);
+      const useBarrierRule = evNum >= 16;
+      const isGw17Plus = evNum >= 17;
 
-      let poolQuarterSum = 0;
+      // Exact parity with Chosen 1 official `ho()` scoring engine across all 3 eras:
+      //   - evNum <= 15: d = Σ(qPts), bonus = d / nUnique, match cap = 20 (q=80), no barrier
+      //   - evNum == 16: d = Σ(qPts), y = min(d, 40) [total match bonus cap 10 pts], bonus = y (full to each unique), match cap = 20 (q=80), >=10 barrier
+      //   - evNum >= 17: d = Σ(qPts * cnt) [weighted by collider count!], bonus = d / nUnique, NO match cap!, >=10 barrier, >=15 (q=60) foil!
+      let rawPoolQuarterSum = 0;
       const collidedPlayerIds = [];
       for (const [pid, cnt] of counts.entries()) {
         if (cnt >= 2) {
           const sc = resolvePlayerQuarterScore(m.fixture, pid);
-          // GW16+ 新规：每名撞选球员全额计入独选分池，单人最多贡献 10 分 (q=40)，负分照扣！
-          poolQuarterSum += useBarrierRule ? Math.min(40, sc.qPts) : sc.qPts;
+          if (sc.qPts !== 0 && nUnique > 0) {
+            rawPoolQuarterSum += isGw17Plus ? sc.qPts * cnt : sc.qPts;
+          }
           collidedPlayerIds.push(pid);
         }
       }
 
-      // GW16+ 不再除以独选人数 nUnique；GW15 及以前按 nUnique 平分
-      const bonusQuarterPerUnique = useBarrierRule
-        ? poolQuarterSum
-        : nUnique > 0
-          ? poolQuarterSum / nUnique
-          : 0;
+      let bonusQuarterPerUnique = 0;
+      if (nUnique > 0) {
+        if (isGw17Plus) {
+          bonusQuarterPerUnique = rawPoolQuarterSum / nUnique;
+        } else if (useBarrierRule) {
+          bonusQuarterPerUnique = Math.min(40, rawPoolQuarterSum);
+        } else {
+          bonusQuarterPerUnique = rawPoolQuarterSum / nUnique;
+        }
+      }
 
       let myMatchPts = 0;
       let myEarnedPts = 0;
@@ -1599,19 +1914,21 @@ export function simulateWhatIfOnSettledRound({
           const cnt = counts.get(re.player);
           const sc = resolvePlayerQuarterScore(m.fixture, re.player);
           if (cnt === 1) {
-            const rawQ = Math.min(80, sc.qPts + bonusQuarterPerUnique);
-            pts = rawQ / 4.0;
+            const totalQ = sc.qPts + bonusQuarterPerUnique;
+            const cappedQ = isGw17Plus ? totalQ : Math.min(80, totalQ);
+            pts = cappedQ / 4.0;
             if (re.isMe) {
               myStatus = 'unique';
               myEarnedPts = sc.qPts / 4.0;
               myBonusPts = bonusQuarterPerUnique / 4.0;
               myBoosted = sc.boosted;
-              myFlashCard = useBarrierRule && rawQ >= 80;
+              myFlashCard = isGw17Plus ? cappedQ >= 60 : useBarrierRule && cappedQ >= 80;
             }
           } else {
-            // GW16+ 撞选分结界：含替补倍率达到 10 分 (q>=40) 时破结界，撞选者平分该得分；否则各得 0 分
             const barrierBroken = useBarrierRule && sc.qPts >= 40;
-            pts = barrierBroken ? sc.qPts / cnt / 4.0 : 0;
+            const earnedQ = barrierBroken ? sc.qPts / cnt : 0;
+            const cappedQ = isGw17Plus ? earnedQ : Math.min(80, earnedQ);
+            pts = cappedQ / 4.0;
             if (re.isMe) {
               myStatus = barrierBroken ? 'barrier_split' : 'collision';
               myEarnedPts = pts;

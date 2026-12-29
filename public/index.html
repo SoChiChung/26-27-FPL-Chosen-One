@@ -74,7 +74,7 @@
       <section class="tab-panel" id="panel-lineup">
         <div class="section-intro">
           <div>
-            <p class="eyebrow" id="active-strat-code">GW16 · S1</p>
+            <p class="eyebrow" id="active-strat-code">GW17 · S1</p>
             <h1 id="active-strat-title">本轮最优反制方案</h1>
             <p class="lead" id="active-strat-desc">—</p>
           </div>
@@ -95,7 +95,7 @@
                 <option value="pool_scavenger">[S2] 分池食腐猎手（大乱斗主推）</option>
                 <option value="whoscored_lane">[S3] WhoScored 三路专杀</option>
                 <option value="blindspot_sniper">[S4] 次热门盲区狙击</option>
-                <option value="ceiling_supersub">[S5] 高上限爆点与 1.5x 奇兵</option>
+                <option value="ceiling_supersub">[S5] 无上限爆点与 1.5x 奇兵</option>
                 <option value="custom">[CUS] 自定义权重</option>
               </select>
             </label>
@@ -165,7 +165,7 @@
           <div class="kpi-cell">
             <span class="eyebrow">EXPECTED VALUE</span>
             <strong id="kpi-total-ev">—</strong>
-            <small id="kpi-base-xp">自身期望 — · 单场封顶 20</small>
+            <small id="kpi-base-xp">自身期望 — · GW17+ 无单场上限</small>
           </div>
           <div class="kpi-cell">
             <span class="eyebrow">UNIQUE SURVIVAL</span>
@@ -173,9 +173,9 @@
             <small id="kpi-group-k">基于异质对手预测矩阵</small>
           </div>
           <div class="kpi-cell">
-            <span class="eyebrow">GW16 FULL POOL BONUS</span>
+            <span class="eyebrow">GW17 WEIGHTED POOL BONUS</span>
             <strong id="kpi-pool-gain">—</strong>
-            <small>全额吃池（单人上限 10 / 含 ≥10 分结界）</small>
+            <small>撞选人数÷独选人数×得分（含 ≥10 分结界 / ≥15 分闪卡）</small>
           </div>
         </div>
 
@@ -230,11 +230,15 @@
             <div class="acc-controls">
               <div class="acc-filter-pills" id="opp-style-filters">
                 <button type="button" class="subtab active" data-style-filter="all">全部</button>
+                <button type="button" class="subtab" data-style-filter="cunning">狡诈变招</button>
+                <button type="button" class="subtab" data-style-filter="strong_haul">强队暴分</button>
+                <button type="button" class="subtab" data-style-filter="weak_cold">弱队博冷</button>
                 <button type="button" class="subtab" data-style-filter="chalk">高热追星</button>
                 <button type="button" class="subtab" data-style-filter="mid">中温实力</button>
                 <button type="button" class="subtab" data-style-filter="cold">极寒/两极</button>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="toggle-all-accordions">全部展开</button>
+              <button type="button" class="btn btn-accent btn-sm" id="pack-all-shares" title="将当前同组所有玩家的 5 列大字号预测对比卡打包为 ZIP 下载">一键打包分享图 (ZIP)</button>
             </div>
           </div>
 
@@ -286,7 +290,7 @@
                   <th class="sortable" data-sort="whoscored">WS <span class="sort-ind"></span></th>
                   <th class="sortable" data-sort="elevenify">Elv <span class="sort-ind"></span></th>
                   <th class="sortable" data-sort="ownPts">自身 E[X] <span class="sort-ind"></span></th>
-                  <th class="sortable" data-sort="pool">全额池 <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="pool">加权池 <span class="sort-ind"></span></th>
                   <th class="sortable is-active-sort" data-sort="ev">综合 EV <span class="sort-ind">▼</span></th>
                 </tr>
               </thead>
@@ -314,6 +318,9 @@
 
         <!-- Block A: Clean Opponent Top-3 Forecast Audit -->
         <section class="swiss-box review-block" id="forecast-audit-panel"></section>
+
+        <!-- Block A2: Multi-Model Experiment Branches Directional Observation & Backfill -->
+        <section class="swiss-box review-block" id="branch-tracker-panel"></section>
 
         <!-- Block B: 2-Column Clean Split (What-If 5-Strategy Table + League Standings) -->
         <div class="review-split">
@@ -358,7 +365,7 @@
 
     <footer class="site-footer">
       <span>CHOSEN ONE LAB · SWISS EDITION</span>
-      <span id="data-source-footer">Market Value = 0% · GW16+ 撞选分结界与全额吃池引擎</span>
+      <span id="data-source-footer">Market Value = 0% · GW17+ 人数加权分池 &amp; 无上限引擎</span>
     </footer>
   </div>
 
@@ -384,6 +391,29 @@
       <button type="button" class="icon-btn" id="close-opp-profile">✕</button>
     </div>
     <div id="opp-profile-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- 5-Column Large-Font Player Forecast Share Card Modal -->
+  <dialog id="share-card-dialog" class="swiss-dialog swiss-dialog-share">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow" id="share-card-eyebrow">5-COLUMN FORECAST SHARE CARD</p>
+        <h3 id="share-card-title">玩家预测 vs 实际答案分享卡</h3>
+      </div>
+      <button type="button" class="icon-btn" id="close-share-card">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="share-preview-stage">
+        <img id="share-card-preview" alt="5列玩家预测分享图预览">
+      </div>
+      <div class="dialog-actions share-dialog-actions">
+        <button type="button" class="btn btn-ghost" id="share-pack-all-from-modal">一键打包全部 (ZIP)</button>
+        <div class="share-actions-right">
+          <button type="button" class="btn btn-outline" id="share-copy-img">复制图片</button>
+          <button type="button" class="btn btn-accent" id="share-download-png">下载高清 PNG →</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <!-- Opponent 10-Match Audit Detail Dialog (keeps Review page airy!) -->

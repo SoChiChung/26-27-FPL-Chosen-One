@@ -172,8 +172,9 @@ export async function updateWhatIfLedger({
     writeDataJson(WHATIF_PATH, doc);
   } else if (round.results?.matches?.length) {
     let entry = existing;
-    const needsV2Upgrade = !entry?.strategies || entry.engineVersion !== '2.0' || forceReevaluate;
-    if (needsV2Upgrade && evaluation?.strategies) {
+    const shouldRebuildStrategies =
+      !entry?.strategies || (entry.mode !== 'live_locked' && (entry.engineVersion !== '2.0' || forceReevaluate));
+    if (shouldRebuildStrategies && evaluation?.strategies) {
       const strategySnapshots = {};
       for (const stratId of STRATEGY_IDS) {
         const s = evaluation.strategies[stratId];
@@ -192,7 +193,7 @@ export async function updateWhatIfLedger({
         leagueName,
         event: round.event,
         deadline: round.deadline,
-        mode: existing?.mode === 'live_locked' ? 'live_locked' : 'retrospective_backtest',
+        mode: 'retrospective_backtest',
         engineVersion: '2.0',
         lockedAt: existing?.lockedAt || new Date().toISOString(),
         groupSizeK: evaluation.groupSizeK,
@@ -204,7 +205,7 @@ export async function updateWhatIfLedger({
 
     if (entry?.strategies) {
       const anyScored = round.results.matches.some(m => m.scored && !m.void);
-      if (anyScored && (!entry.settled || !round.final || !entry.outcomes || needsV2Upgrade)) {
+      if (anyScored && (!entry.settled || !round.final || !entry.outcomes || shouldRebuildStrategies || forceReevaluate)) {
         const fplLive = await loadFplLiveElements(round.event);
         const picksById = {};
         for (const sid of STRATEGY_IDS) {
@@ -511,6 +512,7 @@ export function archiveOpponentPicksFromRound(round, fplPlayers = [], activeLeag
         picks: [],
       });
 
+      const teamShort = snapTeamById.get(Number(sp.team))?.short || null;
       bucket.picks.push({
         archiveKey,
         roundId: round.id,
@@ -518,6 +520,7 @@ export function archiveOpponentPicksFromRound(round, fplPlayers = [], activeLeag
         event: round.event,
         fixtureId: m.fixture,
         matchLabel,
+        teamAbbr: teamShort,
         playerId: sp.id,
         playerName: sp.name,
         pos: POS_MAP[sp.position] || 'MID',
@@ -552,10 +555,61 @@ export function loadOpponentArchiveSummary(fplPlayers = [], activeLeagueMembers 
   return summarizeOpponentArchive(archive, fplPlayers, activeLeagueMembers, opts);
 }
 
+function buildHistoricalSupremacyMap(fplPlayers = []) {
+  const fplBoot = readDataJson('data/external/fpl-bootstrap.json', null);
+  const oddsDoc = readDataJson('data/external/fpljoe.json', null);
+  const teams = fplBoot?.teams || [];
+  const fixtures = fplBoot?.fixtures || [];
+  const players = fplPlayers.length ? fplPlayers : fplBoot?.players || [];
+  const teamById = new Map(teams.map(t => [Number(t.id), t]));
+
+  const teamXg = {};
+  const teamPlayed = {};
+  for (const fx of fixtures) {
+    if (fx.started) {
+      teamPlayed[fx.team_h] = (teamPlayed[fx.team_h] || 0) + 1;
+      teamPlayed[fx.team_a] = (teamPlayed[fx.team_a] || 0) + 1;
+    }
+  }
+  for (const p of players) {
+    const tid = Number(p.team_id ?? p.team);
+    if (tid) teamXg[tid] = (teamXg[tid] || 0) + Math.max(0, toFloat(p.expected_goals));
+  }
+  const xgPm = {};
+  for (const t of teams) {
+    xgPm[t.id] = (teamXg[t.id] || 18) / Math.max(1, teamPlayed[t.id] || 15);
+  }
+
+  const supMap = new Map();
+  for (const fx of fixtures) {
+    const ev = Number(fx.event);
+    const hT = teamById.get(Number(fx.team_h));
+    const aT = teamById.get(Number(fx.team_a));
+    if (!hT || !aT) continue;
+    const fdrDiff = toFloat(fx.team_a_difficulty, 3) - toFloat(fx.team_h_difficulty, 3);
+    const empGoalDiff = 0.85 * ((xgPm[hT.id] || 1.35) - (xgPm[aT.id] || 1.35)) + 0.22;
+    const gwOdds = oddsDoc?.byGw?.[ev]?.fixtures || [];
+    const oFx = gwOdds.find(r => r.home === hT.short_name && r.away === aT.short_name);
+    let goalDiff = empGoalDiff;
+    if (oFx?.odds?.homeGoals != null && oFx?.odds?.awayGoals != null) {
+      goalDiff = toFloat(oFx.odds.homeGoals) - toFloat(oFx.odds.awayGoals);
+    } else if (oFx?.elevenify?.homeGoals != null && oFx?.elevenify?.awayGoals != null) {
+      goalDiff = toFloat(oFx.elevenify.homeGoals) - toFloat(oFx.elevenify.awayGoals);
+    }
+    const hSup = 0.65 * goalDiff + 0.35 * (0.55 * fdrDiff);
+    supMap.set(`${ev}:${hT.short_name}`, hSup);
+    supMap.set(`${ev}:${aT.short_name}`, -hSup);
+  }
+  return { supMap, teamById };
+}
+
 function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers = [], opts = {}) {
   const excludeEvent = opts?.excludeEvent != null ? Number(opts.excludeEvent) : null;
   const excludeFixtureId = opts?.excludeFixtureId != null ? Number(opts.excludeFixtureId) : null;
+  const maxEventExclusive = opts?.maxEventExclusive != null ? Number(opts.maxEventExclusive) : null;
+  const standingsByName = opts?.standingsByName || null;
   const fplById = new Map((fplPlayers || []).map(p => [Number(p.id), p]));
+  const { supMap, teamById } = buildHistoricalSupremacyMap(fplPlayers);
   const buckets = archive.playersByMemberKey || {};
 
   // Sync latest names from activeLeagueMembers by memberId (e.g. dadaxiao321 -> Pluto!)
@@ -619,6 +673,7 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
     // Optionally exclude a specific (event, fixtureId) or full event for leak-free backtesting!
     const uniqueDecisionMap = new Map();
     for (const pk of rawPicks) {
+      if (maxEventExclusive != null && Number(pk.event) >= maxEventExclusive) continue;
       if (excludeEvent != null && Number(pk.event) === excludeEvent) {
         if (excludeFixtureId == null || Number(pk.fixtureId) === excludeFixtureId) continue;
       }
@@ -628,9 +683,13 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
     const picks = [...uniqueDecisionMap.values()];
 
     if (!picks.length) {
+      const stInfoEmpty = standingsByName?.get(String(currentName).toLowerCase()) || null;
       profiles.push({
         memberId: pObj.memberId || null,
         name: currentName,
+        standingRank: stInfoEmpty?.pos || null,
+        standingPoints: stInfoEmpty?.points ?? null,
+        playerCode: stInfoEmpty?.playerCode || null,
         aliases,
         isInActiveLeague,
         isInMyGroup: isInActiveLeague,
@@ -649,40 +708,99 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
         priceTag: '待采集',
         pastScoreStats: null,
         pastScoreTag: '待采集',
+        strongWeakStats: { asymCount: 0, strongSidePct: 68, weakSidePct: 32, strongHaulCount: 0, weakColdCount: 0, strongWeakTilt: 0 },
+        strongWeakGroup: 'balanced',
+        strongWeakTag: '强弱均衡派（先验猜测）',
+        cunningStats: { cunningScore: 0.35, zoneDriftL1: 0.22, dualDiffRate: 0.35, lastCollRate: 0.30, lastMeanOwn: 5.0 },
+        cunningGroup: 'adaptive',
+        cunningTag: '常规微调派（待观察）',
         timingTag: '待采集提交顺位',
         dualLeagueTag: null,
-        tacticalRead: '按社区双峰先验（44% 极冷 + 14% 追热）设防',
+        tacticalRead: '按社区双峰先验（37% 极冷 + 14% 追热 + 强弱均衡猜测）设防',
       });
       continue;
     }
 
-    const avgOwn = picks.reduce((s, x) => s + toFloat(x.ownership), 0) / picks.length;
-    const logOwns = picks.map(x => Math.log(toFloat(x.ownership, 0) + 0.12));
-    const avgLogOwn = logOwns.reduce((a, b) => a + b, 0) / Math.max(1, logOwns.length);
-    const stdLogOwn = Math.sqrt(
-      logOwns.reduce((s, v) => s + (v - avgLogOwn) * (v - avgLogOwn), 0) / Math.max(1, logOwns.length)
-    );
-    const chalkCount = picks.filter(x => toFloat(x.ownership) >= 15).length;
-    const ultraColdCount = picks.filter(x => toFloat(x.ownership) < 1.0).length;
-    const lowCount = picks.filter(x => toFloat(x.ownership) >= 1.0 && toFloat(x.ownership) < 3.5).length;
-    const midCount = picks.filter(x => toFloat(x.ownership) >= 3.5 && toFloat(x.ownership) < 15).length;
+    // Recency-decayed weighting (0.74^Δgw): captures latest GW16/GW17 tactical pivots while retaining historical base!
+    const maxEv = Math.max(...picks.map(x => Number(x.event) || 15));
+    let wSum = 0;
+    let wOwnSum = 0;
+    let wLogOwnSum = 0;
+    const zWeighted = { ultraCold: 0, low: 0, mid: 0, chalk: 0 };
+    const posWeighted = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
+    let asymCount = 0;
+    let asymW = 0;
+    let strongW = 0;
+    let strongHaulCount = 0;
+    let weakColdCount = 0;
+
+    for (const x of picks) {
+      const evNum = Number(x.event) || maxEv;
+      const evDiff = Math.max(0, maxEv - evNum);
+      const rw = Math.pow(0.74, evDiff);
+      const own = toFloat(x.ownership, 0);
+      wSum += rw;
+      wOwnSum += rw * own;
+      wLogOwnSum += rw * Math.log(own + 0.12);
+      if (own < 1.0) zWeighted.ultraCold += rw;
+      else if (own < 3.5) zWeighted.low += rw;
+      else if (own < 15.0) zWeighted.mid += rw;
+      else zWeighted.chalk += rw;
+      if (posWeighted[x.pos] != null) posWeighted[x.pos] += rw;
+
+      const fplP = fplById.get(Number(x.playerId));
+      const tAbbr = x.teamAbbr || teamById.get(Number(fplP?.team_id ?? fplP?.team))?.short_name || null;
+      const sup = tAbbr ? supMap.get(`${evNum}:${tAbbr}`) ?? 0 : 0;
+      if (Math.abs(sup) >= 0.48) {
+        asymCount++;
+        asymW += rw;
+        if (sup >= 0.48) {
+          strongW += rw;
+          if (x.pos === 'MID' || x.pos === 'FWD' || own >= 3.5) strongHaulCount++;
+        } else if (own < 3.5) {
+          weakColdCount++;
+        }
+      }
+    }
+
+    const effWSum = Math.max(1e-6, wSum);
+    const avgOwn = wOwnSum / effWSum;
+    const avgLogOwn = wLogOwnSum / effWSum;
+    let wLogVarSum = 0;
+    for (const x of picks) {
+      const rw = Math.pow(0.74, Math.max(0, maxEv - (Number(x.event) || maxEv)));
+      const diff = Math.log(toFloat(x.ownership, 0) + 0.12) - avgLogOwn;
+      wLogVarSum += rw * diff * diff;
+    }
+    const stdLogOwn = Math.sqrt(wLogVarSum / effWSum);
+
     const collideCount = rawPicks.filter(x => x.collided).length;
+    const barrierHits = rawPicks.filter(x => x.barrierBroken).length;
     const roundsSet = new Set(rawPicks.map(x => x.roundId));
 
     const zoneShares = {
-      ultraCold: Number((ultraColdCount / picks.length).toFixed(3)),
-      low: Number((lowCount / picks.length).toFixed(3)),
-      mid: Number((midCount / picks.length).toFixed(3)),
-      chalk: Number((chalkCount / picks.length).toFixed(3)),
+      ultraCold: Number((zWeighted.ultraCold / effWSum).toFixed(3)),
+      low: Number((zWeighted.low / effWSum).toFixed(3)),
+      mid: Number((zWeighted.mid / effWSum).toFixed(3)),
+      chalk: Number((zWeighted.chalk / effWSum).toFixed(3)),
     };
 
-    // 1) 位置偏好
-    const posCounts = { GKP: 0, DEF: 0, MID: 0, FWD: 0 };
-    for (const pk of picks) {
-      if (posCounts[pk.pos] != null) posCounts[pk.pos]++;
+    // Recent trend evolution (latest GW vs prior GWs)
+    const latestGwPicks = picks.filter(x => Number(x.event) === maxEv);
+    const olderGwPicks = picks.filter(x => Number(x.event) < maxEv);
+    let trendTag = null;
+    if (latestGwPicks.length >= 5 && olderGwPicks.length >= 5) {
+      const latestMean = latestGwPicks.reduce((s, x) => s + toFloat(x.ownership), 0) / latestGwPicks.length;
+      const olderMean = olderGwPicks.reduce((s, x) => s + toFloat(x.ownership), 0) / olderGwPicks.length;
+      const delta = latestMean - olderMean;
+      if (delta >= 3.0) trendTag = `↑ GW${maxEv}升温 (均${latestMean.toFixed(1)}%)`;
+      else if (delta <= -3.0) trendTag = `↓ GW${maxEv}转冷 (均${latestMean.toFixed(1)}%)`;
+      else trendTag = `→ 热度稳定 (GW${maxEv}均${latestMean.toFixed(1)}%)`;
     }
+
+    // 1) 位置偏好（近轮加权）
     const posBreakdown = Object.fromEntries(
-      Object.entries(posCounts).map(([k, v]) => [k, Math.round((v / picks.length) * 100)])
+      Object.entries(posWeighted).map(([k, v]) => [k, Math.round((v / effWSum) * 100)])
     );
     const [topPos, topPosPct] = Object.entries(posBreakdown).sort((a, b) => b[1] - a[1])[0];
     const posZh = { GKP: '门将', DEF: '后卫', MID: '中场', FWD: '前锋' };
@@ -739,37 +857,130 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
       else timingTag = `中段常规交卷（${rankDesc}）`;
     }
 
-    // 4) 双榜习惯（分组赛 vs 企鹅大乱斗是否换阵）
+    // 4) 双榜习惯（分组赛 vs 企鹅大乱斗是否换阵）与 4.2) 狡诈变招度（跨轮漂移 + 双榜伪装 + 撞车痛感反跳）
+    const filteredRawPicks = rawPicks.filter(pk => {
+      if (maxEventExclusive != null && Number(pk.event) >= maxEventExclusive) return false;
+      if (excludeEvent != null && Number(pk.event) === excludeEvent) {
+        if (excludeFixtureId == null || Number(pk.fixtureId) === excludeFixtureId) return false;
+      }
+      return true;
+    });
+    const filteredRoundsSet = new Set(filteredRawPicks.map(x => x.roundId));
+
     let dualLeagueTag = null;
-    for (const rid of roundsSet) {
-      const gPicks = rawPicks.filter(x => x.roundId === rid && [1, 2, 3].includes(Number(x.leagueId)));
-      const bPicks = rawPicks.filter(x => x.roundId === rid && Number(x.leagueId) === 4);
+    let dualDiffRate = 0.35;
+    for (const rid of [...filteredRoundsSet].sort()) {
+      const gPicks = filteredRawPicks.filter(x => x.roundId === rid && [1, 2, 3].includes(Number(x.leagueId)));
+      const bPicks = filteredRawPicks.filter(x => x.roundId === rid && Number(x.leagueId) === 4);
       if (gPicks.length >= 5 && bPicks.length >= 5) {
         const bMap = new Map(bPicks.map(x => [x.fixtureId, x.playerId]));
         const same = gPicks.filter(x => bMap.get(x.fixtureId) === x.playerId).length;
         const pct = Math.round((same / gPicks.length) * 100);
+        dualDiffRate = Number((1 - same / gPicks.length).toFixed(3));
         dualLeagueTag =
           pct >= 80 ? `双榜同阵 (${same}/${gPicks.length})` : pct <= 25 ? `双榜独立换阵 (${same}/${gPicks.length})` : `双榜半调 (${same}/${gPicks.length})`;
       }
     }
 
+    const evList = [...new Set(picks.map(x => Number(x.event) || 15))].sort((a, b) => a - b);
+    let zoneDriftL1 = 0.22;
+    if (evList.length >= 2) {
+      const rZones = evList.map(ev => {
+        const sub = picks.filter(x => Number(x.event) === ev);
+        const zc = { ultraCold: 0, low: 0, mid: 0, chalk: 0 };
+        sub.forEach(x => zc[getZoneTag(x.ownership)]++);
+        const nSub = Math.max(1, sub.length);
+        return Object.fromEntries(Object.entries(zc).map(([zk, zv]) => [zk, zv / nSub]));
+      });
+      let dSum = 0;
+      for (let i = 1; i < rZones.length; i++) {
+        dSum +=
+          0.5 *
+          ['ultraCold', 'low', 'mid', 'chalk'].reduce((s, zk) => s + Math.abs(rZones[i][zk] - rZones[i - 1][zk]), 0);
+      }
+      zoneDriftL1 = Number((dSum / (rZones.length - 1)).toFixed(3));
+    }
+
+    const latestRawEv = filteredRawPicks.filter(x => Number(x.event) === maxEv);
+    const lastCollRate = latestRawEv.length
+      ? Number((latestRawEv.filter(x => x.collided).length / latestRawEv.length).toFixed(3))
+      : 0.30;
+    const lastMeanOwn = latestGwPicks.length
+      ? Number((latestGwPicks.reduce((s, x) => s + toFloat(x.ownership), 0) / latestGwPicks.length).toFixed(1))
+      : Number(avgOwn.toFixed(1));
+
+    const cunningScore = Number(
+      clipNum(
+        0.45 * clipNum(zoneDriftL1 / 0.42, 0, 1) +
+          0.25 * dualDiffRate +
+          0.30 * clipNum((lastCollRate - 0.25) / 0.45, 0, 1),
+        0.05,
+        0.98
+      ).toFixed(3)
+    );
+    let cunningGroup = 'adaptive';
+    let cunningTag = '常规微调派';
+    if (cunningScore >= 0.56 || zoneDriftL1 >= 0.34 || (dualDiffRate >= 0.80 && lastCollRate >= 0.48)) {
+      cunningGroup = 'cunning';
+      cunningTag =
+        lastCollRate >= 0.50
+          ? `狡诈变招（上轮撞${Math.round(lastCollRate * 100)}%防反跳）`
+          : `狡诈变招（漂移${Math.round(zoneDriftL1 * 100)}%${dualDiffRate >= 0.7 ? '·双榜伪装' : ''}）`;
+    } else if (cunningScore <= 0.32) {
+      cunningGroup = 'steady';
+      cunningTag = '耿直定式派（跨轮稳定）';
+    }
+
+    // 4.5) 强弱心态画像（强队虐菜暴分 vs 弱旅低负博冷；小样本结合热度/Form 贝叶斯猜测）
+    const empStrongRate = asymW > 0 ? strongW / asymW : 0.68;
+    const psychGuessRate = clipNum(
+      0.68 + 0.18 * (zoneShares.chalk + 0.35 * zoneShares.mid - 0.50 * zoneShares.ultraCold) + 0.03 * ((avgForm ?? 3.6) - 3.6),
+      0.44,
+      0.88
+    );
+    const asymTrust = asymW / (asymW + 5.0);
+    const blendedStrongRate = asymTrust * empStrongRate + (1 - asymTrust) * psychGuessRate;
+    const strongWeakTilt = Number(clipNum((blendedStrongRate - 0.68) / 0.18, -1.0, 1.0).toFixed(3));
+    const strongSidePct = Math.round((asymCount >= 3 ? empStrongRate : blendedStrongRate) * 100);
+    const weakSidePct = 100 - strongSidePct;
+
+    let strongWeakGroup = 'balanced';
+    let strongWeakTag = `强弱均衡派（强队 ${strongSidePct}%）`;
+    if (strongWeakTilt >= 0.25 || (asymCount >= 4 && strongSidePct >= 75)) {
+      strongWeakGroup = 'strong_haul';
+      strongWeakTag = `强队暴分派（强弱局 ${strongSidePct}% 押强队）`;
+    } else if (strongWeakTilt <= -0.22 || (asymCount >= 4 && weakSidePct >= 44)) {
+      strongWeakGroup = 'weak_cold';
+      strongWeakTag = `弱队博冷派（强弱局 ${weakSidePct}% 搏弱旅）`;
+    }
+
     // 5) 综合风格标签与一句博弈应对猜测
     let styleTag = '中温实力派';
-    let tacticalRead = '常选 2%–12% 二线主力，同场需错开同队头号热手中场';
+    let tacticalRead =
+      strongWeakGroup === 'strong_haul'
+        ? '强弱分明局惯押强队攻击手冲暴分，可反向选弱旅抗压门卫或强队 0 指向后卫吃池'
+        : strongWeakGroup === 'weak_cold'
+          ? '强弱悬殊局爱逆向搏弱旅低持冷门，同场切忌抢弱队显眼冷门中场'
+          : '常选 2%–12% 二线主力，同场需错开同队头号热手中场';
     if (avgOwn >= 11.0 || zoneShares.chalk >= 0.30) {
       styleTag = '高热追星派（造分池主力）';
-      tacticalRead = `敢点 >15% 大热${posZh[topPos]}且追高 Form，焦点战可蹲他与别人撞车后的分池`;
+      tacticalRead = `敢点 >15% 大热${posZh[topPos]}冲暴分（强弱局 ${strongSidePct}% 选强队），焦点战蹲他撞车后的加权分池`;
     } else if (zoneShares.ultraCold >= 0.55 || avgOwn <= 1.8) {
       styleTag = '极寒滑底派（<1% 踩踏源）';
-      tacticalRead = `习惯滑到底部挑 <1% 冷门${posZh[topPos]}，切忌跟他抢显眼的 0.2% 网红冷门`;
+      tacticalRead = `习惯滑到底部挑 <1% 冷门（强弱局 ${weakSidePct}% 搏弱旅），切忌跟他撞 <1% 热门冷门中场`;
     } else if (zoneShares.chalk >= 0.10 && zoneShares.ultraCold >= 0.40) {
       styleTag = '两极分化博弈派';
-      tacticalRead = '一手偷顶流超巨、一手埋 <1% 奇兵，2%–10% 次热门是他的盲区';
+      tacticalRead = '强弱局偷顶流暴分、均势局埋 <1% 冷门中场，2%–10% 后防主力是其盲区';
     }
+
+    const stInfo = standingsByName?.get(String(currentName).toLowerCase()) || null;
 
     profiles.push({
       memberId: pObj.memberId || null,
       name: currentName,
+      standingRank: stInfo?.pos || null,
+      standingPoints: stInfo?.points ?? null,
+      playerCode: stInfo?.playerCode || null,
       aliases,
       isInActiveLeague,
       isInMyGroup: isInActiveLeague,
@@ -782,6 +993,8 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
       chalkRatePct: Math.round(zoneShares.chalk * 100),
       ultraColdRatePct: Math.round(zoneShares.ultraCold * 100),
       collisionRatePct: Number(((collideCount / Math.max(1, rawPicks.length)) * 100).toFixed(0)),
+      barrierHits,
+      trendTag,
       styleTag,
       zoneShares,
       posBreakdown,
@@ -791,6 +1004,25 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
       priceTag,
       pastScoreStats: { avgForm, avgPastPts },
       pastScoreTag,
+      strongWeakStats: {
+        asymCount,
+        strongSidePct,
+        weakSidePct,
+        strongHaulCount,
+        weakColdCount,
+        strongWeakTilt,
+      },
+      strongWeakGroup,
+      strongWeakTag,
+      cunningStats: {
+        cunningScore,
+        zoneDriftL1,
+        dualDiffRate,
+        lastCollRate,
+        lastMeanOwn,
+      },
+      cunningGroup,
+      cunningTag,
       timingTag,
       dualLeagueTag,
       tacticalRead,
@@ -818,6 +1050,7 @@ function summarizeOpponentArchive(archive, fplPlayers = [], activeLeagueMembers 
   profiles.sort(
     (a, b) =>
       Number(b.isInActiveLeague) - Number(a.isInActiveLeague) ||
+      (a.standingRank ?? 999) - (b.standingRank ?? 999) ||
       Number(b.hasSamples) - Number(a.hasSamples) ||
       b.picksCount - a.picksCount ||
       a.name.localeCompare(b.name)
@@ -850,9 +1083,15 @@ export function loadForecastCalibration() {
   if (!doc?.calibration) {
     return { ...DEFAULT_OPPONENT_CALIBRATION, auditedSamples: 0, iterationNotes: [] };
   }
+  // Always keep v4.1 structural priors (shrinkK, posExp, coldMidBoost, strong-weak gains) from DEFAULT_OPPONENT_CALIBRATION
   return {
     ...DEFAULT_OPPONENT_CALIBRATION,
-    ...doc.calibration,
+    temperature: doc.calibration.temperature ?? DEFAULT_OPPONENT_CALIBRATION.temperature,
+    subBoost: doc.calibration.subBoost ?? DEFAULT_OPPONENT_CALIBRATION.subBoost,
+    logOwnGain: doc.calibration.logOwnGain ?? DEFAULT_OPPONENT_CALIBRATION.logOwnGain,
+    auditedSamples: doc.calibration.auditedSamples ?? 0,
+    updatedAt: doc.calibration.updatedAt ?? null,
+    iterationNotes: doc.calibration.iterationNotes || [],
     perOpponentTemp: {
       ...DEFAULT_OPPONENT_CALIBRATION.perOpponentTemp,
       ...(doc.calibration.perOpponentTemp || {}),
@@ -961,7 +1200,9 @@ export function auditOpponentForecastOnSettledRound({
       const actualPredRank = rankIdx >= 0 ? rankIdx + 1 : null;
 
       let pActual;
-      if (rankIdx >= 0) {
+      if (pred.probByPid && pred.probByPid[actualPid] != null) {
+        pActual = Math.max(1e-5, toFloat(pred.probByPid[actualPid], 0.001));
+      } else if (rankIdx >= 0) {
         pActual = Math.max(1e-5, toFloat(top10[rankIdx].prob, 0.01));
       } else {
         const top10Mass = top10.reduce((s, x) => s + toFloat(x.prob, 0), 0);
@@ -1315,14 +1556,22 @@ export function updateOpponentForecastLedger({
       opponents: (fx.opponentForecasts || []).map(o => ({
         memberId: o.memberId,
         name: o.name,
+        playerCode: o.playerCode || null,
+        standingRank: o.standingRank || null,
         styleTag: o.styleTag,
         posTag: o.posTag,
+        strongWeakTag: o.strongWeakTag || null,
+        strongWeakGroup: o.strongWeakGroup || null,
+        cunningTag: o.cunningTag || null,
+        cunningGroup: o.cunningGroup || null,
+        cunningScore: o.cunningScore ?? null,
         sampleWeight: o.sampleWeight,
         calibrationTemp: o.calibrationTemp,
         top3: o.top3,
         top3CoveragePct: o.top3CoveragePct,
         otherTailPct: o.otherTailPct,
         top10: o.top10,
+        probByPid: o.probByPid || null,
         sumProbSq: o.sumProbSq,
         activeCandidateCount: o.activeCandidateCount,
       })),

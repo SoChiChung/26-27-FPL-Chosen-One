@@ -16,6 +16,7 @@ import {
 import {
   archiveOpponentPicksFromRound,
   loadForecastCalibration,
+  loadFplLiveElements,
   loadLockedForecastForRound,
   loadOpponentArchiveSummary,
   loadOpponentForecastAuditSummary,
@@ -27,6 +28,7 @@ import {
   updateOpponentForecastLedger,
   updateWhatIfLedger,
 } from './history-store.mjs';
+import { loadBranchTrackerSummary, updateBranchTrackerForRound } from './branch-tracker.mjs';
 
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
@@ -220,11 +222,13 @@ export async function buildDashboardPayload({
     const myName = client.user?.name || cfg.chosen1Username;
     const oppSummaryBlank = loadOpponentArchiveSummary(fplData.players || [], []);
     const kPast = Math.max(8, pastRound.results.totals?.length || (jl.isBrawl ? 16 : 12));
+    const pastPrevLive = pastRound.event > 1 ? await loadFplLiveElements(pastRound.event - 1) : null;
     const pastEval = evaluateRoundAllStrategies({
       round: pastRound,
       fplData,
       oddsData,
       wsProfile,
+      prevGwLive: pastPrevLive,
       groupSizeK: kPast,
       opponentProfiles: oppSummaryBlank.profiles,
     });
@@ -276,10 +280,24 @@ export async function buildDashboardPayload({
       modeOverride: 'leave_one_out_backtest',
       forceReevaluate: Boolean(forceRefresh),
     });
+
+    await updateBranchTrackerForRound({
+      round: pastRound,
+      leagueId: lid,
+      leagueName: jl.name,
+      isBrawl: jl.isBrawl,
+      fplData,
+      oddsData,
+      wsProfile,
+      myAccountName: myName,
+      isDeadlinePassed: true,
+      forceReevaluate: Boolean(forceRefresh),
+    });
   }
 
-  // Load latest iteratively-calibrated opponent forecast parameters learned from audited past rounds!
+  // Load latest iteratively-calibrated opponent forecast parameters + previous GW FPL live standout stats!
   const activeForecastCalibration = loadForecastCalibration();
+  const targetPrevGwLive = targetRoundMeta.event > 1 ? await loadFplLiveElements(targetRoundMeta.event - 1) : null;
 
   // Evaluate EVERY joined league in parallel for targetRoundMeta (`南极组` + `企鹅大乱斗`)!
   const leagueBundles = {};
@@ -298,11 +316,28 @@ export async function buildDashboardPayload({
       }));
       const standings = (stResp?.standings || []).map((row, idx) => ({
         pos: idx + 1,
+        playerCode: `P${String(idx + 1).padStart(2, '0')}`,
         name: row.name,
         isSelf: Boolean(row.isSelf),
         played: row.played,
         points: Number((Number(row.points || 0) / 4).toFixed(1)),
       }));
+      const standingsByName = new Map(standings.map(s => [String(s.name).toLowerCase(), s]));
+      let nextSeat = standings.length + 1;
+      for (const gm of groupMembers) {
+        const lk = String(gm.name || '').toLowerCase();
+        if (lk && !standingsByName.has(lk)) {
+          standingsByName.set(lk, {
+            pos: nextSeat,
+            playerCode: `P${String(nextSeat).padStart(2, '0')}`,
+            name: gm.name,
+            isSelf: gm.isSelf,
+            played: 0,
+            points: 0,
+          });
+          nextSeat++;
+        }
+      }
 
       const { round, submittedPicks, draftKnown, draftError } = roundDetail;
       const isDeadlinePassed = Boolean(round.cutoffPassed || nowServerMs >= Number(round.deadline));
@@ -311,7 +346,7 @@ export async function buildDashboardPayload({
         archiveOpponentPicksFromRound(round, fplData.players || [], groupMembers, lg.id);
       }
 
-      const opponentSummary = loadOpponentArchiveSummary(fplData.players || [], groupMembers);
+      const opponentSummary = loadOpponentArchiveSummary(fplData.players || [], groupMembers, { standingsByName });
 
       // Determine effective group size K for this league
       const savedLeagueK = prefs.groupSizeKByLeague?.[String(lg.id)];
@@ -333,6 +368,7 @@ export async function buildDashboardPayload({
         fplData,
         oddsData,
         wsProfile,
+        prevGwLive: targetPrevGwLive,
         groupSizeK: effectiveK,
         opponentProfiles: opponentSummary.profiles,
         opponentCalibration: activeForecastCalibration,
@@ -357,6 +393,19 @@ export async function buildDashboardPayload({
         fplPlayers: fplData.players || [],
         myAccountName: client.user?.name || cfg.chosen1Username,
         isDeadlinePassed,
+      });
+
+      const branchTrackerSummary = await updateBranchTrackerForRound({
+        round: { ...round, leagueId: lg.id },
+        leagueId: lg.id,
+        leagueName: lg.name,
+        isBrawl: lg.isBrawl,
+        fplData,
+        oddsData,
+        wsProfile,
+        myAccountName: client.user?.name || cfg.chosen1Username,
+        isDeadlinePassed,
+        forceReevaluate: false,
       });
 
       const defaultStratForLeague = lg.isBrawl ? 'pool_scavenger' : 'balanced_v1';
@@ -596,6 +645,7 @@ export async function buildDashboardPayload({
         opponents: opponentSummary,
         opponentForecasts: enrichedOpponentForecasts,
         forecastAudit: forecastAuditSummary,
+        branchTracker: branchTrackerSummary || loadBranchTrackerSummary(lg.id),
         standings,
         _teamsPlayingMap: evaluation.fixtures,
       };

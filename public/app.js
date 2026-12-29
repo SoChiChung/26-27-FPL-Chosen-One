@@ -1,3 +1,11 @@
+import {
+  renderPlayerShareCanvas,
+  canvasToPngBlob,
+  createZipBlob,
+  sanitizeFilename,
+  triggerBlobDownload,
+} from '/share-card.js';
+
 const $ = id => document.getElementById(id);
 
 const state = {
@@ -7,8 +15,9 @@ const state = {
   activeSection: 'lineup', // lineup | forecasts | pool | review
   activeViewTab: 'recommended', // recommended | submitted | matrix
   selectedForecastFixtureId: null,
-  oppStyleFilter: 'all', // all | chalk | mid | cold
+  oppStyleFilter: 'all', // all | strong_haul | weak_cold | chalk | mid | cold
   openAccNames: null, // Set of currently expanded accordion opponent names
+  shareCurrent: null, // { blob, url, filename, oppName }
   recPage: 0,
   top5Page: 0,
   top5FilterFixture: '',
@@ -138,7 +147,7 @@ function renderTopChrome(data) {
 
   const src = data.sources || {};
   $('data-source-footer').textContent =
-    `Market Value = 0% · FPL ${src.fpl?.playerCount || 0}人 · WhoScored ${src.whoscored?.roundWindow || '—'} · GW16+ 全额吃池与结界引擎`;
+    `Market Value = 0% · FPL ${src.fpl?.playerCount || 0}人 · WhoScored ${src.whoscored?.roundWindow || '—'} · GW17+ 人数加权分池 & 无上限引擎`;
 }
 
 function renderLeagueSwitcher(data) {
@@ -292,8 +301,9 @@ function renderLineupTab(data, bundle) {
   $('active-strat-desc').textContent = strat.description;
   $('submitted-count-badge').textContent = `${subComp.submittedCount || 0}/${subComp.totalFixtures || 0}`;
 
+  const isUncapped = Number(bundle.activeRound.event) >= 17;
   $('kpi-total-ev').textContent = `${strat.summary.totalEv.toFixed(1)}`;
-  $('kpi-base-xp').textContent = `自身期望合计 ${strat.summary.totalBaseXp.toFixed(1)} 分 · 单场封顶 20`;
+  $('kpi-base-xp').textContent = `自身期望合计 ${strat.summary.totalBaseXp.toFixed(1)} 分 · ${isUncapped ? 'GW17+ 无单场上限' : '单场封顶 20'}`;
   $('kpi-survival').textContent = `${strat.summary.avgSurvivalPct.toFixed(1)}%`;
   $('kpi-group-k').textContent = `基于 ${lgName} K=${bundle.group?.effectiveK || 12} 人预测矩阵`;
   $('kpi-pool-gain').textContent = `+${strat.summary.expectedCollisionGain.toFixed(1)}`;
@@ -342,6 +352,9 @@ function renderRecommendedPage(bundle) {
     });
   });
 
+  const evNum = Number(bundle.activeRound?.event || 17);
+  const poolLabel = evNum >= 17 ? '加权池' : evNum === 16 ? '全额池' : '撞车池';
+
   $('rec-cards-grid').innerHTML = slice
     .map(mp => {
       const p = mp.pick;
@@ -366,7 +379,7 @@ function renderRecommendedPage(bundle) {
             <div class="rec-metric is-ev"><small>综合 EV</small><b>${p.ev.toFixed(2)}</b></div>
             <div class="rec-metric is-surv"><small>独选存活</small><b>${p.survivalPct}%</b></div>
             <div class="rec-metric"><small>自身 E[X]</small><b>${p.expectedOwnPts.toFixed(1)}</b></div>
-            <div class="rec-metric"><small>全额池</small><b>+${p.expectedPoolShare.toFixed(1)}</b></div>
+            <div class="rec-metric"><small>${poolLabel}</small><b>+${p.expectedPoolShare.toFixed(1)}</b></div>
           </div>
           <div class="rec-foot">
             <span>备选：${escapeHtml(mp.backup?.name || '—')}</span>
@@ -440,11 +453,38 @@ function switchLineupSubtab(tab) {
 }
 
 /* ==================== 02 · FIXTURE RADAR + PLAYER 10-MATCH ACCORDION ==================== */
-function classifyOpponentStyleGroup(styleTag = '') {
-  const s = String(styleTag);
-  if (s.includes('高热')) return 'chalk';
-  if (s.includes('中温')) return 'mid';
-  return 'cold';
+function shortDisplayName(name = '') {
+  const s = String(name || '');
+  return s.includes('@') ? s.split('@')[0] : s;
+}
+
+function lookupPlayerNumberMeta(bundle, rawName = '', fallbackIdx = 0) {
+  const key = String(rawName || '').toLowerCase();
+  const st = (bundle?.standings || []).find(s => String(s.name).toLowerCase() === key);
+  const prof = (bundle?.opponents?.profiles || []).find(p => String(p.name).toLowerCase() === key);
+  const rank = st?.pos ?? prof?.standingRank ?? null;
+  const code =
+    st?.playerCode ||
+    prof?.playerCode ||
+    (rank != null ? `P${String(rank).padStart(2, '0')}` : `P${String(fallbackIdx + 1).padStart(2, '0')}`);
+  const points = st?.points ?? prof?.standingPoints ?? null;
+  return { code, rank, points, displayName: shortDisplayName(rawName) };
+}
+
+function matchesOpponentFilter(opp, prof, filterKey) {
+  if (!filterKey || filterKey === 'all') return true;
+  if (filterKey === 'cunning') {
+    const cg = prof?.cunningGroup || opp?.cunningGroup || 'adaptive';
+    return cg === 'cunning';
+  }
+  if (filterKey === 'strong_haul' || filterKey === 'weak_cold') {
+    const swg = prof?.strongWeakGroup || opp?.strongWeakGroup || 'balanced';
+    return swg === filterKey;
+  }
+  const s = String(opp?.styleTag || prof?.styleTag || '');
+  if (filterKey === 'chalk') return s.includes('高热');
+  if (filterKey === 'mid') return s.includes('中温');
+  return !s.includes('高热') && !s.includes('中温');
 }
 
 function buildOpponent10MatchMap(bundle) {
@@ -458,8 +498,14 @@ function buildOpponent10MatchMap(bundle) {
         rec = {
           memberId: o.memberId,
           name: o.name,
+          playerCode: o.playerCode || null,
+          standingRank: o.standingRank || null,
           styleTag: o.styleTag,
           posTag: o.posTag,
+          strongWeakTag: o.strongWeakTag || null,
+          strongWeakGroup: o.strongWeakGroup || null,
+          cunningTag: o.cunningTag || null,
+          cunningGroup: o.cunningGroup || null,
           sampleWeight: o.sampleWeight,
           matches: [],
         };
@@ -533,8 +579,10 @@ function renderForecastsTab(bundle) {
     .map(h => {
       const whoBtns = (h.top3TargetedBy || [])
         .map(raw => {
-          const cleanName = String(raw).split('(#')[0];
-          return `<button type="button" class="who-jump" data-open-opp-modal="${escapeHtml(cleanName)}" title="点击查看 ${escapeHtml(cleanName)} 的画像与历史选人">${escapeHtml(raw)}</button>`;
+          const [cleanName, rest] = String(raw).split('(#');
+          const pMeta = lookupPlayerNumberMeta(bundle, cleanName);
+          const chipLabel = `${pMeta.code}·${pMeta.displayName}${rest ? `(#${rest}` : ''}`;
+          return `<button type="button" class="who-jump" data-open-opp-modal="${escapeHtml(cleanName)}" title="点击查看 ${escapeHtml(pMeta.code)} ${escapeHtml(cleanName)} 的画像与历史选人">${escapeHtml(chipLabel)}</button>`;
         })
         .join('');
       const realCnt = Number(actCounts[String(h.playerId)] || 0);
@@ -589,7 +637,7 @@ function renderForecastsTab(bundle) {
               ${playerAvatarHtml(myPick, 'avatar avatar-sm')}
               <strong>${escapeHtml(myPick.name)} (${escapeHtml(myPick.teamAbbr)}/${escapeHtml(myPick.pos)})</strong>
             </div>
-            <small>${myPick.top3Mentions === 0 ? '✓ 0 位对手 Top-3 指向' : `⚠ ${myPick.top3Mentions} 位对手 Top-3 指向`}<br>独选存活 ${myPick.survivalPct}% · 全额池 +${myPick.expectedPoolShare.toFixed(1)} · EV ${myPick.ev.toFixed(2)}</small>
+            <small>${myPick.top3Mentions === 0 ? '✓ 0 位对手 Top-3 指向' : `⚠ ${myPick.top3Mentions} 位对手 Top-3 指向`}<br>独选存活 ${myPick.survivalPct}% · ${Number(bundle.activeRound?.event || 17) >= 17 ? '加权池' : '撞车池'} +${myPick.expectedPoolShare.toFixed(1)} · EV ${myPick.ev.toFixed(2)}</small>
           </div>`
         : ''
     }
@@ -603,10 +651,14 @@ function renderForecastsTab(bundle) {
   const opp10Map = buildOpponent10MatchMap(bundle);
   const profileByName = new Map((bundle.opponents?.profiles || []).map(p => [String(p.name).toLowerCase(), p]));
 
-  const allOpps = [...opp10Map.values()];
+  const allOpps = [...opp10Map.values()].sort((a, b) => {
+    const ma = lookupPlayerNumberMeta(bundle, a.name, 99);
+    const mb = lookupPlayerNumberMeta(bundle, b.name, 99);
+    return (ma.rank ?? 999) - (mb.rank ?? 999) || a.name.localeCompare(b.name);
+  });
   const filteredOpps = allOpps.filter(o => {
-    if (state.oppStyleFilter === 'all') return true;
-    return classifyOpponentStyleGroup(o.styleTag) === state.oppStyleFilter;
+    const prof = profileByName.get(String(o.name).toLowerCase());
+    return matchesOpponentFilter(o, prof, state.oppStyleFilter);
   });
 
   if (!state.openAccNames) {
@@ -637,10 +689,22 @@ function renderForecastsTab(bundle) {
             }
           }
 
+          const pMeta = lookupPlayerNumberMeta(bundle, opp.name, idx);
           const aliasBadge =
             prof?.aliases?.length ? `<span class="acc-alias">曾用名 ${escapeHtml(prof.aliases[0])}</span>` : '';
+          const swGroup = prof?.strongWeakGroup || opp.strongWeakGroup || 'balanced';
+          const swTag = prof?.strongWeakTag || opp.strongWeakTag || '强弱均衡派';
+          const swPillClass = swGroup === 'strong_haul' ? 'trait-pill is-strong-haul' : swGroup === 'weak_cold' ? 'trait-pill is-weak-cold' : 'trait-pill';
+          const cunGroup = prof?.cunningGroup || opp.cunningGroup || 'adaptive';
+          const cunTag = prof?.cunningTag || opp.cunningTag || null;
+          const cunPillHtml =
+            cunTag && cunGroup === 'cunning'
+              ? `<span class="trait-pill is-strong-haul">${escapeHtml(cunTag)}</span>`
+              : cunTag && cunGroup === 'steady'
+                ? `<span class="trait-pill is-weak-cold">${escapeHtml(cunTag)}</span>`
+                : '';
           const tag1 = prof?.posTag || opp.posTag || '位置均衡';
-          const tag2 = prof?.avgOwnershipPct != null ? `均持 ${prof.avgOwnershipPct}%` : '新进同组';
+          const tag2 = prof?.trendTag || (prof?.avgOwnershipPct != null ? `均持 ${prof.avgOwnershipPct}%` : '新进同组');
           const statusTag =
             revealedCount > 0
               ? `<span class="${hitTop3Count > 0 ? 'tag-safe' : 'tag-miss'}">Top-3 命中 ${hitTop3Count}/${revealedCount}</span>`
@@ -717,20 +781,27 @@ function renderForecastsTab(bundle) {
           return `
             <details class="player-acc" data-acc-name="${escapeHtml(opp.name)}" ${isOpen ? 'open' : ''}>
               <summary class="player-acc-head">
-                <span class="acc-idx">${String(idx + 1).padStart(2, '0')}</span>
+                <div class="acc-idx-box" title="固定玩家编号 ${escapeHtml(pMeta.code)}${pMeta.rank ? ` · 总榜第 ${pMeta.rank} 名` : ''}">
+                  <span class="acc-idx">${escapeHtml(pMeta.code)}</span>
+                  <small class="acc-rank-sub">${pMeta.rank ? `榜#${pMeta.rank}` : '新进'}</small>
+                </div>
                 <div class="acc-ident">
                   <div class="acc-name-row">
-                    <span class="acc-name">${escapeHtml(opp.name)}</span>
+                    <span class="acc-name" title="${escapeHtml(opp.name)}">${escapeHtml(pMeta.displayName)}</span>
+                    ${pMeta.points != null ? `<span class="acc-pts">${pMeta.points.toFixed(1)}分</span>` : ''}
                     ${aliasBadge}
                   </div>
                   <span class="acc-style">${escapeHtml(opp.styleTag || '社区双峰先验')}</span>
                 </div>
                 <div class="acc-tags">
+                  ${cunPillHtml}
+                  <span class="${swPillClass}">${escapeHtml(swTag)}</span>
                   <span class="trait-pill">${escapeHtml(tag1)}</span>
                   <span class="trait-pill">${escapeHtml(tag2)}</span>
                   ${statusTag}
                 </div>
                 <div class="acc-right-meta">
+                  <button type="button" class="btn btn-ghost btn-sm" data-share-opp="${escapeHtml(opp.name)}" title="生成 5 列大字号预测与实际答案分享图">分享卡片</button>
                   <button type="button" class="btn btn-outline btn-sm" data-open-profile="${escapeHtml(opp.name)}">画像与历史 →</button>
                 </div>
                 <span class="acc-chevron" title="均覆盖 ${avgCov.toFixed(1)}%">▾</span>
@@ -759,6 +830,111 @@ function renderForecastsTab(bundle) {
       openOpponentProfileModal(btn.dataset.openProfile);
     });
   });
+
+  $('opp-accordion-list').querySelectorAll('[data-share-opp]').forEach(btn => {
+    btn.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openPlayerShareModal(btn.dataset.shareOpp);
+    });
+  });
+}
+
+async function openPlayerShareModal(oppName) {
+  const bundle = getActiveBundle();
+  if (!bundle) return;
+  const key = String(oppName).toLowerCase();
+  const opp = buildOpponent10MatchMap(bundle).get(key);
+  if (!opp) {
+    showToast('未找到该玩家的本轮预测数据');
+    return;
+  }
+  const prof = (bundle.opponents?.profiles || []).find(p => String(p.name).toLowerCase() === key);
+  const pMeta = lookupPlayerNumberMeta(bundle, opp.name);
+  const lgName = bundle.group?.name || '联赛';
+  const evNum = bundle.activeRound?.event || 17;
+
+  try {
+    const canvas = renderPlayerShareCanvas({
+      opp,
+      prof,
+      pMeta,
+      leagueName: lgName,
+      eventGw: evNum,
+    });
+    const blob = await canvasToPngBlob(canvas);
+    if (state.shareCurrent?.url) URL.revokeObjectURL(state.shareCurrent.url);
+    const url = URL.createObjectURL(blob);
+    const filename = sanitizeFilename(`GW${evNum}_${lgName}_${pMeta.code}_${pMeta.displayName}.png`);
+    state.shareCurrent = { blob, url, filename, oppName: opp.name };
+
+    $('share-card-eyebrow').textContent = `GW${evNum} · ${lgName} · 5列大字号高清分享卡`;
+    $('share-card-title').textContent = `${pMeta.code} · ${pMeta.displayName}（预测 vs 实际答案）`;
+    $('share-card-preview').src = url;
+    $('share-card-dialog').showModal();
+  } catch (err) {
+    showToast(`生成分享图失败：${err.message}`, 4000);
+  }
+}
+
+async function packAllPlayerShareCards() {
+  const bundle = getActiveBundle();
+  if (!bundle) return;
+  const opp10Map = buildOpponent10MatchMap(bundle);
+  const profileByName = new Map((bundle.opponents?.profiles || []).map(p => [String(p.name).toLowerCase(), p]));
+  const allOpps = [...opp10Map.values()].sort((a, b) => {
+    const ma = lookupPlayerNumberMeta(bundle, a.name, 99);
+    const mb = lookupPlayerNumberMeta(bundle, b.name, 99);
+    return (ma.rank ?? 999) - (mb.rank ?? 999) || a.name.localeCompare(b.name);
+  });
+  const targetOpps = allOpps.filter(o =>
+    matchesOpponentFilter(o, profileByName.get(String(o.name).toLowerCase()), state.oppStyleFilter)
+  );
+  if (!targetOpps.length) {
+    showToast('当前列表没有可打包的玩家');
+    return;
+  }
+
+  const lgName = bundle.group?.name || '联赛';
+  const evNum = bundle.activeRound?.event || 17;
+  const packBtn = $('pack-all-shares');
+  const origText = packBtn ? packBtn.textContent : '';
+  if (packBtn) {
+    packBtn.disabled = true;
+    packBtn.textContent = `打包中 (0/${targetOpps.length})…`;
+  }
+
+  try {
+    const files = [];
+    for (let i = 0; i < targetOpps.length; i++) {
+      const opp = targetOpps[i];
+      const prof = profileByName.get(String(opp.name).toLowerCase());
+      const pMeta = lookupPlayerNumberMeta(bundle, opp.name, i);
+      const canvas = renderPlayerShareCanvas({
+        opp,
+        prof,
+        pMeta,
+        leagueName: lgName,
+        eventGw: evNum,
+      });
+      const blob = await canvasToPngBlob(canvas);
+      const buf = new Uint8Array(await blob.arrayBuffer());
+      const fname = sanitizeFilename(`GW${evNum}_${lgName}_${pMeta.code}_${pMeta.displayName}.png`);
+      files.push({ name: fname, data: buf });
+      if (packBtn) packBtn.textContent = `打包中 (${i + 1}/${targetOpps.length})…`;
+    }
+    const zipBlob = createZipBlob(files);
+    const zipName = sanitizeFilename(`GW${evNum}_${lgName}_玩家预测分享包_${files.length}人.zip`);
+    triggerBlobDownload(zipBlob, zipName);
+    showToast(`✓ 已打包下载 ${files.length} 位玩家的 5 列高清分享卡（${zipName}）`, 4200);
+  } catch (err) {
+    showToast(`一键打包失败：${err.message}`, 4000);
+  } finally {
+    if (packBtn) {
+      packBtn.disabled = false;
+      packBtn.textContent = origText;
+    }
+  }
 }
 
 function openOpponentProfileModal(oppName) {
@@ -768,12 +944,14 @@ function openOpponentProfileModal(oppName) {
   const prof = (bundle.opponents?.profiles || []).find(p => String(p.name).toLowerCase() === key);
   const opp10 = buildOpponent10MatchMap(bundle).get(key);
 
-  $('opp-profile-eyebrow').textContent = `${bundle.group?.name || ''} · OPPONENT SCOUTING DOSSIER`;
-  $('opp-profile-title').textContent = `${prof?.name || oppName}${prof?.aliases?.length ? `（曾用名 ${prof.aliases.join(' / ')}）` : ''}`;
+  const pMeta = lookupPlayerNumberMeta(bundle, prof?.name || oppName);
+  $('opp-profile-eyebrow').textContent = `${bundle.group?.name || ''} · ${pMeta.code}${pMeta.rank ? ` (总榜 #${pMeta.rank})` : ''} · OPPONENT SCOUTING DOSSIER`;
+  $('opp-profile-title').textContent = `${pMeta.code} · ${prof?.name || oppName}${prof?.aliases?.length ? `（曾用名 ${prof.aliases.join(' / ')}）` : ''}`;
 
-  // 1. 4-Column Scouting Profile Analysis
+  // 1. 5-Column Scouting Profile Analysis (including new Strong-vs-Weak Matchup Mentality!)
   const pos = prof?.posBreakdown || { MID: 49, DEF: 26, FWD: 17, GKP: 8 };
-  const zs = prof?.zoneShares || { ultraCold: 0.44, low: 0.21, mid: 0.21, chalk: 0.14 };
+  const zs = prof?.zoneShares || { ultraCold: 0.37, low: 0.22, mid: 0.27, chalk: 0.14 };
+  const sws = prof?.strongWeakStats || { asymCount: 0, strongSidePct: 68, weakSidePct: 32, strongHaulCount: 0, weakColdCount: 0 };
   const zPct = {
     cold: Math.round((zs.ultraCold || 0) * 100),
     low: Math.round((zs.low || 0) * 100),
@@ -784,7 +962,17 @@ function openOpponentProfileModal(oppName) {
   const scoutingHtml = `
     <div class="scouting-strip" style="padding-bottom:0;border-bottom:0">
       <div class="scout-col">
-        <span class="scout-title">位置偏好 · POSITION</span>
+        <span class="scout-title">强弱心态 · MATCHUP</span>
+        <div class="scout-main">${escapeHtml(prof?.strongWeakTag || '强弱均衡派')}</div>
+        <div class="seg-bar">
+          <div class="seg-1" style="width:${sws.strongSidePct || 68}%" title="选强队 ${sws.strongSidePct || 68}%"></div>
+          <div class="seg-2" style="width:${sws.weakSidePct || 32}%" title="选弱旅 ${sws.weakSidePct || 32}%"></div>
+        </div>
+        <div class="scout-sub">强队 ${sws.strongSidePct ?? 68}% (暴分位 ${sws.strongHaulCount ?? 0}次) · 弱旅 ${sws.weakSidePct ?? 32}% (博冷 ${sws.weakColdCount ?? 0}次)</div>
+      </div>
+
+      <div class="scout-col">
+        <span class="scout-title">位置偏好(降权0.5) · POS</span>
         <div class="scout-main">${escapeHtml(prof?.posTag || '待采集')}</div>
         <div class="seg-bar">
           <div class="seg-1" style="width:${pos.MID || 0}%" title="MID ${pos.MID || 0}%"></div>
@@ -792,7 +980,7 @@ function openOpponentProfileModal(oppName) {
           <div class="seg-3" style="width:${pos.FWD || 0}%" title="FWD ${pos.FWD || 0}%"></div>
           <div class="seg-4" style="width:${pos.GKP || 0}%" title="GKP ${pos.GKP || 0}%"></div>
         </div>
-        <div class="scout-sub">中 ${pos.MID || 0}% · 卫 ${pos.DEF || 0}% · 锋 ${pos.FWD || 0}% · 门 ${pos.GKP || 0}%</div>
+        <div class="scout-sub">中 ${pos.MID || 0}% · 卫 ${pos.DEF || 0}% · 锋 ${pos.FWD || 0}% · 门 ${pos.GKP || 0}%（冷门自然归中场）</div>
       </div>
 
       <div class="scout-col">
@@ -808,11 +996,12 @@ function openOpponentProfileModal(oppName) {
       </div>
 
       <div class="scout-col">
-        <span class="scout-title">状态与习惯 · HABITS</span>
-        <div class="scout-main">${escapeHtml(prof?.pastScoreTag || '历史得分中性')}</div>
+        <span class="scout-title">狡诈度与习惯 · CUNNING</span>
+        <div class="scout-main">${escapeHtml(prof?.cunningTag || prof?.pastScoreTag || '常规微调派')}</div>
         <div class="scout-sub">
+          ${prof?.trendTag ? `<b>${escapeHtml(prof.trendTag)}</b> · ${escapeHtml(prof?.pastScoreTag || '')}<br>` : ''}
           ${escapeHtml(prof?.timingTag || '交卷顺位待采集')}<br>
-          ${prof?.dualLeagueTag ? `${escapeHtml(prof.dualLeagueTag)} · ` : ''}历史撞车率 ${prof?.collisionRatePct ?? 0}%（样本 ${prof?.picksCount ?? 0} 场）
+          ${prof?.dualLeagueTag ? `${escapeHtml(prof.dualLeagueTag)} · ` : ''}撞车率 ${prof?.collisionRatePct ?? 0}%${prof?.barrierHits ? ` · 破结界 ${prof.barrierHits}次` : ''}（样本 ${prof?.picksCount ?? 0} 场）
         </div>
       </div>
 
@@ -1049,32 +1238,33 @@ function renderReviewTab(bundle) {
     const latestAudited = [...(fa.rounds || [])].reverse().find(r => r.audit?.byOpponent?.length);
 
     const oppRows = (latestAudited?.audit?.byOpponent || [])
-      .map(
-        (o, idx) => `
+      .map((o, idx) => {
+        const pMeta = lookupPlayerNumberMeta(bundle, o.name, idx);
+        return `
         <tr data-audit-opp-idx="${idx}">
-          <td><b>${escapeHtml(o.name)}</b> <small class="muted" style="margin-left:6px">${escapeHtml(o.styleTag || '')}</small></td>
+          <td><span class="pcode-chip">${escapeHtml(pMeta.code)}</span><b>${escapeHtml(pMeta.displayName)}</b> <small class="muted" style="margin-left:6px">${escapeHtml(o.styleTag || '')}</small></td>
           <td><b style="color:var(--accent)">${o.top3Hits}/${o.evaluated} (${o.top3HitRatePct}%)</b> <small class="muted">· Top-1 ${o.top1Hits}</small></td>
           <td>位置 ${o.posHitRatePct}% · 区间 ${o.zoneHitRatePct}%</td>
-          <td class="muted">${o.avgBrier}</td>
+          <td class="muted">NLL ${o.avgNll} · Brier ${o.avgBrier}</td>
           <td style="text-align:right"><button type="button" class="btn btn-ghost btn-sm" data-audit-opp-idx="${idx}">10场明细 →</button></td>
         </tr>
-      `
-      )
+      `;
+      })
       .join('');
 
     auditBox.innerHTML = `
       <div class="block-head">
         <div>
           <p class="eyebrow">OPPONENT TOP-3 FORECAST AUDIT · ${escapeHtml(latestAudited?.roundId || '')}</p>
-          <h2>对手 Top-3 预测命中率复盘</h2>
+          <h2>对手 Top-3 预测命中率与模型 Loss 复盘</h2>
         </div>
-        <span class="forecast-meta-pill">已复盘 ${c.evaluated} 条选人 · τ=${cal.temperature ?? 1}</span>
+        <span class="forecast-meta-pill">已复盘 ${c.evaluated} 条选人 · 位置指数=${cal.posExp ?? 0.5} · τ=${cal.temperature ?? 0.94}</span>
       </div>
       <div class="audit-kpi-grid">
         <div class="audit-kpi-cell"><span class="eyebrow">TOP-1 HIT</span><strong>${c.top1HitRatePct}%</strong><small>精确命中第 1 预测</small></div>
         <div class="audit-kpi-cell"><span class="eyebrow">TOP-3 HIT</span><strong style="color:var(--accent)">${c.top3HitRatePct}%</strong><small>预测覆盖 ${c.expectedTop3CoveragePct}%（偏差 ${gapStr}）</small></div>
         <div class="audit-kpi-cell"><span class="eyebrow">HOTSPOT RECALL</span><strong>${c.collisionRecallPct}%</strong><small>Top-5 命中 ${c.top5HitRatePct}%</small></div>
-        <div class="audit-kpi-cell"><span class="eyebrow">BRIER / NLL</span><strong>${c.avgBrier}</strong><small>NLL ${c.avgNll} · 替补权重 ${cal.subBoost ?? 0.55}</small></div>
+        <div class="audit-kpi-cell"><span class="eyebrow">LOG-LOSS (NLL) / BRIER</span><strong>${c.avgNll}</strong><small>Brier ${c.avgBrier} · 强弱心态+位置降权 v4.1</small></div>
       </div>
       ${
         cal.iterationNotes?.length
@@ -1084,7 +1274,7 @@ function renderReviewTab(bundle) {
       <div class="table-wrap">
         <table class="swiss-table">
           <thead>
-            <tr><th>对手</th><th>Top-3 命中</th><th>位置 / 热度准度</th><th>Brier</th><th></th></tr>
+            <tr><th>编号 · 对手</th><th>Top-3 命中</th><th>位置 / 热度准度</th><th>Loss (NLL / Brier)</th><th></th></tr>
           </thead>
           <tbody>${oppRows}</tbody>
         </table>
@@ -1098,6 +1288,72 @@ function renderReviewTab(bundle) {
         if (o) openAuditOpponentModal(o, latestAudited.roundId);
       });
     });
+  }
+
+  // Block A2: Multi-Model Experiment Branches Directional Observation & Backfill
+  const bt = bundle.branchTracker;
+  const btBox = $('branch-tracker-panel');
+  if (btBox) {
+    if (!bt?.leaderboard?.length || !bt.roundsTracked) {
+      btBox.innerHTML = `
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">MODEL BRANCH DIRECTIONAL OBSERVATION</p>
+            <h2>模型实验分支定向观察与回填</h2>
+          </div>
+        </div>
+        <p class="muted" style="margin:0">待历史回填完成后自动呈现 4 大模型分支的样本外 Loss 与实战得分对比。</p>
+      `;
+    } else {
+      const btRows = bt.leaderboard
+        .map(br => {
+          const isBestNll = br.id === bt.bestByNllId;
+          const isBestPts = br.id === bt.bestByPointsId;
+          const perRoundStr = (br.perRound || [])
+            .map(pr => `GW${pr.event}: ${pr.simPoints != null ? `${pr.simPoints.toFixed(1)}分(#${pr.simRank})` : '待结'}`)
+            .join(' · ');
+          return `
+            <tr>
+              <td>
+                <span class="pcode-chip">${escapeHtml(br.code)}</span>
+                <b>${escapeHtml(br.name)}</b>
+                ${br.isLive ? '<span class="tag-safe" style="margin-left:6px">上线中</span>' : ''}
+                ${isBestNll ? '<span class="tag-warn" style="margin-left:4px">Loss最优</span>' : ''}
+                ${isBestPts ? '<span class="tag-safe" style="margin-left:4px">实战最高</span>' : ''}
+                <div class="muted" style="font-size:0.74rem;margin-top:3px">${escapeHtml(br.gitBranch)} · ${escapeHtml(br.summary)}</div>
+              </td>
+              <td><b>${br.avgNll ?? '—'}</b><br><small class="muted">Brier ${br.avgBrier ?? '—'}</small></td>
+              <td><b>${br.top3HitRatePct ?? '—'}%</b><br><small class="muted">Top-5 ${br.top5HitRatePct ?? '—'}% · 撞召回 ${br.collisionRecallPct ?? '—'}%</small></td>
+              <td><b style="color:var(--accent)">${br.simPointsTotal != null ? `${br.simPointsTotal.toFixed(1)} 分` : '—'}</b><br><small class="muted">${br.uniqueRatePct != null ? `独选 ${br.uniqueRatePct}% · 均排 #${br.avgRank}` : ''}</small></td>
+              <td class="muted" style="font-size:0.78rem">${escapeHtml(perRoundStr || '—')}</td>
+            </tr>
+          `;
+        })
+        .join('');
+      btBox.innerHTML = `
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">MODEL BRANCH DIRECTIONAL OBSERVATION · ${bt.roundsTracked} ROUNDS BACKFILLED</p>
+            <h2>4 大模型分支定向观察与历史回填对比</h2>
+          </div>
+          <span class="forecast-meta-pill">严格样本外 (GW16+) · 逐轮自动追踪</span>
+        </div>
+        <div class="table-wrap">
+          <table class="swiss-table">
+            <thead>
+              <tr>
+                <th>实验分支 · Git Branch</th>
+                <th>预测 Loss (NLL)</th>
+                <th>Top-3 / 撞车召回</th>
+                <th>主推实战回填分</th>
+                <th>逐轮实战走势</th>
+              </tr>
+            </thead>
+            <tbody>${btRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
   }
 
   // Block B Left: What-If 5-Strategy Table
@@ -1150,7 +1406,7 @@ function renderReviewTab(bundle) {
         .map(
           s => `
           <div class="standing-row ${s.isSelf ? 'is-me' : ''}">
-            <span>#${s.pos} &nbsp; ${escapeHtml(s.name)}</span>
+            <span><span class="pcode-chip">${escapeHtml(s.playerCode || `P${String(s.pos).padStart(2, '0')}`)}</span>#${s.pos} &nbsp; ${escapeHtml(shortDisplayName(s.name))}${s.isSelf ? ' (我)' : ''}</span>
             <b>${s.points.toFixed(1)} 分</b>
           </div>
         `
@@ -1509,6 +1765,28 @@ function bindEvents() {
   $('close-detail').addEventListener('click', () => $('detail-dialog').close());
   $('close-audit-opp').addEventListener('click', () => $('audit-opp-dialog').close());
   $('close-opp-profile').addEventListener('click', () => $('opp-profile-dialog').close());
+  $('close-share-card').addEventListener('click', () => $('share-card-dialog').close());
+
+  $('pack-all-shares').addEventListener('click', packAllPlayerShareCards);
+  $('share-pack-all-from-modal').addEventListener('click', packAllPlayerShareCards);
+  $('share-download-png').addEventListener('click', () => {
+    if (!state.shareCurrent?.blob) return;
+    triggerBlobDownload(state.shareCurrent.blob, state.shareCurrent.filename);
+    showToast(`已下载 ${state.shareCurrent.filename}`);
+  });
+  $('share-copy-img').addEventListener('click', async () => {
+    if (!state.shareCurrent?.blob) return;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': state.shareCurrent.blob })]);
+        showToast('✓ 已复制高清分享图到剪贴板，可直接粘贴发送！');
+      } else {
+        throw new Error('当前浏览器不支持直接复制图片，请点击下载 PNG');
+      }
+    } catch (err) {
+      showToast(err.message || '复制失败，请直接点击下载高清 PNG', 3500);
+    }
+  });
 
   $('opp-style-filters').querySelectorAll('[data-style-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1521,8 +1799,9 @@ function bindEvents() {
   $('toggle-all-accordions').addEventListener('click', () => {
     const bundle = getActiveBundle();
     if (!bundle) return;
-    const allOpps = [...buildOpponent10MatchMap(bundle).values()].filter(
-      o => state.oppStyleFilter === 'all' || classifyOpponentStyleGroup(o.styleTag) === state.oppStyleFilter
+    const profileByName = new Map((bundle.opponents?.profiles || []).map(p => [String(p.name).toLowerCase(), p]));
+    const allOpps = [...buildOpponent10MatchMap(bundle).values()].filter(o =>
+      matchesOpponentFilter(o, profileByName.get(String(o.name).toLowerCase()), state.oppStyleFilter)
     );
     const allOpen = allOpps.length > 0 && allOpps.every(o => state.openAccNames?.has(o.name));
     state.openAccNames = allOpen ? new Set() : new Set(allOpps.map(o => o.name));

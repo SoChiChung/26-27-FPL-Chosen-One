@@ -193,6 +193,79 @@ test('GW16+ barrier rule: >=10 split, full-pool capped at 10/player, 20-pt cap &
   assert.equal(out4.collide_two.totalPoints, 6.0);
 });
 
+test('GW17+ official scoring demo vector: collider-weighted pool (c_j * X_j / nUnique), NO 20-pt cap, >=10 barrier, >=15 foil', () => {
+  // Exact built-in demo vector `_i` from Chosen 1 matchday-W0ZcVghL.js (`2026-17`):
+  // 3x Haaland (11 pts), 2x Saka (9 pts), 1x Cherki (1 pt), 1x Nunes (1 pt sub -> 1.5), 1x Rice (14 pts), 1x Gabriel (0 pt), 1x Foden (3 pts)
+  // Pool = (3 * 11 + 2 * 9) / 5 uniques = 51 / 5 = +10.2 pts per unique picker!
+  const gw17DemoRound = {
+    id: '2026-17',
+    event: 17,
+    snapshot: {
+      teams: [
+        { id: 1, name: 'Arsenal', short: 'ARS' },
+        { id: 2, name: 'Man City', short: 'MCI' },
+      ],
+      players: [
+        { id: 223094, name: 'Haaland', team: 2, position: 4 },
+        { id: 223340, name: 'Saka', team: 1, position: 3 },
+        { id: 466052, name: 'Cherki', team: 2, position: 3 },
+        { id: 465351, name: 'Nunes', team: 2, position: 3 },
+        { id: 204480, name: 'Rice', team: 1, position: 3 },
+        { id: 226597, name: 'Gabriel', team: 1, position: 2 },
+        { id: 209244, name: 'Foden', team: 2, position: 3 },
+      ],
+      fixtures: [{ id: 1, teams: [1, 2] }],
+    },
+    results: {
+      matches: [
+        {
+          fixture: 1,
+          scored: true,
+          void: false,
+          entries: [
+            { name: 'p1', player: 223094, choice: { count: 3, points: 44, boosted: false } }, // Haaland 11 * 4 = 44
+            { name: 'p2', player: 223094, choice: { count: 3, points: 44, boosted: false } },
+            { name: 'p3', player: 223094, choice: { count: 3, points: 44, boosted: false } },
+            { name: 'p4', player: 223340, choice: { count: 2, points: 36, boosted: false } }, // Saka 9 * 4 = 36
+            { name: 'p5', player: 223340, choice: { count: 2, points: 36, boosted: false } },
+            { name: 'p6', player: 466052, choice: { count: 1, points: 4, boosted: false } },  // Cherki 1
+            { name: 'p7', player: 465351, choice: { count: 1, points: 6, boosted: true } },   // Nunes 1 * 1.5 = 1.5 (q=6)
+            { name: 'p8', player: 226597, choice: { count: 1, points: 0, boosted: false } },  // Gabriel 0
+            { name: 'p9', player: 209244, choice: { count: 1, points: 12, boosted: false } }, // Foden 3
+            { name: 'me', player: 204480, choice: { count: 1, points: 56, boosted: false } }, // Rice 14
+          ],
+        },
+      ],
+    },
+  };
+
+  const out = simulateWhatIfOnSettledRound({
+    round: gw17DemoRound,
+    strategyPicksById: {
+      pick_rice_uncapped: { 1: 204480 }, // 14 + (3*11 + 2*9)/5 = 14 + 10.2 = 24.2 (NO 20-pt cap, foil >= 15!)
+      pick_gabriel_zero: { 1: 226597 },  // Wait: if `me` also picks Gabriel -> 2x Gabriel (0), 4 uniques -> 51/4 = 12.75, Gabriel collider gets 0
+    },
+    fplLiveElements: {},
+    myAccountName: 'me',
+  });
+
+  // Rice unique: 9 opponents (3 Haaland + 2 Saka + 4 uniques) + me (Rice unique) => 5 uniques, pool = 51/5 = 10.2, total = 24.2!
+  assert.equal(out.pick_rice_uncapped.totalPoints, 24.2);
+  assert.equal(out.pick_rice_uncapped.matchBreakdowns[0].poolBonusPts, 10.2);
+  assert.equal(out.pick_rice_uncapped.matchBreakdowns[0].flashCard, true);
+
+  // Verify 15-pt foil threshold in GW17 (15.2 >= 15 -> flashCard true, whereas in GW16 threshold was 20)
+  const fplLive5 = { '999': { stats: { total_points: 5, minutes: 90, starts: 1 } } }; // 5 + 10.2 = 15.2 >= 15 -> foil!
+  const outFoil15 = simulateWhatIfOnSettledRound({
+    round: gw17DemoRound,
+    strategyPicksById: { pick_five: { 1: 999 } },
+    fplLiveElements: fplLive5,
+    myAccountName: 'me',
+  });
+  assert.equal(outFoil15.pick_five.totalPoints, 15.2);
+  assert.equal(outFoil15.pick_five.matchBreakdowns[0].flashCard, true);
+});
+
 test('Opponent Top-3 probabilistic forecast drives exact survival math and post-round hit-rate audit', () => {
   const candidates = [
     { id: 1, name: 'StarMid', teamAbbr: 'ARS', pos: 'MID', ownership: 35.0, form: 6.5, ppg: 6.0, minutes: 1200, fdrAdv: 1, availability: { health: 1, startProb: 0.95, subProb: 0.03 }, experts90: { fpl: 6.2 } },
@@ -390,4 +463,142 @@ test('HTTP server serves frontend HTML with sync button and /api/strategy-profil
     await new Promise(resolve => srv.close(resolve));
   }
 });
+
+test('v4.1 Strong-vs-Weak mentality, damped position weight & cold-MID drift shape opponent forecasts', () => {
+  const mkCand = (id, name, teamAbbr, pos, ownership, teamSupremacy, fplXp = 4.5, form = 4.0) => ({
+    id,
+    code: id,
+    name,
+    teamAbbr,
+    pos,
+    ownership,
+    form,
+    ppg: form,
+    minutes: 900,
+    fdrAdv: teamSupremacy > 0 ? 2 : -2,
+    teamSupremacy,
+    availability: { health: 1.0, startProb: 0.90, subProb: 0.05 },
+    experts90: { fpl: fplXp, elevenify: fplXp, odds: fplXp, whoscored: fplXp },
+  });
+
+  const cands = [
+    mkCand(1, 'FavHauler', 'MCI', 'FWD', 22.0, 1.15, 6.2, 5.8),
+    mkCand(2, 'FavMid', 'MCI', 'MID', 7.5, 1.15, 5.1, 4.8),
+    mkCand(3, 'DogColdMid', 'HUL', 'MID', 0.4, -1.15, 3.3, 3.2),
+    mkCand(4, 'DogColdDef', 'HUL', 'DEF', 0.4, -1.15, 3.3, 3.2),
+  ];
+
+  const opps = [
+    {
+      memberId: 'm1',
+      name: 'StrongHaulPlayer',
+      playerCode: 'P01',
+      standingRank: 1,
+      isInActiveLeague: true,
+      hasSamples: true,
+      picksCount: 20,
+      styleTag: '中温实力派',
+      strongWeakTag: '强队暴分派',
+      strongWeakGroup: 'strong_haul',
+      strongWeakStats: { strongWeakTilt: 0.85 },
+      zoneShares: { ultraCold: 0.25, low: 0.20, mid: 0.35, chalk: 0.20 },
+      posBreakdownPct: { GKP: 0, DEF: 10, MID: 60, FWD: 30 },
+    },
+    {
+      memberId: 'm2',
+      name: 'WeakColdPlayer',
+      playerCode: 'P02',
+      standingRank: 2,
+      isInActiveLeague: true,
+      hasSamples: true,
+      picksCount: 20,
+      styleTag: '极寒滑底派',
+      strongWeakTag: '弱队博冷派',
+      strongWeakGroup: 'weak_cold',
+      strongWeakStats: { strongWeakTilt: -0.85 },
+      zoneShares: { ultraCold: 0.55, low: 0.25, mid: 0.15, chalk: 0.05 },
+      posBreakdownPct: { GKP: 5, DEF: 45, MID: 45, FWD: 5 },
+    },
+  ];
+
+  const res = forecastOpponentsForFixture(cands, opps, 2);
+  const f1 = res.opponentForecasts.find(o => o.name === 'StrongHaulPlayer');
+  const f2 = res.opponentForecasts.find(o => o.name === 'WeakColdPlayer');
+
+  assert.equal(f1.playerCode, 'P01');
+  assert.equal(f2.playerCode, 'P02');
+  // StrongHaulPlayer assigns much higher probability to FavHauler + FavMid than WeakColdPlayer
+  const p1Strong = (f1.probByPid[1] || 0) + (f1.probByPid[2] || 0);
+  const p2Strong = (f2.probByPid[1] || 0) + (f2.probByPid[2] || 0);
+  assert.ok(p1Strong > p2Strong + 0.15, `expected strong-haul player (${p1Strong}) > weak-cold player (${p2Strong})`);
+
+  // Cold-MID natural drift: with equal 45% DEF / 45% MID history on WeakColdPlayer, <1% MID still edges <1% DEF
+  assert.ok((f2.probByPid[3] || 0) > (f2.probByPid[4] || 0));
+});
+
+test('v4.2 subtle last-GW standout visual nudge, 0-min DNP filter & cunning post-collision pivot work as expected', () => {
+  const mk = (id, name, own, lastGwPts, lastGwMins) => ({
+    id,
+    code: id,
+    name,
+    teamAbbr: 'TOT',
+    pos: 'MID',
+    ownership: own,
+    form: 3.5,
+    ppg: 3.5,
+    lastGwPts,
+    lastGwMins,
+    minutes: 800,
+    fdrAdv: 0.5,
+    teamSupremacy: 0.3,
+    availability: { health: 1.0, startProb: 0.72, subProb: 0.10 },
+    experts90: { fpl: 4.0, elevenify: 4.0, odds: 4.0, whoscored: 4.0 },
+  });
+
+  // Twin 2.0% midfielders: one scored 11 pts last GW (90 mins), one scored 2 pts (90 mins), plus one 0-min DNP last GW
+  const cands = [
+    mk(11, 'LastGwHauler', 2.0, 11, 90),
+    mk(12, 'LastGwQuiet', 2.0, 2, 90),
+    mk(13, 'LastGwBenched', 2.0, 0, 0),
+    mk(14, 'ChalkStar', 25.0, 3, 90),
+  ];
+
+  const opps = [
+    {
+      memberId: 'c1',
+      name: 'CunningBurnedChalk',
+      isInActiveLeague: true,
+      hasSamples: true,
+      picksCount: 20,
+      cunningGroup: 'cunning',
+      cunningStats: { cunningScore: 0.82, lastCollRate: 0.60, lastMeanOwn: 18.0 },
+      zoneShares: { ultraCold: 0.05, low: 0.15, mid: 0.25, chalk: 0.55 },
+      posBreakdownPct: { GKP: 0, DEF: 20, MID: 60, FWD: 20 },
+    },
+    {
+      memberId: 's1',
+      name: 'SteadyHonestChalk',
+      isInActiveLeague: true,
+      hasSamples: true,
+      picksCount: 20,
+      cunningGroup: 'steady',
+      cunningStats: { cunningScore: 0.15, lastCollRate: 0.20, lastMeanOwn: 18.0 },
+      zoneShares: { ultraCold: 0.05, low: 0.15, mid: 0.25, chalk: 0.55 },
+      posBreakdownPct: { GKP: 0, DEF: 20, MID: 60, FWD: 20 },
+    },
+  ];
+
+  const res = forecastOpponentsForFixture(cands, opps, 2);
+  const fCun = res.opponentForecasts.find(o => o.name === 'CunningBurnedChalk');
+  const fStd = res.opponentForecasts.find(o => o.name === 'SteadyHonestChalk');
+
+  // 1) Last-GW 11-pt standout subtly edges twin 2-pt starter, and 90-min starter beats 0-min last-GW benched player
+  assert.ok(fCun.probByPid[11] > fCun.probByPid[12], 'last-GW 11pt standout gets visual salience lift');
+  assert.ok(fCun.probByPid[12] > fCun.probByPid[13], 'last-GW 90m player beats last-GW 0m DNP player');
+
+  // 2) Cunning player who collided 60% on chalk last GW pivots MORE probability away from ChalkStar into low-zone than steady chalk player
+  assert.ok(fCun.probByPid[14] < fStd.probByPid[14], 'cunning burned chalk player dodges chalk star');
+});
+
+
 

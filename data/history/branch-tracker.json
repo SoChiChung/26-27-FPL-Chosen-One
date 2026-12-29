@@ -1,0 +1,1057 @@
+{
+  "rounds": {
+    "2026-15:L1": {
+      "key": "2026-15:L1",
+      "roundId": "2026-15",
+      "leagueId": 1,
+      "leagueName": "南极组",
+      "isBrawl": false,
+      "event": 15,
+      "mode": "out_of_sample_backfill",
+      "lockedAt": "2026-12-29T06:24:23.654Z",
+      "settled": true,
+      "roundFinal": true,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "141": 4,
+            "142": 504,
+            "143": 53,
+            "144": 647,
+            "145": 95,
+            "146": 572,
+            "147": 459,
+            "148": 368,
+            "149": 411,
+            "150": 533
+          },
+          "expectedEv": 40.87
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "141": 4,
+            "142": 504,
+            "143": 53,
+            "144": 647,
+            "145": 95,
+            "146": 572,
+            "147": 459,
+            "148": 368,
+            "149": 391,
+            "150": 533
+          },
+          "expectedEv": 40.39
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "141": 31,
+            "142": 127,
+            "143": 53,
+            "144": 647,
+            "145": 95,
+            "146": 277,
+            "147": 459,
+            "148": 368,
+            "149": 391,
+            "150": 533
+          },
+          "expectedEv": 40.33
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "141": 31,
+            "142": 127,
+            "143": 53,
+            "144": 647,
+            "145": 95,
+            "146": 277,
+            "147": 459,
+            "148": 368,
+            "149": 391,
+            "150": 533
+          },
+          "expectedEv": 40.32
+        }
+      },
+      "metrics": {
+        "v3_2_baseline": {
+          "evaluated": 70,
+          "avgNll": 3.593,
+          "avgBrier": 0.974,
+          "top1HitRatePct": 4.3,
+          "top3HitRatePct": 15.7,
+          "top5HitRatePct": 24.3,
+          "collisionRecallPct": 10,
+          "actualCollisionsCount": 10,
+          "predictedHotspotHits": 1,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 39.3,
+          "simRank": 3,
+          "roomSize": 8,
+          "uniqueHits": 7,
+          "regretVsTop": 5.8
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 70,
+          "avgNll": 3.586,
+          "avgBrier": 0.974,
+          "top1HitRatePct": 5.7,
+          "top3HitRatePct": 15.7,
+          "top5HitRatePct": 25.7,
+          "collisionRecallPct": 10,
+          "actualCollisionsCount": 10,
+          "predictedHotspotHits": 1,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 42.3,
+          "simRank": 2,
+          "roomSize": 8,
+          "uniqueHits": 8,
+          "regretVsTop": 1.8
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 70,
+          "avgNll": 3.579,
+          "avgBrier": 0.974,
+          "top1HitRatePct": 5.7,
+          "top3HitRatePct": 12.9,
+          "top5HitRatePct": 24.3,
+          "collisionRecallPct": 10,
+          "actualCollisionsCount": 10,
+          "predictedHotspotHits": 1,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 44.3,
+          "simRank": 1,
+          "roomSize": 8,
+          "uniqueHits": 8,
+          "regretVsTop": 0
+        },
+        "v4_2_cunning_visual": {
+          "evaluated": 70,
+          "avgNll": 3.587,
+          "avgBrier": 0.974,
+          "top1HitRatePct": 5.7,
+          "top3HitRatePct": 12.9,
+          "top5HitRatePct": 24.3,
+          "collisionRecallPct": 10,
+          "actualCollisionsCount": 10,
+          "predictedHotspotHits": 1,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 44.3,
+          "simRank": 1,
+          "roomSize": 8,
+          "uniqueHits": 8,
+          "regretVsTop": 0
+        }
+      }
+    },
+    "2026-15:L4": {
+      "key": "2026-15:L4",
+      "roundId": "2026-15",
+      "leagueId": 4,
+      "leagueName": "企鹅大乱斗",
+      "isBrawl": true,
+      "event": 15,
+      "mode": "out_of_sample_backfill",
+      "lockedAt": "2026-12-29T06:24:24.495Z",
+      "settled": true,
+      "roundFinal": true,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "141": 31,
+            "142": 639,
+            "143": 91,
+            "144": 153,
+            "145": 650,
+            "146": 502,
+            "147": 459,
+            "148": 332,
+            "149": 391,
+            "150": 536
+          },
+          "expectedEv": 33.37
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "141": 31,
+            "142": 639,
+            "143": 91,
+            "144": 153,
+            "145": 650,
+            "146": 502,
+            "147": 300,
+            "148": 332,
+            "149": 391,
+            "150": 536
+          },
+          "expectedEv": 33.1
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "141": 31,
+            "142": 639,
+            "143": 110,
+            "144": 153,
+            "145": 650,
+            "146": 525,
+            "147": 300,
+            "148": 368,
+            "149": 391,
+            "150": 167
+          },
+          "expectedEv": 34.72
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "141": 31,
+            "142": 639,
+            "143": 110,
+            "144": 153,
+            "145": 650,
+            "146": 525,
+            "147": 300,
+            "148": 368,
+            "149": 391,
+            "150": 167
+          },
+          "expectedEv": 35.16
+        }
+      },
+      "metrics": {
+        "v3_2_baseline": {
+          "evaluated": 132,
+          "avgNll": 3.766,
+          "avgBrier": 0.98,
+          "top1HitRatePct": 7.6,
+          "top3HitRatePct": 14.4,
+          "top5HitRatePct": 21.2,
+          "collisionRecallPct": 12.5,
+          "actualCollisionsCount": 24,
+          "predictedHotspotHits": 3,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 26.3,
+          "simRank": 8,
+          "roomSize": 15,
+          "uniqueHits": 9,
+          "regretVsTop": 21.8
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 132,
+          "avgNll": 3.734,
+          "avgBrier": 0.977,
+          "top1HitRatePct": 7.6,
+          "top3HitRatePct": 13.6,
+          "top5HitRatePct": 18.9,
+          "collisionRecallPct": 12.5,
+          "actualCollisionsCount": 24,
+          "predictedHotspotHits": 3,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 24.3,
+          "simRank": 8,
+          "roomSize": 15,
+          "uniqueHits": 9,
+          "regretVsTop": 23.8
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 132,
+          "avgNll": 3.749,
+          "avgBrier": 0.979,
+          "top1HitRatePct": 8.3,
+          "top3HitRatePct": 13.6,
+          "top5HitRatePct": 18.2,
+          "collisionRecallPct": 16.7,
+          "actualCollisionsCount": 24,
+          "predictedHotspotHits": 4,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 17.2,
+          "simRank": 11,
+          "roomSize": 15,
+          "uniqueHits": 9,
+          "regretVsTop": 30.9
+        },
+        "v4_2_cunning_visual": {
+          "evaluated": 132,
+          "avgNll": 3.766,
+          "avgBrier": 0.979,
+          "top1HitRatePct": 8.3,
+          "top3HitRatePct": 12.9,
+          "top5HitRatePct": 18.9,
+          "collisionRecallPct": 16.7,
+          "actualCollisionsCount": 24,
+          "predictedHotspotHits": 4,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 17.2,
+          "simRank": 11,
+          "roomSize": 15,
+          "uniqueHits": 9,
+          "regretVsTop": 30.9
+        }
+      }
+    },
+    "2026-16:L1": {
+      "key": "2026-16:L1",
+      "roundId": "2026-16",
+      "leagueId": 1,
+      "leagueName": "南极组",
+      "isBrawl": false,
+      "event": 16,
+      "mode": "out_of_sample_backfill",
+      "lockedAt": "2026-12-29T06:24:25.422Z",
+      "settled": true,
+      "roundFinal": true,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "151": 31,
+            "152": 64,
+            "153": 82,
+            "154": 639,
+            "155": 151,
+            "156": 650,
+            "157": 368,
+            "158": 572,
+            "159": 246,
+            "160": 536
+          },
+          "expectedEv": 66.05
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "151": 31,
+            "152": 64,
+            "153": 85,
+            "154": 639,
+            "155": 151,
+            "156": 650,
+            "157": 368,
+            "158": 572,
+            "159": 246,
+            "160": 536
+          },
+          "expectedEv": 65.56
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "151": 31,
+            "152": 64,
+            "153": 87,
+            "154": 639,
+            "155": 151,
+            "156": 336,
+            "157": 368,
+            "158": 391,
+            "159": 486,
+            "160": 545
+          },
+          "expectedEv": 70.59
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "151": 31,
+            "152": 64,
+            "153": 87,
+            "154": 639,
+            "155": 151,
+            "156": 336,
+            "157": 368,
+            "158": 391,
+            "159": 486,
+            "160": 545
+          },
+          "expectedEv": 71.87
+        }
+      },
+      "metrics": {
+        "v3_2_baseline": {
+          "evaluated": 90,
+          "avgNll": 3.33,
+          "avgBrier": 0.967,
+          "top1HitRatePct": 7.8,
+          "top3HitRatePct": 23.3,
+          "top5HitRatePct": 34.4,
+          "collisionRecallPct": 15.4,
+          "actualCollisionsCount": 13,
+          "predictedHotspotHits": 2,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 52,
+          "simRank": 8,
+          "roomSize": 10,
+          "uniqueHits": 8,
+          "regretVsTop": 25
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 90,
+          "avgNll": 3.343,
+          "avgBrier": 0.965,
+          "top1HitRatePct": 6.7,
+          "top3HitRatePct": 22.2,
+          "top5HitRatePct": 33.3,
+          "collisionRecallPct": 23.1,
+          "actualCollisionsCount": 13,
+          "predictedHotspotHits": 3,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 56,
+          "simRank": 8,
+          "roomSize": 10,
+          "uniqueHits": 7,
+          "regretVsTop": 21
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 90,
+          "avgNll": 3.303,
+          "avgBrier": 0.962,
+          "top1HitRatePct": 7.8,
+          "top3HitRatePct": 24.4,
+          "top5HitRatePct": 37.8,
+          "collisionRecallPct": 23.1,
+          "actualCollisionsCount": 13,
+          "predictedHotspotHits": 3,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 60.5,
+          "simRank": 6,
+          "roomSize": 10,
+          "uniqueHits": 8,
+          "regretVsTop": 16.5
+        },
+        "v4_2_cunning_visual": {
+          "evaluated": 90,
+          "avgNll": 3.293,
+          "avgBrier": 0.961,
+          "top1HitRatePct": 7.8,
+          "top3HitRatePct": 24.4,
+          "top5HitRatePct": 37.8,
+          "collisionRecallPct": 23.1,
+          "actualCollisionsCount": 13,
+          "predictedHotspotHits": 3,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 60.5,
+          "simRank": 6,
+          "roomSize": 10,
+          "uniqueHits": 8,
+          "regretVsTop": 16.5
+        }
+      }
+    },
+    "2026-16:L4": {
+      "key": "2026-16:L4",
+      "roundId": "2026-16",
+      "leagueId": 4,
+      "leagueName": "企鹅大乱斗",
+      "isBrawl": true,
+      "event": 16,
+      "mode": "out_of_sample_backfill",
+      "lockedAt": "2026-12-29T06:24:26.338Z",
+      "settled": true,
+      "roundFinal": true,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "151": 31,
+            "152": 91,
+            "153": 459,
+            "154": 639,
+            "155": 151,
+            "156": 650,
+            "157": 112,
+            "158": 572,
+            "159": 246,
+            "160": 153
+          },
+          "expectedEv": 93.1
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "151": 31,
+            "152": 64,
+            "153": 634,
+            "154": 639,
+            "155": 151,
+            "156": 650,
+            "157": 496,
+            "158": 572,
+            "159": 246,
+            "160": 153
+          },
+          "expectedEv": 92.73
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "151": 31,
+            "152": 184,
+            "153": 87,
+            "154": 639,
+            "155": 151,
+            "156": 650,
+            "157": 496,
+            "158": 286,
+            "159": 471,
+            "160": 153
+          },
+          "expectedEv": 95.35
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "151": 31,
+            "152": 184,
+            "153": 87,
+            "154": 639,
+            "155": 151,
+            "156": 650,
+            "157": 496,
+            "158": 286,
+            "159": 471,
+            "160": 153
+          },
+          "expectedEv": 96.02
+        }
+      },
+      "metrics": {
+        "v3_2_baseline": {
+          "evaluated": 170,
+          "avgNll": 3.284,
+          "avgBrier": 0.953,
+          "top1HitRatePct": 7.1,
+          "top3HitRatePct": 31.2,
+          "top5HitRatePct": 41.2,
+          "collisionRecallPct": 30.6,
+          "actualCollisionsCount": 36,
+          "predictedHotspotHits": 11,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 84.5,
+          "simRank": 3,
+          "roomSize": 18,
+          "uniqueHits": 7,
+          "regretVsTop": 4
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 170,
+          "avgNll": 3.289,
+          "avgBrier": 0.952,
+          "top1HitRatePct": 10,
+          "top3HitRatePct": 29.4,
+          "top5HitRatePct": 40,
+          "collisionRecallPct": 27.8,
+          "actualCollisionsCount": 36,
+          "predictedHotspotHits": 10,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 102.5,
+          "simRank": 1,
+          "roomSize": 18,
+          "uniqueHits": 8,
+          "regretVsTop": 0
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 170,
+          "avgNll": 3.242,
+          "avgBrier": 0.947,
+          "top1HitRatePct": 12.4,
+          "top3HitRatePct": 31.8,
+          "top5HitRatePct": 44.1,
+          "collisionRecallPct": 36.1,
+          "actualCollisionsCount": 36,
+          "predictedHotspotHits": 13,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 108.5,
+          "simRank": 1,
+          "roomSize": 18,
+          "uniqueHits": 9,
+          "regretVsTop": 0
+        },
+        "v4_2_cunning_visual": {
+          "evaluated": 170,
+          "avgNll": 3.242,
+          "avgBrier": 0.947,
+          "top1HitRatePct": 12.4,
+          "top3HitRatePct": 32.4,
+          "top5HitRatePct": 44.1,
+          "collisionRecallPct": 33.3,
+          "actualCollisionsCount": 36,
+          "predictedHotspotHits": 12,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 108.5,
+          "simRank": 1,
+          "roomSize": 18,
+          "uniqueHits": 9,
+          "regretVsTop": 0
+        }
+      }
+    },
+    "2026-17:L1": {
+      "key": "2026-17:L1",
+      "roundId": "2026-17",
+      "leagueId": 1,
+      "leagueName": "南极组",
+      "isBrawl": false,
+      "event": 17,
+      "mode": "out_of_sample_backfill",
+      "lockedAt": "2026-12-29T06:24:27.228Z",
+      "settled": true,
+      "roundFinal": true,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "161": 385,
+            "162": 110,
+            "163": 31,
+            "164": 230,
+            "165": 504,
+            "166": 572,
+            "167": 87,
+            "168": 167,
+            "169": 449,
+            "170": 515
+          },
+          "expectedEv": 47.32
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "161": 53,
+            "162": 110,
+            "163": 31,
+            "164": 230,
+            "165": 504,
+            "166": 572,
+            "167": 87,
+            "168": 480,
+            "169": 449,
+            "170": 515
+          },
+          "expectedEv": 46.85
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "161": 334,
+            "162": 151,
+            "163": 31,
+            "164": 230,
+            "165": 504,
+            "166": 368,
+            "167": 87,
+            "168": 472,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 48.67
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "161": 334,
+            "162": 151,
+            "163": 31,
+            "164": 230,
+            "165": 504,
+            "166": 368,
+            "167": 87,
+            "168": 472,
+            "169": 449,
+            "170": 515
+          },
+          "expectedEv": 49.22
+        }
+      },
+      "metrics": {
+        "v3_2_baseline": {
+          "evaluated": 110,
+          "avgNll": 3.455,
+          "avgBrier": 0.971,
+          "top1HitRatePct": 4.5,
+          "top3HitRatePct": 15.5,
+          "top5HitRatePct": 25.5,
+          "collisionRecallPct": 22.2,
+          "actualCollisionsCount": 18,
+          "predictedHotspotHits": 4,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 39.4,
+          "simRank": 6,
+          "roomSize": 12,
+          "uniqueHits": 6,
+          "regretVsTop": 11.4
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 110,
+          "avgNll": 3.458,
+          "avgBrier": 0.969,
+          "top1HitRatePct": 4.5,
+          "top3HitRatePct": 17.3,
+          "top5HitRatePct": 24.5,
+          "collisionRecallPct": 27.8,
+          "actualCollisionsCount": 18,
+          "predictedHotspotHits": 5,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 42.1,
+          "simRank": 4,
+          "roomSize": 12,
+          "uniqueHits": 6,
+          "regretVsTop": 8.1
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 110,
+          "avgNll": 3.423,
+          "avgBrier": 0.967,
+          "top1HitRatePct": 6.4,
+          "top3HitRatePct": 18.2,
+          "top5HitRatePct": 27.3,
+          "collisionRecallPct": 27.8,
+          "actualCollisionsCount": 18,
+          "predictedHotspotHits": 5,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 57.9,
+          "simRank": 1,
+          "roomSize": 12,
+          "uniqueHits": 7,
+          "regretVsTop": 0
+        },
+        "v4_2_cunning_visual": {
+          "evaluated": 110,
+          "avgNll": 3.43,
+          "avgBrier": 0.968,
+          "top1HitRatePct": 6.4,
+          "top3HitRatePct": 18.2,
+          "top5HitRatePct": 27.3,
+          "collisionRecallPct": 27.8,
+          "actualCollisionsCount": 18,
+          "predictedHotspotHits": 5,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 48.1,
+          "simRank": 2,
+          "roomSize": 12,
+          "uniqueHits": 6,
+          "regretVsTop": 1.6
+        }
+      }
+    },
+    "2026-17:L4": {
+      "key": "2026-17:L4",
+      "roundId": "2026-17",
+      "leagueId": 4,
+      "leagueName": "企鹅大乱斗",
+      "isBrawl": true,
+      "event": 17,
+      "mode": "out_of_sample_backfill",
+      "lockedAt": "2026-12-29T06:24:27.946Z",
+      "settled": true,
+      "roundFinal": true,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "161": 630,
+            "162": 110,
+            "163": 31,
+            "164": 246,
+            "165": 504,
+            "166": 572,
+            "167": 300,
+            "168": 167,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 48.26
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "161": 630,
+            "162": 110,
+            "163": 31,
+            "164": 246,
+            "165": 504,
+            "166": 572,
+            "167": 300,
+            "168": 167,
+            "169": 449,
+            "170": 515
+          },
+          "expectedEv": 48.4
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "161": 630,
+            "162": 151,
+            "163": 31,
+            "164": 246,
+            "165": 504,
+            "166": 368,
+            "167": 300,
+            "168": 486,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 53.1
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "161": 630,
+            "162": 151,
+            "163": 31,
+            "164": 246,
+            "165": 504,
+            "166": 368,
+            "167": 300,
+            "168": 486,
+            "169": 449,
+            "170": 112
+          },
+          "expectedEv": 54.32
+        }
+      },
+      "metrics": {
+        "v3_2_baseline": {
+          "evaluated": 174,
+          "avgNll": 3.479,
+          "avgBrier": 0.967,
+          "top1HitRatePct": 4.6,
+          "top3HitRatePct": 16.7,
+          "top5HitRatePct": 25.3,
+          "collisionRecallPct": 28.1,
+          "actualCollisionsCount": 32,
+          "predictedHotspotHits": 9,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 67.1,
+          "simRank": 1,
+          "roomSize": 19,
+          "uniqueHits": 8,
+          "regretVsTop": 0
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 174,
+          "avgNll": 3.424,
+          "avgBrier": 0.963,
+          "top1HitRatePct": 4.6,
+          "top3HitRatePct": 17.2,
+          "top5HitRatePct": 25.9,
+          "collisionRecallPct": 25,
+          "actualCollisionsCount": 32,
+          "predictedHotspotHits": 8,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 60.1,
+          "simRank": 3,
+          "roomSize": 19,
+          "uniqueHits": 7,
+          "regretVsTop": 3.2
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 174,
+          "avgNll": 3.428,
+          "avgBrier": 0.964,
+          "top1HitRatePct": 5.7,
+          "top3HitRatePct": 16.1,
+          "top5HitRatePct": 27,
+          "collisionRecallPct": 31.3,
+          "actualCollisionsCount": 32,
+          "predictedHotspotHits": 10,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 81.1,
+          "simRank": 1,
+          "roomSize": 19,
+          "uniqueHits": 9,
+          "regretVsTop": 0
+        },
+        "v4_2_cunning_visual": {
+          "evaluated": 174,
+          "avgNll": 3.427,
+          "avgBrier": 0.964,
+          "top1HitRatePct": 4.6,
+          "top3HitRatePct": 16.1,
+          "top5HitRatePct": 27,
+          "collisionRecallPct": 25,
+          "actualCollisionsCount": 32,
+          "predictedHotspotHits": 8,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 81.1,
+          "simRank": 1,
+          "roomSize": 19,
+          "uniqueHits": 9,
+          "regretVsTop": 0
+        }
+      }
+    },
+    "2026-18:L1": {
+      "key": "2026-18:L1",
+      "roundId": "2026-18",
+      "leagueId": 1,
+      "leagueName": "南极组",
+      "isBrawl": false,
+      "event": 18,
+      "mode": "live_locked",
+      "lockedAt": "2026-12-29T06:24:30.337Z",
+      "settled": false,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "171": 368,
+            "172": 91,
+            "173": 214,
+            "174": 229,
+            "175": 31,
+            "176": 330,
+            "177": 591,
+            "178": 545,
+            "179": 457,
+            "180": 504
+          },
+          "expectedEv": 45.01,
+          "avgSurvivalPct": 72.6
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "171": 368,
+            "172": 91,
+            "173": 214,
+            "174": 229,
+            "175": 31,
+            "176": 330,
+            "177": 300,
+            "178": 533,
+            "179": 457,
+            "180": 504
+          },
+          "expectedEv": 45.08,
+          "avgSurvivalPct": 72.5
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "171": 579,
+            "172": 95,
+            "173": 647,
+            "174": 229,
+            "175": 254,
+            "176": 330,
+            "177": 149,
+            "178": 417,
+            "179": 459,
+            "180": 504
+          },
+          "expectedEv": 46.21,
+          "avgSurvivalPct": 72.7
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "171": 579,
+            "172": 95,
+            "173": 647,
+            "174": 229,
+            "175": 254,
+            "176": 330,
+            "177": 149,
+            "178": 417,
+            "179": 459,
+            "180": 504
+          },
+          "expectedEv": 46.83,
+          "avgSurvivalPct": 72.7
+        }
+      },
+      "metrics": null
+    },
+    "2026-18:L4": {
+      "key": "2026-18:L4",
+      "roundId": "2026-18",
+      "leagueId": 4,
+      "leagueName": "企鹅大乱斗",
+      "isBrawl": true,
+      "event": 18,
+      "mode": "live_locked",
+      "lockedAt": "2026-12-29T06:24:30.875Z",
+      "settled": false,
+      "branches": {
+        "v3_2_baseline": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "171": 47,
+            "172": 91,
+            "173": 202,
+            "174": 246,
+            "175": 650,
+            "176": 345,
+            "177": 591,
+            "178": 536,
+            "179": 457,
+            "180": 504
+          },
+          "expectedEv": 49.07,
+          "avgSurvivalPct": 68.3
+        },
+        "v4_1_strong_weak": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "171": 34,
+            "172": 91,
+            "173": 202,
+            "174": 246,
+            "175": 650,
+            "176": 345,
+            "177": 300,
+            "178": 536,
+            "179": 457,
+            "180": 504
+          },
+          "expectedEv": 49.29,
+          "avgSurvivalPct": 70
+        },
+        "v4_2a_visual_only": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "171": 579,
+            "172": 91,
+            "173": 202,
+            "174": 246,
+            "175": 254,
+            "176": 345,
+            "177": 149,
+            "178": 417,
+            "179": 459,
+            "180": 112
+          },
+          "expectedEv": 51.66,
+          "avgSurvivalPct": 68.8
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "pool_scavenger",
+          "picks": {
+            "171": 579,
+            "172": 91,
+            "173": 202,
+            "174": 246,
+            "175": 254,
+            "176": 345,
+            "177": 149,
+            "178": 417,
+            "179": 459,
+            "180": 112
+          },
+          "expectedEv": 53.18,
+          "avgSurvivalPct": 69.1
+        }
+      },
+      "metrics": null
+    }
+  },
+  "updatedAt": "2026-12-29T06:24:30.875Z"
+}

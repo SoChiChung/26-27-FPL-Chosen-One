@@ -73,6 +73,16 @@ async function main() {
         );
       }
     }
+
+    if (bundle.branchTracker?.leaderboard?.length) {
+      console.log(`  [4 大模型分支定向观察与历史回填 (${bundle.branchTracker.roundsTracked} 轮严格样本外)]:`);
+      for (const br of bundle.branchTracker.leaderboard) {
+        const pr = (br.perRound || []).map(x => `GW${x.event}:${x.simPoints ?? '-'}分(#${x.simRank ?? '-'})`).join(', ');
+        console.log(
+          `    - [${br.code}] ${br.name}${br.isLive ? ' [上线中]' : ''}: NLL=${br.avgNll} | Brier=${br.avgBrier} | Top3=${br.top3HitRatePct}% | 撞召回=${br.collisionRecallPct}% | 主推实战=${br.simPointsTotal}分 (独选${br.uniqueRatePct}%) [${pr}]`
+        );
+      }
+    }
   }
 }
 
