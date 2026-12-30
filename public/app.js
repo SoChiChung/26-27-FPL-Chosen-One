@@ -679,13 +679,17 @@ function renderForecastsTab(bundle) {
           // Count overlaps with our picks AND post-DDL Top-3 hits if revealed
           let clashCount = 0;
           let revealedCount = 0;
+          let anyMatchRevealed = false;
           let hitTop3Count = 0;
           for (const m of opp.matches) {
             const mpPick = myPicksByFx.get(Number(m.fixtureId));
             if (mpPick && m.top3.some(x => Number(x.playerId) === Number(mpPick.id))) clashCount++;
-            if (m.revealed && m.actualPick) {
-              revealedCount++;
-              if (m.actualPick.hitRank != null) hitTop3Count++;
+            if (m.revealed) {
+              anyMatchRevealed = true;
+              if (m.actualPick) {
+                revealedCount++;
+                if (m.actualPick.hitRank != null) hitTop3Count++;
+              }
             }
           }
 
@@ -708,9 +712,11 @@ function renderForecastsTab(bundle) {
           const statusTag =
             revealedCount > 0
               ? `<span class="${hitTop3Count > 0 ? 'tag-safe' : 'tag-miss'}">Top-3 命中 ${hitTop3Count}/${revealedCount}</span>`
-              : clashCount === 0
-                ? '<span class="tag-safe">10场0重叠</span>'
-                : `<span class="tag-warn">重叠 ${clashCount} 场</span>`;
+              : anyMatchRevealed
+                ? '<span class="tag-miss">本轮未提交</span>'
+                : clashCount === 0
+                  ? '<span class="tag-safe">10场0重叠</span>'
+                  : `<span class="tag-warn">重叠 ${clashCount} 场</span>`;
 
           const cellsHtml = opp.matches
             .map(m => {
@@ -763,7 +769,12 @@ function renderForecastsTab(bundle) {
                         <span class="mark-ok">✓ 命中 #${act.hitRank}</span>
                         <small class="muted">${act.collided ? `该球员实撞 ×${act.colliderCount}人` : '该球员独选'}</small>
                       </div>`
-                    : '';
+                    : m.revealed
+                      ? `<div class="real-answer-row">
+                          <span class="real-answer-label">未提交</span>
+                          <small class="muted">该玩家本场未交卷</small>
+                        </div>`
+                      : '';
 
               return `
                 <div class="match-pred-cell ${act ? (matchedTop3 ? 'is-cell-hit' : 'is-cell-miss') : ''}">

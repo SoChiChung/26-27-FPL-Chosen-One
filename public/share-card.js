@@ -115,15 +115,19 @@ export function renderPlayerShareCanvas({
 
   // Compute player summary stats
   let revealedCnt = 0;
+  let anyMatchRevealed = false;
   let top1Hits = 0;
   let top3Hits = 0;
   let avgCov = 0;
   for (const m of matches) {
     avgCov += Number(m.top3CoveragePct || 0);
-    if (m.revealed && m.actualPick) {
-      revealedCnt++;
-      if (m.actualPick.hitRank === 1) top1Hits++;
-      if (m.actualPick.hitRank != null && m.actualPick.hitRank <= 3) top3Hits++;
+    if (m.revealed) {
+      anyMatchRevealed = true;
+      if (m.actualPick) {
+        revealedCnt++;
+        if (m.actualPick.hitRank === 1) top1Hits++;
+        if (m.actualPick.hitRank != null && m.actualPick.hitRank <= 3) top3Hits++;
+      }
     }
   }
   avgCov = matches.length ? avgCov / matches.length : 0;
@@ -217,6 +221,18 @@ export function renderPlayerShareCanvas({
     ctx.fillStyle = pal.muted;
     ctx.font = `700 20px ${FONT_STACK}`;
     ctx.fillText(`精确命中 #1：${top1Hits} 场  ·  预测均覆盖 ${avgCov.toFixed(1)}%`, kpiX + kpiW - 28, headY + 112);
+  } else if (anyMatchRevealed) {
+    ctx.fillStyle = pal.muted;
+    ctx.font = `800 20px ${FONT_STACK}`;
+    ctx.fillText(`本轮已开牌 · 选人核对状态`, kpiX + kpiW - 28, headY + 36);
+
+    ctx.fillStyle = pal.red;
+    ctx.font = `900 42px ${FONT_STACK}`;
+    ctx.fillText(`本轮未提交`, kpiX + kpiW - 28, headY + 86);
+
+    ctx.fillStyle = pal.muted;
+    ctx.font = `700 20px ${FONT_STACK}`;
+    ctx.fillText(`该玩家本轮未交卷 · 赛前均覆盖 ${avgCov.toFixed(1)}%`, kpiX + kpiW - 28, headY + 112);
   } else {
     ctx.fillStyle = pal.muted;
     ctx.font = `800 20px ${FONT_STACK}`;
@@ -380,7 +396,11 @@ export function renderPlayerShareCanvas({
     ctx.textBaseline = 'middle';
     ctx.fillStyle = act ? (matchedTop3 ? pal.green : pal.accent) : pal.muted;
     ctx.font = `800 18px ${FONT_STACK}`;
-    ctx.fillText(act ? '实际答案 · ACTUAL PICK' : '实际答案 · 待开牌', cx + innerPad + 16, ansY + 26);
+    ctx.fillText(
+      act ? '实际答案 · ACTUAL PICK' : m.revealed ? '实际答案 · 本场未提交' : '实际答案 · 待开牌',
+      cx + innerPad + 16,
+      ansY + 26
+    );
 
     if (act) {
       drawPill(
@@ -414,7 +434,11 @@ export function renderPlayerShareCanvas({
       ctx.textAlign = 'left';
       ctx.fillStyle = pal.muted;
       ctx.font = `700 22px ${FONT_STACK}`;
-      ctx.fillText('本轮截止后自动填入真实选人', cx + innerPad + 16, ansY + 68);
+      ctx.fillText(
+        m.revealed ? '该玩家本场未提交阵容（0分）' : '本轮截止后自动填入真实选人',
+        cx + innerPad + 16,
+        ansY + 68
+      );
     }
   });
 

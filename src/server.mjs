@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { ROOT, getAppConfig } from './config.mjs';
+import { IS_SERVERLESS, ROOT, getAppConfig } from './config.mjs';
 import { loadFplData, loadOddsAndElevenify, loadWhoScoredProfile, toFloat } from './data-sources.mjs';
 import { getSharedChosen1Client } from './chosen1-client.mjs';
 import {
@@ -281,18 +281,20 @@ export async function buildDashboardPayload({
       forceReevaluate: Boolean(forceRefresh),
     });
 
-    await updateBranchTrackerForRound({
-      round: pastRound,
-      leagueId: lid,
-      leagueName: jl.name,
-      isBrawl: jl.isBrawl,
-      fplData,
-      oddsData,
-      wsProfile,
-      myAccountName: myName,
-      isDeadlinePassed: true,
-      forceReevaluate: Boolean(forceRefresh),
-    });
+    if (!IS_SERVERLESS) {
+      await updateBranchTrackerForRound({
+        round: pastRound,
+        leagueId: lid,
+        leagueName: jl.name,
+        isBrawl: jl.isBrawl,
+        fplData,
+        oddsData,
+        wsProfile,
+        myAccountName: myName,
+        isDeadlinePassed: true,
+        forceReevaluate: Boolean(forceRefresh),
+      });
+    }
   }
 
   // Load latest iteratively-calibrated opponent forecast parameters + previous GW FPL live standout stats!
@@ -395,18 +397,20 @@ export async function buildDashboardPayload({
         isDeadlinePassed,
       });
 
-      const branchTrackerSummary = await updateBranchTrackerForRound({
-        round: { ...round, leagueId: lg.id },
-        leagueId: lg.id,
-        leagueName: lg.name,
-        isBrawl: lg.isBrawl,
-        fplData,
-        oddsData,
-        wsProfile,
-        myAccountName: client.user?.name || cfg.chosen1Username,
-        isDeadlinePassed,
-        forceReevaluate: false,
-      });
+      const branchTrackerSummary = IS_SERVERLESS
+        ? loadBranchTrackerSummary(lg.id)
+        : await updateBranchTrackerForRound({
+            round: { ...round, leagueId: lg.id },
+            leagueId: lg.id,
+            leagueName: lg.name,
+            isBrawl: lg.isBrawl,
+            fplData,
+            oddsData,
+            wsProfile,
+            myAccountName: client.user?.name || cfg.chosen1Username,
+            isDeadlinePassed,
+            forceReevaluate: false,
+          });
 
       const defaultStratForLeague = lg.isBrawl ? 'pool_scavenger' : 'balanced_v1';
       const rawSelectedMode =
@@ -477,9 +481,11 @@ export async function buildDashboardPayload({
       const snapPlayerById = new Map((round.snapshot?.players || []).map(p => [Number(p.id), p]));
       const fplById = new Map((fplData.players || []).map(p => [Number(p.id), p]));
       const totalMemberIdByName = new Map(
-        (round.results?.totals || []).filter(t => t.name && t.memberId).map(t => [String(t.name).toLowerCase(), String(t.memberId)])
+        (round.results?.totals || [])
+          .filter(t => t.name && t.memberId)
+          .map(t => [String(t.name).trim().toLowerCase(), String(t.memberId)])
       );
-      const myAcctLower = String(client.user?.name || cfg.chosen1Username || '').toLowerCase();
+      const myAcctLower = String(client.user?.name || cfg.chosen1Username || '').trim().toLowerCase();
 
       const enrichedOpponentForecasts = evaluation.fixtures.map(fx => {
         const lockedFx = lockedFxById.get(Number(fx.fixtureId));
@@ -510,8 +516,8 @@ export async function buildDashboardPayload({
             if (ent.player != null) {
               const pid = Number(ent.player);
               counts.set(pid, (counts.get(pid) || 0) + 1);
-              if (ent.name && String(ent.name).toLowerCase() !== myAcctLower) {
-                const nmLow = String(ent.name).toLowerCase();
+              if (ent.name && String(ent.name).trim().toLowerCase() !== myAcctLower) {
+                const nmLow = String(ent.name).trim().toLowerCase();
                 actualEntryByName.set(nmLow, pid);
                 const mid = totalMemberIdByName.get(nmLow);
                 if (mid) actualEntryByMemberId.set(mid, pid);
@@ -546,7 +552,7 @@ export async function buildDashboardPayload({
           if (hasRevealed) {
             const actPid =
               (o.memberId && actualEntryByMemberId.get(String(o.memberId))) ??
-              actualEntryByName.get(String(o.name).toLowerCase()) ??
+              actualEntryByName.get(String(o.name).trim().toLowerCase()) ??
               null;
             if (actPid != null) {
               const sp = snapPlayerById.get(actPid);
