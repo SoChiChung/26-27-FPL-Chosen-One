@@ -12,6 +12,7 @@ const legoLoader = new LegoProgressController($('lego-loading-canvas'), $('loadi
 
 const state = {
   dashboard: null,
+  roundCache: new Map(), // roundId -> dashboard payload for instant round switching
   activeRoundId: null,
   activeLeagueId: null,
   activeSection: 'lineup', // lineup | forecasts | pool | review
@@ -56,12 +57,19 @@ function getActiveBundle() {
 
 window.__avatarFallback = function avatarFallback(img) {
   const code = img.dataset.code;
+  const isHd = img.dataset.hd === '1';
   const step = Number(img.dataset.step || 0);
-  const fallbacks = [
-    `https://resources.premierleague.com/premierleague/photos/players/110x140/p${code}.png`,
-    `https://resources.premierleague.com/premierleague25/photos/players/250x250/${code}.png`,
-    `https://resources.premierleague.com/premierleague/photos/players/250x250/p${code}.png`,
-  ];
+  const fallbacks = isHd
+    ? [
+        `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`,
+        `https://resources.premierleague.com/premierleague/photos/players/250x250/p${code}.png`,
+        `https://resources.premierleague.com/premierleague/photos/players/110x140/p${code}.png`,
+      ]
+    : [
+        `https://resources.premierleague.com/premierleague/photos/players/110x140/p${code}.png`,
+        `https://resources.premierleague.com/premierleague25/photos/players/250x250/${code}.png`,
+        `https://resources.premierleague.com/premierleague/photos/players/250x250/p${code}.png`,
+      ];
   if (code && step < fallbacks.length) {
     img.dataset.step = String(step + 1);
     img.src = fallbacks[step];
@@ -73,19 +81,22 @@ window.__avatarFallback = function avatarFallback(img) {
   img.replaceWith(div);
 };
 
-function playerAvatarHtml(player, cls = 'avatar') {
+function playerAvatarHtml(player, cls = 'avatar', { hd = false } = {}) {
   const code = Number(player?.code);
   const initials = String(player?.name || '?').slice(0, 2).toUpperCase();
   if (!code || !Number.isFinite(code)) {
     return `<div class="${cls} avatar-fallback">${escapeHtml(initials)}</div>`;
   }
-  const url = `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`;
-  return `<img class="${cls}" src="${url}" data-code="${code}" data-step="0" data-initials="${escapeHtml(initials)}" alt="${escapeHtml(player.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__avatarFallback(this)">`;
+  const url = hd
+    ? `https://resources.premierleague.com/premierleague25/photos/players/250x250/${code}.png`
+    : `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`;
+  return `<img class="${cls}" src="${url}" data-code="${code}" data-hd="${hd ? '1' : '0'}" data-step="0" data-initials="${escapeHtml(initials)}" alt="${escapeHtml(player.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__avatarFallback(this)">`;
 }
 
 function formatDateShort(ms) {
   if (!ms) return '—';
   const d = new Date(Number(ms));
+  if (Number.isNaN(d.getTime())) return '—';
   const mm = String(d.getMonth() + 1).padStart(2, '0');
   const dd = String(d.getDate()).padStart(2, '0');
   const hh = String(d.getHours()).padStart(2, '0');
@@ -93,26 +104,51 @@ function formatDateShort(ms) {
   return `${mm}/${dd} ${hh}:${mi}`;
 }
 
-/* ==================== THEME ==================== */
-function applyTheme(theme) {
-  const valid = ['toy-pop', 'deep-teal', 'cream-yellow'];
-  const t = valid.includes(theme) ? theme : 'toy-pop';
-  document.documentElement.setAttribute('data-theme', t);
-  localStorage.setItem('chosen1_theme_v2', t);
-  document.querySelectorAll('[data-theme-pick]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.themePick === t);
-  });
+function formatDateTimeFull(val) {
+  if (!val) return '';
+  const d = new Date(typeof val === 'number' ? val : String(val));
+  if (Number.isNaN(d.getTime())) return '';
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mi = String(d.getMinutes()).padStart(2, '0');
+  return `${yyyy}/${mm}/${dd} ${hh}:${mi}`;
 }
 
 /* ==================== DATA LOADING ==================== */
 async function loadDashboard({ roundId = null, leagueId = null, refresh = false } = {}) {
-  $('loading-banner').classList.remove('hidden');
-  $('app-content').classList.add('hidden');
+  const targetKey = roundId || state.activeRoundId;
+  if (!refresh && targetKey && state.roundCache.has(targetKey)) {
+    const cached = state.roundCache.get(targetKey);
+    setDashboardData(cached, leagueId ?? state.activeLeagueId ?? cached.activeLeagueId);
+    return;
+  }
+
+  const isInitialLoad = !state.dashboard;
   const statusEl = $('loading-status');
-  if (statusEl) statusEl.classList.remove('is-error');
   const retryBtn = $('loading-retry');
+  if (statusEl) statusEl.classList.remove('is-error');
   if (retryBtn) retryBtn.classList.add('hidden');
-  legoLoader.start();
+
+  // For initial page load or forced refresh, show Lego progress immediately.
+  // For round switching (especially settled post-DDL rounds served from frozen cache),
+  // wait 180ms before showing the loader so fast cached switches feel instant!
+  let loaderShown = false;
+  let loaderDelayTimer = null;
+  const showLoader = () => {
+    if (loaderShown) return;
+    loaderShown = true;
+    $('loading-banner').classList.remove('hidden');
+    $('app-content').classList.add('hidden');
+    legoLoader.start();
+  };
+
+  if (isInitialLoad || refresh) {
+    showLoader();
+  } else {
+    loaderDelayTimer = setTimeout(showLoader, 180);
+  }
 
   try {
     const qs = new URLSearchParams();
@@ -122,9 +158,21 @@ async function loadDashboard({ roundId = null, leagueId = null, refresh = false 
     const res = await fetch(`/api/dashboard?${qs.toString()}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-    await legoLoader.finish();
+    clearTimeout(loaderDelayTimer);
+    if (refresh) state.roundCache.clear();
+    if (data.activeRound?.id) {
+      state.roundCache.set(data.activeRound.id, data);
+    }
+    if (loaderShown) {
+      await legoLoader.finish();
+    }
     setDashboardData(data, leagueId ?? data.activeLeagueId);
   } catch (err) {
+    clearTimeout(loaderDelayTimer);
+    if (!loaderShown) {
+      $('loading-banner').classList.remove('hidden');
+      $('app-content').classList.add('hidden');
+    }
     legoLoader.fail(`加载失败：${err.message}`);
     if (statusEl) statusEl.classList.add('is-error');
     if (retryBtn) retryBtn.classList.remove('hidden');
@@ -732,21 +780,44 @@ function renderForecastsTab(bundle) {
       </div>`
     : '';
 
+  const forecastTimeStr = formatDateTimeFull(fxForecast.forecastAt || state.dashboard?.generatedAt);
+  const forecastModeLabel =
+    fxForecast.forecastMode === 'live_locked'
+      ? '赛前锁定'
+      : fxForecast.forecastMode === 'leave_one_out_backtest'
+        ? '历史回测'
+        : '实时预测';
+
   $('forecast-radar-banner').innerHTML = `
     <div class="radar-col">
-      <span class="eyebrow">PREDICTED COLLISION HOTSPOTS · ${escapeHtml(fxForecast.matchLabel)}${isRevealed ? '（DDL 后已自动拉取真实撞车对比）' : '（点击对手标签弹窗看 10 场预测）'}</span>
+      <div class="radar-head-row">
+        <span class="eyebrow" style="margin:0">PREDICTED COLLISION HOTSPOTS · ${escapeHtml(fxForecast.matchLabel)}${isRevealed ? '（DDL 后已自动拉取真实撞车对比）' : '（点击对手标签弹窗看 10 场预测）'}</span>
+        ${forecastTimeStr ? `<span class="radar-time-badge">预测时间：${escapeHtml(forecastTimeStr)} · ${forecastModeLabel}</span>` : ''}
+      </div>
       <div class="radar-hotspots">${hotspots || '<span class="muted">本场预测分散，无显著撞车热点</span>'}</div>
       ${actualCollStripHtml}
     </div>
     ${
       myPick
         ? `<div class="counter-pick-box">
-            <span class="eyebrow">我方数学反制解 [${escapeHtml(bundle.activeStrategy.code)}]</span>
-            <div class="counter-pick-hero">
-              ${playerAvatarHtml(myPick, 'avatar avatar-sm')}
-              <strong>${escapeHtml(myPick.name)} (${escapeHtml(myPick.teamAbbr)}/${escapeHtml(myPick.pos)})</strong>
+            <span class="eyebrow" style="margin:0">我方数学反制解 [${escapeHtml(bundle.activeStrategy.code)}]</span>
+            <div class="counter-pick-portrait">
+              ${playerAvatarHtml(myPick, 'avatar avatar-portrait', { hd: true })}
+              <div>
+                <div class="counter-pick-name">${escapeHtml(myPick.name)}</div>
+                <div class="counter-pick-meta">${escapeHtml(myPick.teamAbbr)} · ${escapeHtml(myPick.pos)} · 持有 ${myPick.ownership}%</div>
+              </div>
             </div>
-            <small>${myPick.top3Mentions === 0 ? '✓ 0 位对手 Top-3 指向' : `⚠ ${myPick.top3Mentions} 位对手 Top-3 指向`}<br>独选存活 ${myPick.survivalPct}% · ${Number(bundle.activeRound?.event || 17) >= 17 ? '加权池' : '撞车池'} +${myPick.expectedPoolShare.toFixed(1)} · EV ${myPick.ev.toFixed(2)}</small>
+            <div class="counter-pick-stats">
+              <div class="counter-pick-stat-row">
+                ${myPick.top3Mentions === 0 ? '<span class="tag-safe">✓ 0 位对手 Top-3 指向</span>' : `<span class="tag-warn">⚠ ${myPick.top3Mentions} 位对手 Top-3 指向</span>`}
+              </div>
+              <div class="counter-pick-stat-row">
+                <span class="trait-pill">存活 ${myPick.survivalPct}%</span>
+                <span class="trait-pill">${Number(bundle.activeRound?.event || 17) >= 17 ? '加权池' : '撞车池'} +${myPick.expectedPoolShare.toFixed(1)}</span>
+                <span class="trait-pill is-strong-haul">EV ${myPick.ev.toFixed(2)}</span>
+              </div>
+            </div>
           </div>`
         : ''
     }
@@ -1711,6 +1782,8 @@ async function saveUserPreferences() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '保存失败');
+    state.roundCache.clear();
+    if (data.activeRound?.id) state.roundCache.set(data.activeRound.id, data);
     setDashboardData(data, state.activeLeagueId);
     showToast(`【${getActiveBundle()?.group?.name || '当前联赛'}】方案已重算`);
   } catch (err) {
@@ -1791,7 +1864,11 @@ async function executeSubmitToChosen1() {
     const payload = await res.json();
     if (!res.ok) throw new Error(payload.error || `提交失败 (${res.status})`);
     $('submit-confirm-dialog').close();
-    if (payload.dashboard) setDashboardData(payload.dashboard, state.activeLeagueId);
+    if (payload.dashboard) {
+      state.roundCache.clear();
+      if (payload.dashboard.activeRound?.id) state.roundCache.set(payload.dashboard.activeRound.id, payload.dashboard);
+      setDashboardData(payload.dashboard, state.activeLeagueId);
+    }
     showToast(payload.message || '双联赛方案已成功同步！', 4500);
   } catch (err) {
     $('submit-error').textContent = err.message;
@@ -1816,10 +1893,14 @@ function startDdlCountdown(deadlineMs, isPassed) {
       }
       return;
     }
-    const hrs = Math.floor(diff / 3_600_000);
+    const days = Math.floor(diff / 86_400_000);
+    const hrs = Math.floor((diff % 86_400_000) / 3_600_000);
     const mins = Math.floor((diff % 3_600_000) / 60_000);
     const secs = Math.floor((diff % 60_000) / 1000);
-    $('ddl-timer').textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    const hh = String(hrs).padStart(2, '0');
+    const mm = String(mins).padStart(2, '0');
+    const ss = String(secs).padStart(2, '0');
+    $('ddl-timer').textContent = days > 0 ? `${days}天 ${hh}时 ${mm}分 ${ss}秒` : `${hh}时 ${mm}分 ${ss}秒`;
   };
   tick();
   state.countdownTimer = setInterval(tick, 1000);
@@ -1851,10 +1932,6 @@ function bindConstraintSearch(inputId, resultsId, onPick) {
 
 /* ==================== INIT ==================== */
 function bindEvents() {
-  document.querySelectorAll('[data-theme-pick]').forEach(btn => {
-    btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
-  });
-
   document.querySelectorAll('.swiss-nav-btn').forEach(btn => {
     btn.addEventListener('click', () => switchSection(btn.dataset.section));
   });
@@ -2003,7 +2080,6 @@ function bindEvents() {
 }
 
 // Always default to the new TOY theme unless the user explicitly picked one of the current valid themes
-const savedTheme = localStorage.getItem('chosen1_theme_v2');
-applyTheme(savedTheme || 'toy-pop');
+document.documentElement.setAttribute('data-theme', 'cream-yellow');
 bindEvents();
 loadDashboard();

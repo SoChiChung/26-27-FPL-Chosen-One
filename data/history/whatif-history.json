@@ -8110,7 +8110,7 @@
           ]
         }
       },
-      "settledAt": "2026-12-30T05:47:30.943Z"
+      "settledAt": "2026-12-30T05:59:39.204Z"
     },
     "2026-18:L4": {
       "key": "2026-18:L4",
@@ -8915,7 +8915,7 @@
           ]
         }
       },
-      "settledAt": "2026-12-30T05:47:31.842Z"
+      "settledAt": "2026-12-30T05:59:38.759Z"
     },
     "2026-19:L4": {
       "key": "2026-19:L4",
@@ -8926,7 +8926,7 @@
       "deadline": 1798828200000,
       "mode": "live_locked",
       "engineVersion": "2.0",
-      "lockedAt": "2026-12-30T05:47:34.621Z",
+      "lockedAt": "2026-12-30T06:05:13.732Z",
       "groupSizeK": 20,
       "strategies": {
         "balanced_v1": {
@@ -9027,7 +9027,7 @@
       "deadline": 1798828200000,
       "mode": "live_locked",
       "engineVersion": "2.0",
-      "lockedAt": "2026-12-30T05:47:35.349Z",
+      "lockedAt": "2026-12-30T06:05:13.083Z",
       "groupSizeK": 12,
       "strategies": {
         "balanced_v1": {
@@ -9265,7 +9265,7 @@
     "18": {
       "event": 18,
       "roundId": "2026-18",
-      "updatedAt": "2026-12-30T05:47:31.843Z",
+      "updatedAt": "2026-12-30T05:59:39.204Z",
       "sampleCount": 62,
       "metrics": {
         "fpl": {

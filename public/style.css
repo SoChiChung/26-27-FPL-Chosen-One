@@ -1,85 +1,10 @@
 /* ==========================================================================
-   CHOSEN ONE LAB · TOY NEO-BRUTALIST EDITION
-   Inspired by bilibili.com/toy/intro:
-   Graph-paper cream canvas, crisp 2px ink borders, 0px corners,
+   CHOSEN ONE LAB · CREAM TOY NEO-BRUTALIST EDITION
+   Warm cream graph-paper canvas, crisp 2px ink borders, 0px corners,
    hard offset shadows, retro pastel window chrome, pop accents.
    ========================================================================== */
 
 :root,
-[data-theme="toy-pop"] {
-  --bg: #FDFCF8;
-  --grid-line: rgba(24, 25, 28, 0.055);
-  --surface: #FFFFFF;
-  --surface-2: #F6F5F0;
-  --ink: #18191C;
-  --muted: #666B73;
-  --line: #18191C;
-  --line-soft: rgba(24, 25, 28, 0.16);
-  --line-strong: #18191C;
-
-  /* Signature Bilibili TOY Pop Palette */
-  --cyan: #00AEEC;
-  --pink: #FF6699;
-  --yellow: #FFDF3B;
-  --green: #22C55E;
-  --purple: #9353FF;
-
-  /* Semantic tokens */
-  --accent: #00AEEC;
-  --accent-ink: #FFFFFF;
-  --accent-soft: #E6F7FF;
-  --accent-border: #18191C;
-  --green-ink: #0E7A40;
-  --green-soft: #E8FAF0;
-  --red: #E11D48;
-  --red-soft: #FFF0F5;
-
-  /* Pastel Window Titlebar Tints */
-  --tint-ice: #E6F7FF;
-  --tint-pink: #FFF0F5;
-  --tint-mint: #E8FAF0;
-  --tint-butter: #FFF8D6;
-  --tint-lavender: #F3EEFF;
-
-  /* Neo-Brutalist Hard Offset Shadows */
-  --shadow-sm: 3px 3px 0 #18191C;
-  --shadow: 4px 4px 0 #18191C;
-  --shadow-lg: 6px 6px 0 #18191C;
-}
-
-[data-theme="deep-teal"] {
-  --bg: #0D3439;
-  --grid-line: rgba(246, 239, 226, 0.06);
-  --surface: #124046;
-  --surface-2: #174C53;
-  --ink: #F6EFE2;
-  --muted: rgba(246, 239, 226, 0.68);
-  --line: #F6EFE2;
-  --line-soft: rgba(246, 239, 226, 0.18);
-  --line-strong: #F6EFE2;
-  --cyan: #38BDF8;
-  --pink: #FB7185;
-  --yellow: #FACC15;
-  --green: #4ADEA8;
-  --purple: #A78BFA;
-  --accent: #F47B2A;
-  --accent-ink: #1B0E05;
-  --accent-soft: rgba(244, 123, 42, 0.18);
-  --accent-border: #F6EFE2;
-  --green-ink: #4ADEA8;
-  --green-soft: rgba(74, 222, 168, 0.15);
-  --red: #FF7B7B;
-  --red-soft: rgba(255, 123, 123, 0.16);
-  --tint-ice: #174C53;
-  --tint-pink: #2D2638;
-  --tint-mint: #124740;
-  --tint-butter: #3A3820;
-  --tint-lavender: #27274A;
-  --shadow-sm: 3px 3px 0 #051619;
-  --shadow: 4px 4px 0 #051619;
-  --shadow-lg: 6px 6px 0 #051619;
-}
-
 [data-theme="cream-yellow"] {
   --bg: #FFF5D1;
   --grid-line: rgba(66, 17, 1, 0.06);
@@ -1231,6 +1156,15 @@ select, input[type="number"], input[type="search"], input[type="password"] {
 }
 .avatar-sm { width: 32px; height: 38px; }
 .avatar-xs { width: 24px; height: 28px; border-width: 1.5px; }
+.avatar-portrait {
+  width: 142px;
+  height: 172px;
+  object-fit: cover;
+  object-position: top center;
+  border: 2.5px solid var(--line);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--line);
+}
 .avatar-fallback {
   display: grid;
   place-items: center;
@@ -1354,16 +1288,67 @@ select, input[type="number"], input[type="search"], input[type="password"] {
   font-size: 0.76rem;
 }
 
+.radar-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.radar-time-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
 .counter-pick-box {
   border: 2px solid var(--line);
   background: var(--tint-butter);
-  padding: 14px 16px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  text-align: center;
+  gap: 12px;
 }
-.counter-pick-hero { display: flex; align-items: center; gap: 10px; font-size: 0.94rem; }
+.counter-pick-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.counter-pick-name {
+  font-size: 1.12rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.counter-pick-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.counter-pick-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--line);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.counter-pick-stat-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
 /* ==================== 03 · POOL & TABLES ==================== */
 .pool-top5-controls { display: flex; align-items: center; gap: 8px; }

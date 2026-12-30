@@ -1192,7 +1192,7 @@
       "isBrawl": true,
       "event": 19,
       "mode": "live_locked",
-      "lockedAt": "2026-12-30T05:47:35.222Z",
+      "lockedAt": "2026-12-30T06:05:14.216Z",
       "settled": false,
       "branches": {
         "v3_2_baseline": {
@@ -1274,7 +1274,7 @@
       "isBrawl": false,
       "event": 19,
       "mode": "live_locked",
-      "lockedAt": "2026-12-30T05:47:35.944Z",
+      "lockedAt": "2026-12-30T06:05:13.538Z",
       "settled": false,
       "branches": {
         "v3_2_baseline": {
@@ -1349,5 +1349,5 @@
       "metrics": null
     }
   },
-  "updatedAt": "2026-12-30T05:47:35.944Z"
+  "updatedAt": "2026-12-30T06:05:14.216Z"
 }

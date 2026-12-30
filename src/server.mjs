@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { IS_SERVERLESS, ROOT, getAppConfig } from './config.mjs';
+import { IS_SERVERLESS, ROOT, getAppConfig, readDataJson, writeDataJson } from './config.mjs';
 import { loadFplData, loadOddsAndElevenify, loadWhoScoredProfile, toFloat } from './data-sources.mjs';
 import { getSharedChosen1Client } from './chosen1-client.mjs';
 import {
@@ -132,6 +132,35 @@ function compareSubmittedVsRecommended(round, submittedPicks = {}, recommendedPi
 }
 
 let dashboardCache = new Map();
+const FROZEN_SNAPSHOT_VERSION = 'v4.2-toy-2';
+
+function frozenSnapshotRelPath(roundId) {
+  const safe = String(roundId || '').replace(/[^a-zA-Z0-9._-]+/g, '_');
+  return path.join('data', 'cache', `dashboard-${safe}.json`);
+}
+
+function loadFrozenRoundSnapshot(roundId) {
+  if (!roundId) return null;
+  const snap = readDataJson(frozenSnapshotRelPath(roundId), null);
+  if (!snap || snap.snapshotVersion !== FROZEN_SNAPSHOT_VERSION || !snap.data?.leagueBundles) {
+    return null;
+  }
+  return snap.data;
+}
+
+function saveFrozenRoundSnapshot(roundId, data) {
+  if (!roundId || !data?.activeRound?.isDeadlinePassed || !data?.activeRound?.final) return;
+  try {
+    writeDataJson(frozenSnapshotRelPath(roundId), {
+      snapshotVersion: FROZEN_SNAPSHOT_VERSION,
+      savedAt: new Date().toISOString(),
+      roundId,
+      data,
+    });
+  } catch {
+    // non-fatal cache write error
+  }
+}
 
 export async function buildDashboardPayload({
   requestedRoundId = null,
@@ -579,6 +608,7 @@ export async function buildDashboardPayload({
           archetype: fx.archetype,
           revealed: hasRevealed,
           forecastMode: lockedSnap?.mode || 'live_forecast',
+          forecastAt: lockedSnap?.lockedAt || new Date().toISOString(),
           forecastRadar: radarWithCodes,
           actualCollisions,
           actualCountsByPlayerId,
@@ -746,17 +776,41 @@ export async function handleRequest(req, res) {
       const roundId = url.searchParams.get('round') || null;
       const leagueId = url.searchParams.get('league') || null;
       const forceRefresh = url.searchParams.get('refresh') === '1';
-      const cacheKey = `${roundId || '__default__'}:${leagueId || '__default__'}`;
+      const cacheKey = roundId || '__default__';
       const hit = dashboardCache.get(cacheKey);
-      if (!forceRefresh && hit && Date.now() - hit.at < 45_000) {
-        return sendJson(res, 200, hit.data);
+      const hitTtl = hit?.data?.activeRound?.isDeadlinePassed
+        ? hit.data.activeRound.final
+          ? 24 * 60 * 60_000
+          : 5 * 60_000
+        : 45_000;
+      if (!forceRefresh && hit && Date.now() - hit.at < hitTtl) {
+        const respData = leagueId ? { ...hit.data, activeLeagueId: Number(leagueId) } : hit.data;
+        return sendJson(res, 200, respData);
       }
+
+      // Fast-path: for already settled & final post-DDL rounds, serve directly from frozen disk snapshot
+      if (!forceRefresh && roundId) {
+        const frozen = loadFrozenRoundSnapshot(roundId);
+        if (frozen) {
+          dashboardCache.set(cacheKey, { at: Date.now(), data: frozen });
+          const respData = leagueId ? { ...frozen, activeLeagueId: Number(leagueId) } : frozen;
+          return sendJson(res, 200, respData);
+        }
+      }
+
       const data = await buildDashboardPayload({
         requestedRoundId: roundId,
         requestedLeagueId: leagueId,
         forceRefresh,
       });
+      const resolvedKey = data.activeRound?.id || cacheKey;
       dashboardCache.set(cacheKey, { at: Date.now(), data });
+      if (resolvedKey !== cacheKey) {
+        dashboardCache.set(resolvedKey, { at: Date.now(), data });
+      }
+      if (data.activeRound?.isDeadlinePassed && data.activeRound?.final) {
+        saveFrozenRoundSnapshot(data.activeRound.id, data);
+      }
       return sendJson(res, 200, data);
     }
 
