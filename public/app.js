@@ -5,8 +5,10 @@ import {
   sanitizeFilename,
   triggerBlobDownload,
 } from '/share-card.js';
+import { LegoProgressController } from '/lego-loader.js';
 
 const $ = id => document.getElementById(id);
+const legoLoader = new LegoProgressController($('lego-loading-canvas'), $('loading-status'));
 
 const state = {
   dashboard: null,
@@ -15,8 +17,9 @@ const state = {
   activeSection: 'lineup', // lineup | forecasts | pool | review
   activeViewTab: 'recommended', // recommended | submitted | matrix
   selectedForecastFixtureId: null,
-  oppStyleFilter: 'all', // all | strong_haul | weak_cold | chalk | mid | cold
-  openAccNames: null, // Set of currently expanded accordion opponent names
+  oppStyleFilter: 'all', // all | cunning | strong_haul | weak_cold | chalk | mid | cold
+  toyLayoutGrid: false,
+  currentDetailOppName: null,
   shareCurrent: null, // { blob, url, filename, oppName }
   recPage: 0,
   top5Page: 0,
@@ -51,14 +54,33 @@ function getActiveBundle() {
   return d.leagueBundles?.[String(state.activeLeagueId)] || d.leagueBundles?.[String(d.activeLeagueId)] || Object.values(d.leagueBundles || {})[0] || null;
 }
 
+window.__avatarFallback = function avatarFallback(img) {
+  const code = img.dataset.code;
+  const step = Number(img.dataset.step || 0);
+  const fallbacks = [
+    `https://resources.premierleague.com/premierleague/photos/players/110x140/p${code}.png`,
+    `https://resources.premierleague.com/premierleague25/photos/players/250x250/${code}.png`,
+    `https://resources.premierleague.com/premierleague/photos/players/250x250/p${code}.png`,
+  ];
+  if (code && step < fallbacks.length) {
+    img.dataset.step = String(step + 1);
+    img.src = fallbacks[step];
+    return;
+  }
+  const div = document.createElement('div');
+  div.className = `${img.className} avatar-fallback`;
+  div.textContent = img.dataset.initials || '?';
+  img.replaceWith(div);
+};
+
 function playerAvatarHtml(player, cls = 'avatar') {
   const code = Number(player?.code);
   const initials = String(player?.name || '?').slice(0, 2).toUpperCase();
   if (!code || !Number.isFinite(code)) {
     return `<div class="${cls} avatar-fallback">${escapeHtml(initials)}</div>`;
   }
-  const url = `https://resources.premierleague.com/premierleague/photos/players/110x140/p${code}.png`;
-  return `<img class="${cls}" src="${url}" alt="${escapeHtml(player.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;${cls} avatar-fallback&quot;>${escapeHtml(initials)}</div>'">`;
+  const url = `https://resources.premierleague.com/premierleague25/photos/players/110x140/${code}.png`;
+  return `<img class="${cls}" src="${url}" data-code="${code}" data-step="0" data-initials="${escapeHtml(initials)}" alt="${escapeHtml(player.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__avatarFallback(this)">`;
 }
 
 function formatDateShort(ms) {
@@ -73,10 +95,10 @@ function formatDateShort(ms) {
 
 /* ==================== THEME ==================== */
 function applyTheme(theme) {
-  const valid = ['deep-teal', 'cream-yellow', 'burgundy', 'deep-purple'];
-  const t = valid.includes(theme) ? theme : 'deep-teal';
+  const valid = ['toy-pop', 'deep-teal', 'cream-yellow'];
+  const t = valid.includes(theme) ? theme : 'toy-pop';
   document.documentElement.setAttribute('data-theme', t);
-  localStorage.setItem('chosen1_theme', t);
+  localStorage.setItem('chosen1_theme_v2', t);
   document.querySelectorAll('[data-theme-pick]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.themePick === t);
   });
@@ -86,6 +108,12 @@ function applyTheme(theme) {
 async function loadDashboard({ roundId = null, leagueId = null, refresh = false } = {}) {
   $('loading-banner').classList.remove('hidden');
   $('app-content').classList.add('hidden');
+  const statusEl = $('loading-status');
+  if (statusEl) statusEl.classList.remove('is-error');
+  const retryBtn = $('loading-retry');
+  if (retryBtn) retryBtn.classList.add('hidden');
+  legoLoader.start();
+
   try {
     const qs = new URLSearchParams();
     if (roundId) qs.set('round', roundId);
@@ -94,9 +122,12 @@ async function loadDashboard({ roundId = null, leagueId = null, refresh = false 
     const res = await fetch(`/api/dashboard?${qs.toString()}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    await legoLoader.finish();
     setDashboardData(data, leagueId ?? data.activeLeagueId);
   } catch (err) {
-    $('loading-banner').textContent = `加载失败：${err.message}`;
+    legoLoader.fail(`加载失败：${err.message}`);
+    if (statusEl) statusEl.classList.add('is-error');
+    if (retryBtn) retryBtn.classList.remove('hidden');
   }
 }
 
@@ -123,7 +154,6 @@ function switchLeagueInstant(leagueId) {
   state.top5Page = 0;
   state.candidatePage = 1;
   state.selectedForecastFixtureId = null;
-  state.openAccNames = null;
   renderLeagueSwitcher(state.dashboard);
   renderActiveLeagueAll();
 }
@@ -524,16 +554,95 @@ function buildOpponent10MatchMap(bundle) {
   return byOpp;
 }
 
+function buildOpponentPersonaPoster(opp, prof) {
+  const cunGroup = prof?.cunningGroup || opp?.cunningGroup || 'adaptive';
+  const swGroup = prof?.strongWeakGroup || opp?.strongWeakGroup || 'balanced';
+  const styleRaw = String(opp?.styleTag || prof?.styleTag || '社区双峰先验');
+  const posTag = prof?.posTag || opp?.posTag || '位置均衡';
+  const avgOwn = prof?.avgOwnershipPct != null ? `均持 ${prof.avgOwnershipPct}%` : '样本采集中';
+  const collRate = prof?.collisionRatePct != null ? `撞车率 ${prof.collisionRatePct}%` : '';
+  const trend = prof?.trendTag || prof?.timingTag || prof?.priceTag || '策略稳定';
+
+  let category = '中温实力';
+  let tintClass = 'tint-lavender';
+  let bgClass = 'bg-editorial';
+  let pillClass = 'pill-purple';
+  let slogan = '中温实力，稳健吃分';
+
+  if (cunGroup === 'cunning') {
+    category = '狡诈变招';
+    tintClass = 'tint-pink';
+    bgClass = 'bg-pink-pop';
+    pillClass = 'pill-pink';
+    slogan = '撞痛就变招，专偷次热盲区';
+  } else if (swGroup === 'strong_haul') {
+    category = '强队暴分';
+    tintClass = 'tint-ice';
+    bgClass = 'bg-ice-wave';
+    pillClass = 'pill-cyan';
+    slogan = '重仓豪门，专吃强队暴分';
+  } else if (swGroup === 'weak_cold') {
+    category = '弱队博冷';
+    tintClass = 'tint-mint';
+    bgClass = 'bg-mint-grid';
+    pillClass = '';
+    slogan = '反买豪门，弱旅低负博冷';
+  } else if (styleRaw.includes('高热')) {
+    category = '高热追星';
+    tintClass = 'tint-butter';
+    bgClass = 'bg-stripes';
+    pillClass = 'pill-amber';
+    slogan = '顶流球星，稳字当头';
+  } else if (!styleRaw.includes('中温')) {
+    category = '极寒狙击';
+    tintClass = 'tint-mint';
+    bgClass = 'bg-mint-grid';
+    pillClass = '';
+    slogan = '人多的地方，我绝不去';
+  }
+
+  const pillText = [avgOwn, posTag].filter(Boolean).join(' · ');
+  const descParts = [
+    styleRaw,
+    prof?.strongWeakTag || opp?.strongWeakTag,
+    prof?.cunningTag || opp?.cunningTag,
+    posTag,
+    collRate,
+  ].filter(Boolean);
+  const styleSummary = [...new Set(descParts)].slice(0, 4).join(' · ');
+
+  return {
+    category,
+    tintClass,
+    bgClass,
+    pillClass,
+    slogan,
+    pillText,
+    footText: trend,
+    styleSummary,
+  };
+}
+
+function updateToyCarouselArrows() {
+  const track = $('opp-toy-track');
+  const prevBtn = $('toy-prev');
+  const nextBtn = $('toy-next');
+  if (!track || !prevBtn || !nextBtn) return;
+  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 2);
+  prevBtn.disabled = track.scrollLeft <= 2;
+  nextBtn.disabled = track.scrollLeft >= maxScroll;
+}
+
 function renderForecastsTab(bundle) {
   const list = bundle.opponentForecasts || [];
   const lgName = bundle.group?.name || '当前联赛';
-  $('forecast-section-title').textContent = `GW${bundle.activeRound.event} · ${lgName} 赛程撞车雷达与玩家预测`;
-  $('forecast-league-pill').textContent = `${lgName} · ${list[0]?.opponents?.length || 0} 位同组对手`;
+  $('forecast-section-title').textContent = `GW${bundle.activeRound.event} · ${lgName} 对手预测巡礼`;
+  $('forecast-league-pill').textContent = `${lgName} · ${list[0]?.opponents?.length || 0} 位对手`;
 
   if (!list.length) {
     $('forecast-fixture-pills').innerHTML = '';
     $('forecast-radar-banner').innerHTML = '<span class="muted">暂无本轮对手预测数据</span>';
-    $('opp-accordion-list').innerHTML = '';
+    $('opp-toy-track').innerHTML = '';
     return;
   }
 
@@ -582,7 +691,7 @@ function renderForecastsTab(bundle) {
           const [cleanName, rest] = String(raw).split('(#');
           const pMeta = lookupPlayerNumberMeta(bundle, cleanName);
           const chipLabel = `${pMeta.code}·${pMeta.displayName}${rest ? `(#${rest}` : ''}`;
-          return `<button type="button" class="who-jump" data-open-opp-modal="${escapeHtml(cleanName)}" title="点击查看 ${escapeHtml(pMeta.code)} ${escapeHtml(cleanName)} 的画像与历史选人">${escapeHtml(chipLabel)}</button>`;
+          return `<button type="button" class="who-jump" data-open-opp-detail="${escapeHtml(cleanName)}" title="点击查看 ${escapeHtml(pMeta.code)} ${escapeHtml(cleanName)} 的本轮预测详情">${escapeHtml(chipLabel)}</button>`;
         })
         .join('');
       const realCnt = Number(actCounts[String(h.playerId)] || 0);
@@ -625,7 +734,7 @@ function renderForecastsTab(bundle) {
 
   $('forecast-radar-banner').innerHTML = `
     <div class="radar-col">
-      <span class="eyebrow">PREDICTED COLLISION HOTSPOTS · ${escapeHtml(fxForecast.matchLabel)}${isRevealed ? '（DDL 后已自动拉取真实撞车对比）' : '（点击对手标签可弹窗看画像）'}</span>
+      <span class="eyebrow">PREDICTED COLLISION HOTSPOTS · ${escapeHtml(fxForecast.matchLabel)}${isRevealed ? '（DDL 后已自动拉取真实撞车对比）' : '（点击对手标签弹窗看 10 场预测）'}</span>
       <div class="radar-hotspots">${hotspots || '<span class="muted">本场预测分散，无显著撞车热点</span>'}</div>
       ${actualCollStripHtml}
     </div>
@@ -643,11 +752,11 @@ function renderForecastsTab(bundle) {
     }
   `;
 
-  $('forecast-radar-banner').querySelectorAll('[data-open-opp-modal]').forEach(btn => {
-    btn.addEventListener('click', () => openOpponentProfileModal(btn.dataset.openOppModal));
+  $('forecast-radar-banner').querySelectorAll('[data-open-opp-detail]').forEach(btn => {
+    btn.addEventListener('click', () => openOpponentForecastDetailModal(btn.dataset.openOppDetail));
   });
 
-  // ---------- 02B · Per-Player Pure 10-Match Top 1/2/3 Accordion ----------
+  // ---------- 02B · Bilibili "百万爆款 TOY" Opponent Prediction Cards ----------
   const opp10Map = buildOpponent10MatchMap(bundle);
   const profileByName = new Map((bundle.opponents?.profiles || []).map(p => [String(p.name).toLowerCase(), p]));
 
@@ -661,26 +770,25 @@ function renderForecastsTab(bundle) {
     return matchesOpponentFilter(o, prof, state.oppStyleFilter);
   });
 
-  if (!state.openAccNames) {
-    state.openAccNames = new Set(filteredOpps[0] ? [filteredOpps[0].name] : []);
-  }
+  const shell = $('toy-carousel-shell');
+  if (shell) shell.classList.toggle('is-grid', state.toyLayoutGrid);
+  const toggleBtn = $('toggle-toy-layout');
+  if (toggleBtn) toggleBtn.textContent = state.toyLayoutGrid ? '横滑轮播' : '平铺全部';
 
-  $('toggle-all-accordions').textContent =
-    filteredOpps.length > 0 && filteredOpps.every(o => state.openAccNames.has(o.name)) ? '全部收起' : '全部展开';
-
-  $('opp-accordion-list').innerHTML = filteredOpps.length
+  $('opp-toy-track').innerHTML = filteredOpps.length
     ? filteredOpps
         .map((opp, idx) => {
           const prof = profileByName.get(String(opp.name).toLowerCase());
-          const isOpen = state.openAccNames.has(opp.name);
+          const pMeta = lookupPlayerNumberMeta(bundle, opp.name, idx);
+          const poster = buildOpponentPersonaPoster(opp, prof);
           const avgCov =
             opp.matches.reduce((s, m) => s + Number(m.top3CoveragePct || 0), 0) / Math.max(1, opp.matches.length);
 
-          // Count overlaps with our picks AND post-DDL Top-3 hits if revealed
           let clashCount = 0;
           let revealedCount = 0;
           let anyMatchRevealed = false;
           let hitTop3Count = 0;
+          let hitTop1Count = 0;
           for (const m of opp.matches) {
             const mpPick = myPicksByFx.get(Number(m.fixtureId));
             if (mpPick && m.top3.some(x => Number(x.playerId) === Number(mpPick.id))) clashCount++;
@@ -688,167 +796,216 @@ function renderForecastsTab(bundle) {
               anyMatchRevealed = true;
               if (m.actualPick) {
                 revealedCount++;
-                if (m.actualPick.hitRank != null) hitTop3Count++;
+                if (m.actualPick.hitRank != null) {
+                  hitTop3Count++;
+                  if (Number(m.actualPick.hitRank) === 1) hitTop1Count++;
+                }
               }
             }
           }
 
-          const pMeta = lookupPlayerNumberMeta(bundle, opp.name, idx);
-          const aliasBadge =
-            prof?.aliases?.length ? `<span class="acc-alias">曾用名 ${escapeHtml(prof.aliases[0])}</span>` : '';
-          const swGroup = prof?.strongWeakGroup || opp.strongWeakGroup || 'balanced';
-          const swTag = prof?.strongWeakTag || opp.strongWeakTag || '强弱均衡派';
-          const swPillClass = swGroup === 'strong_haul' ? 'trait-pill is-strong-haul' : swGroup === 'weak_cold' ? 'trait-pill is-weak-cold' : 'trait-pill';
-          const cunGroup = prof?.cunningGroup || opp.cunningGroup || 'adaptive';
-          const cunTag = prof?.cunningTag || opp.cunningTag || null;
-          const cunPillHtml =
-            cunTag && cunGroup === 'cunning'
-              ? `<span class="trait-pill is-strong-haul">${escapeHtml(cunTag)}</span>`
-              : cunTag && cunGroup === 'steady'
-                ? `<span class="trait-pill is-weak-cold">${escapeHtml(cunTag)}</span>`
-                : '';
-          const tag1 = prof?.posTag || opp.posTag || '位置均衡';
-          const tag2 = prof?.trendTag || (prof?.avgOwnershipPct != null ? `均持 ${prof.avgOwnershipPct}%` : '新进同组');
-          const statusTag =
-            revealedCount > 0
-              ? `<span class="${hitTop3Count > 0 ? 'tag-safe' : 'tag-miss'}">Top-3 命中 ${hitTop3Count}/${revealedCount}</span>`
-              : anyMatchRevealed
-                ? '<span class="tag-miss">本轮未提交</span>'
-                : clashCount === 0
-                  ? '<span class="tag-safe">10场0重叠</span>'
-                  : `<span class="tag-warn">重叠 ${clashCount} 场</span>`;
-
-          const cellsHtml = opp.matches
-            .map(m => {
-              const mpPick = myPicksByFx.get(Number(m.fixtureId));
-              const maxP = Math.max(15, ...m.top3.map(x => Number(x.probPct || 0)));
-              const act = m.revealed ? m.actualPick : null;
-              const matchedTop3 = act && act.hitRank != null;
-
-              const rowsHtml = m.top3
-                .map(x => {
-                  const isClash = mpPick && Number(x.playerId) === Number(mpPick.id);
-                  const isExactHit = act && Number(act.playerId) === Number(x.playerId);
-                  const isAllMiss = act && !matchedTop3;
-                  const wPct = Math.min(100, Math.max(8, (Number(x.probPct) / maxP) * 100));
-                  const checkHtml = isExactHit
-                    ? '<span class="verdict-ok" title="预测命中！">✓</span>'
-                    : isAllMiss
-                      ? '<span class="verdict-no" title="未命中">✗</span>'
-                      : act
-                        ? '<span class="verdict-dim">—</span>'
-                        : '';
-                  return `
-                    <div class="t3-row ${isExactHit ? 'is-hit-row' : isAllMiss ? 'is-miss-row' : ''}">
-                      <span class="t3-rank">#${x.rank}</span>
-                      <div class="t3-player-cell">
-                        ${playerAvatarHtml(x, 'avatar avatar-xs')}
-                        <span class="t3-name ${isClash ? 'is-clash' : ''}" title="${escapeHtml(x.name)} (${x.pos}/${x.ownership}%)">${escapeHtml(x.name)}<small>${escapeHtml(x.pos)}/${x.ownership}%</small></span>
-                      </div>
-                      <div class="t3-bar"><div class="t3-bar-fill" style="width:${wPct.toFixed(1)}%"></div></div>
-                      <span class="t3-pct">${x.probPct}%</span>
-                      <span class="t3-verdict">${checkHtml}</span>
-                    </div>
-                  `;
-                })
-                .join('');
-
-              const realAnswerHtml =
-                act && !matchedTop3
-                  ? `<div class="real-answer-row">
-                      <span class="real-answer-label">真实答案</span>
-                      <div class="real-answer-player">
-                        ${playerAvatarHtml(act, 'avatar avatar-xs')}
-                        <b>${escapeHtml(act.name)}</b>
-                        <small class="muted">${escapeHtml(act.pos)}/${act.ownership}%</small>
-                      </div>
-                      ${act.collided ? `<span class="tag-warn">实撞 ×${act.colliderCount}</span>` : '<span class="tag-safe">独选</span>'}
-                    </div>`
-                  : act && matchedTop3
-                    ? `<div class="real-answer-row is-hit">
-                        <span class="mark-ok">✓ 命中 #${act.hitRank}</span>
-                        <small class="muted">${act.collided ? `该球员实撞 ×${act.colliderCount}人` : '该球员独选'}</small>
-                      </div>`
-                    : m.revealed
-                      ? `<div class="real-answer-row">
-                          <span class="real-answer-label">未提交</span>
-                          <small class="muted">该玩家本场未交卷</small>
-                        </div>`
-                      : '';
-
-              return `
-                <div class="match-pred-cell ${act ? (matchedTop3 ? 'is-cell-hit' : 'is-cell-miss') : ''}">
-                  <div class="match-pred-head">
-                    <span class="match-pred-title">${escapeHtml(m.matchLabel)}</span>
-                    <span class="match-pred-cov">Top-3 覆盖 ${m.top3CoveragePct}%</span>
-                  </div>
-                  <div class="t3-rows">${rowsHtml}</div>
-                  ${realAnswerHtml}
-                </div>
-              `;
-            })
-            .join('');
+          let metricHtml = '';
+          let ctaLabel = '查看 10 场预测';
+          if (revealedCount > 0) {
+            const numCls = hitTop3Count >= 3 ? 'is-hot' : hitTop3Count === 0 ? 'is-zero' : '';
+            const top1Sub = hitTop1Count > 0 ? ` · 含Top-1×${hitTop1Count}` : '';
+            metricHtml = `
+              <span class="toy-metric-num ${numCls}">${hitTop3Count} / ${revealedCount}</span>
+              <span class="toy-metric-unit">场 Top-3 命中${top1Sub}</span>
+            `;
+            ctaLabel = '核对预测 vs 实际';
+          } else if (anyMatchRevealed) {
+            metricHtml = `
+              <span class="toy-metric-num is-zero">0 / 10</span>
+              <span class="toy-metric-unit">本轮未提交选人</span>
+            `;
+            ctaLabel = '查看预测记录';
+          } else {
+            metricHtml = `
+              <span class="toy-metric-num">${avgCov.toFixed(1)}%</span>
+              <span class="toy-metric-unit">Top-3 预测覆盖 · ${clashCount === 0 ? '0重叠' : `重叠${clashCount}场`}</span>
+            `;
+            ctaLabel = '查看 10 场预测';
+          }
 
           return `
-            <details class="player-acc" data-acc-name="${escapeHtml(opp.name)}" ${isOpen ? 'open' : ''}>
-              <summary class="player-acc-head">
-                <div class="acc-idx-box" title="固定玩家编号 ${escapeHtml(pMeta.code)}${pMeta.rank ? ` · 总榜第 ${pMeta.rank} 名` : ''}">
-                  <span class="acc-idx">${escapeHtml(pMeta.code)}</span>
-                  <small class="acc-rank-sub">${pMeta.rank ? `榜#${pMeta.rank}` : '新进'}</small>
-                </div>
-                <div class="acc-ident">
-                  <div class="acc-name-row">
-                    <span class="acc-name" title="${escapeHtml(opp.name)}">${escapeHtml(pMeta.displayName)}</span>
-                    ${pMeta.points != null ? `<span class="acc-pts">${pMeta.points.toFixed(1)}分</span>` : ''}
-                    ${aliasBadge}
-                  </div>
-                  <span class="acc-style">${escapeHtml(opp.styleTag || '社区双峰先验')}</span>
-                </div>
-                <div class="acc-tags">
-                  ${cunPillHtml}
-                  <span class="${swPillClass}">${escapeHtml(swTag)}</span>
-                  <span class="trait-pill">${escapeHtml(tag1)}</span>
-                  <span class="trait-pill">${escapeHtml(tag2)}</span>
-                  ${statusTag}
-                </div>
-                <div class="acc-right-meta">
-                  <button type="button" class="btn btn-ghost btn-sm" data-share-opp="${escapeHtml(opp.name)}" title="生成 5 列大字号预测与实际答案分享图">分享卡片</button>
-                  <button type="button" class="btn btn-outline btn-sm" data-open-profile="${escapeHtml(opp.name)}">画像与历史 →</button>
-                </div>
-                <span class="acc-chevron" title="均覆盖 ${avgCov.toFixed(1)}%">▾</span>
-              </summary>
-              <div class="player-acc-body">
-                <div class="ten-match-grid">${cellsHtml}</div>
+            <article class="toy-opp-card" data-toy-opp="${escapeHtml(opp.name)}">
+              <div class="win-bar ${poster.tintClass}">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-badge">${escapeHtml(poster.category)}</span>
               </div>
-            </details>
+
+              <div class="toy-card-body">
+                <!-- Pure-CSS Typographic Persona Poster Placeholder (Zero Avatar Images Needed) -->
+                <div class="toy-poster ${poster.bgClass}">
+                  <div class="poster-top">
+                    <span class="poster-code">${escapeHtml(pMeta.code)}</span>
+                    <span class="poster-rank">${pMeta.rank ? `总榜 #${pMeta.rank}` : '新进同组'}</span>
+                  </div>
+                  <div class="poster-center">
+                    <p class="poster-slogan">${escapeHtml(poster.slogan)}</p>
+                    <span class="poster-pill ${poster.pillClass}">${escapeHtml(poster.pillText)}</span>
+                  </div>
+                  <div class="poster-foot">${escapeHtml(poster.footText)}</div>
+                </div>
+
+                <div class="toy-meta">
+                  <div class="toy-title-row">
+                    <h3 class="toy-title" title="${escapeHtml(opp.name)}">${escapeHtml(pMeta.code)} · ${escapeHtml(pMeta.displayName)}</h3>
+                    ${pMeta.points != null ? `<span class="toy-pts">${pMeta.points.toFixed(1)}分</span>` : ''}
+                  </div>
+                  <div class="toy-metric">${metricHtml}</div>
+                  <p class="toy-desc" title="${escapeHtml(poster.styleSummary)}">${escapeHtml(poster.styleSummary)}</p>
+                </div>
+
+                <button type="button" class="toy-cta-btn" data-open-toy-detail="${escapeHtml(opp.name)}">${ctaLabel}</button>
+              </div>
+            </article>
           `;
         })
         .join('')
     : '<div class="swiss-box muted">当前筛选流派下无对手</div>';
 
-  $('opp-accordion-list').querySelectorAll('details.player-acc').forEach(det => {
-    det.addEventListener('toggle', () => {
-      const nm = det.dataset.accName;
-      if (det.open) state.openAccNames.add(nm);
-      else state.openAccNames.delete(nm);
-    });
+  $('opp-toy-track').querySelectorAll('[data-open-toy-detail]').forEach(btn => {
+    btn.addEventListener('click', () => openOpponentForecastDetailModal(btn.dataset.openToyDetail));
   });
 
-  $('opp-accordion-list').querySelectorAll('[data-open-profile]').forEach(btn => {
-    btn.addEventListener('click', ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openOpponentProfileModal(btn.dataset.openProfile);
-    });
-  });
+  requestAnimationFrame(updateToyCarouselArrows);
+}
 
-  $('opp-accordion-list').querySelectorAll('[data-share-opp]').forEach(btn => {
-    btn.addEventListener('click', ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openPlayerShareModal(btn.dataset.shareOpp);
-    });
-  });
+function openOpponentForecastDetailModal(oppName) {
+  const bundle = getActiveBundle();
+  if (!bundle) return;
+  const key = String(oppName).toLowerCase();
+  const opp = buildOpponent10MatchMap(bundle).get(key);
+  if (!opp) {
+    showToast('未找到该对手的本轮预测详情');
+    return;
+  }
+  const prof = (bundle.opponents?.profiles || []).find(p => String(p.name).toLowerCase() === key);
+  const pMeta = lookupPlayerNumberMeta(bundle, opp.name);
+  const poster = buildOpponentPersonaPoster(opp, prof);
+  const myPicksByFx = new Map((bundle.activeStrategy?.matchPicks || []).map(m => [Number(m.fixtureId), m.pick]));
+
+  state.currentDetailOppName = opp.name;
+
+  let revealedCount = 0;
+  let hitTop3Count = 0;
+  let hitTop1Count = 0;
+  let clashCount = 0;
+  const avgCov =
+    opp.matches.reduce((s, m) => s + Number(m.top3CoveragePct || 0), 0) / Math.max(1, opp.matches.length);
+
+  const cellsHtml = opp.matches
+    .map(m => {
+      const mpPick = myPicksByFx.get(Number(m.fixtureId));
+      if (mpPick && m.top3.some(x => Number(x.playerId) === Number(mpPick.id))) clashCount++;
+      const maxP = Math.max(15, ...m.top3.map(x => Number(x.probPct || 0)));
+      const act = m.revealed ? m.actualPick : null;
+      const matchedTop3 = act && act.hitRank != null;
+      if (act) {
+        revealedCount++;
+        if (matchedTop3) {
+          hitTop3Count++;
+          if (Number(act.hitRank) === 1) hitTop1Count++;
+        }
+      }
+
+      const rowsHtml = m.top3
+        .map(x => {
+          const isClash = mpPick && Number(x.playerId) === Number(mpPick.id);
+          const isExactHit = act && Number(act.playerId) === Number(x.playerId);
+          const isAllMiss = act && !matchedTop3;
+          const wPct = Math.min(100, Math.max(8, (Number(x.probPct) / maxP) * 100));
+          const checkHtml = isExactHit
+            ? '<span class="verdict-ok" title="预测命中！">✓</span>'
+            : isAllMiss
+              ? '<span class="verdict-no" title="未命中">✗</span>'
+              : act
+                ? '<span class="verdict-dim">—</span>'
+                : '';
+          return `
+            <div class="t3-row ${isExactHit ? 'is-hit-row' : isAllMiss ? 'is-miss-row' : ''}">
+              <span class="t3-rank">#${x.rank}</span>
+              <div class="t3-player-cell">
+                ${playerAvatarHtml(x, 'avatar avatar-xs')}
+                <span class="t3-name ${isClash ? 'is-clash' : ''}" title="${escapeHtml(x.name)} (${x.pos}/${x.ownership}%)">${escapeHtml(x.name)}<small>${escapeHtml(x.pos)}/${x.ownership}%</small></span>
+              </div>
+              <div class="t3-bar"><div class="t3-bar-fill" style="width:${wPct.toFixed(1)}%"></div></div>
+              <span class="t3-pct">${x.probPct}%</span>
+              <span class="t3-verdict">${checkHtml}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      const realAnswerHtml =
+        act && !matchedTop3
+          ? `<div class="real-answer-row">
+              <span class="real-answer-label">实际选人</span>
+              <div class="real-answer-player">
+                ${playerAvatarHtml(act, 'avatar avatar-xs')}
+                <b>${escapeHtml(act.name)}</b>
+                <small class="muted">${escapeHtml(act.pos)}/${act.ownership}%</small>
+              </div>
+              ${act.collided ? `<span class="tag-warn">实撞 ×${act.colliderCount}</span>` : '<span class="tag-safe">独选</span>'}
+            </div>`
+          : act && matchedTop3
+            ? `<div class="real-answer-row is-hit">
+                <span class="mark-ok">✓ 命中预测 #${act.hitRank}（${escapeHtml(act.name)}）</span>
+                <small class="muted">${act.collided ? `实撞 ×${act.colliderCount}人` : '独选'}</small>
+              </div>`
+            : m.revealed
+              ? `<div class="real-answer-row">
+                  <span class="real-answer-label">未提交</span>
+                  <small class="muted">该对手本场未交卷</small>
+                </div>`
+              : '';
+
+      return `
+        <div class="match-pred-cell ${act ? (matchedTop3 ? 'is-cell-hit' : 'is-cell-miss') : ''}">
+          <div class="match-pred-head">
+            <span class="match-pred-title">${escapeHtml(m.matchLabel)}</span>
+            <span class="match-pred-cov">Top-3 覆盖 ${m.top3CoveragePct}%</span>
+          </div>
+          <div class="t3-rows">${rowsHtml}</div>
+          ${realAnswerHtml}
+        </div>
+      `;
+    })
+    .join('');
+
+  const winbar = $('opp-detail-winbar');
+  if (winbar) winbar.className = `win-bar ${poster.tintClass}`;
+  $('opp-detail-badge').textContent = poster.category;
+  $('opp-detail-eyebrow').textContent = `GW${bundle.activeRound.event} · ${bundle.group?.name || ''} · ${pMeta.code}${pMeta.rank ? ` (总榜 #${pMeta.rank})` : ''}`;
+  $('opp-detail-title').textContent = `${pMeta.code} · ${pMeta.displayName} — 本轮预测 vs 实际详情`;
+
+  const statBlock =
+    revealedCount > 0
+      ? `<div class="opp-detail-stat"><b>${hitTop3Count}/${revealedCount}</b><span>场 Top-3 命中${hitTop1Count > 0 ? `（含 Top-1 命中 ${hitTop1Count} 场）` : ''}</span></div>`
+      : `<div class="opp-detail-stat"><b>${avgCov.toFixed(1)}%</b><span>赛前 Top-3 平均覆盖 · 与我方重叠 ${clashCount} 场</span></div>`;
+
+  const tags = [
+    prof?.styleTag || opp.styleTag,
+    prof?.strongWeakTag || opp.strongWeakTag,
+    prof?.cunningTag || opp.cunningTag,
+    prof?.posTag || opp.posTag,
+    prof?.avgOwnershipPct != null ? `均持 ${prof.avgOwnershipPct}%` : null,
+  ].filter(Boolean);
+
+  $('opp-detail-body').innerHTML = `
+    <div class="opp-detail-summary">
+      ${statBlock}
+      <div class="opp-detail-tags">
+        ${tags.map(t => `<span class="trait-pill">${escapeHtml(t)}</span>`).join('')}
+      </div>
+    </div>
+    ${prof?.tacticalRead ? `<div class="info-panel"><b>应对读牌：</b>${escapeHtml(prof.tacticalRead)}</div>` : ''}
+    <div class="ten-match-grid">${cellsHtml}</div>
+  `;
+
+  $('opp-forecast-detail-dialog').showModal();
 }
 
 async function openPlayerShareModal(oppName) {
@@ -1768,6 +1925,7 @@ function bindEvents() {
   });
 
   $('refresh-data').addEventListener('click', () => loadDashboard({ roundId: state.activeRoundId, leagueId: state.activeLeagueId, refresh: true }));
+  $('loading-retry')?.addEventListener('click', () => loadDashboard({ roundId: state.activeRoundId, leagueId: state.activeLeagueId, refresh: true }));
   $('quick-sync-top').addEventListener('click', openSubmitDialog);
   $('submit-lineup').addEventListener('click', openSubmitDialog);
   $('confirm-submit-lineup').addEventListener('click', executeSubmitToChosen1);
@@ -1777,6 +1935,42 @@ function bindEvents() {
   $('close-audit-opp').addEventListener('click', () => $('audit-opp-dialog').close());
   $('close-opp-profile').addEventListener('click', () => $('opp-profile-dialog').close());
   $('close-share-card').addEventListener('click', () => $('share-card-dialog').close());
+  $('close-opp-detail').addEventListener('click', () => $('opp-forecast-detail-dialog').close());
+
+  $('opp-detail-open-profile').addEventListener('click', () => {
+    if (!state.currentDetailOppName) return;
+    $('opp-forecast-detail-dialog').close();
+    openOpponentProfileModal(state.currentDetailOppName);
+  });
+  $('opp-detail-open-share').addEventListener('click', () => {
+    if (!state.currentDetailOppName) return;
+    $('opp-forecast-detail-dialog').close();
+    openPlayerShareModal(state.currentDetailOppName);
+  });
+
+  $('toggle-toy-layout').addEventListener('click', () => {
+    state.toyLayoutGrid = !state.toyLayoutGrid;
+    renderForecastsTab(getActiveBundle());
+  });
+
+  const toyTrack = $('opp-toy-track');
+  if (toyTrack) {
+    toyTrack.addEventListener('scroll', updateToyCarouselArrows, { passive: true });
+  }
+  $('toy-prev').addEventListener('click', () => {
+    const track = $('opp-toy-track');
+    if (!track) return;
+    const card = track.querySelector('.toy-opp-card');
+    const step = (card ? card.offsetWidth : 360) + 22;
+    track.scrollBy({ left: -step, behavior: 'smooth' });
+  });
+  $('toy-next').addEventListener('click', () => {
+    const track = $('opp-toy-track');
+    if (!track) return;
+    const card = track.querySelector('.toy-opp-card');
+    const step = (card ? card.offsetWidth : 360) + 22;
+    track.scrollBy({ left: step, behavior: 'smooth' });
+  });
 
   $('pack-all-shares').addEventListener('click', packAllPlayerShareCards);
   $('share-pack-all-from-modal').addEventListener('click', packAllPlayerShareCards);
@@ -1806,20 +2000,10 @@ function bindEvents() {
       renderForecastsTab(getActiveBundle());
     });
   });
-
-  $('toggle-all-accordions').addEventListener('click', () => {
-    const bundle = getActiveBundle();
-    if (!bundle) return;
-    const profileByName = new Map((bundle.opponents?.profiles || []).map(p => [String(p.name).toLowerCase(), p]));
-    const allOpps = [...buildOpponent10MatchMap(bundle).values()].filter(o =>
-      matchesOpponentFilter(o, profileByName.get(String(o.name).toLowerCase()), state.oppStyleFilter)
-    );
-    const allOpen = allOpps.length > 0 && allOpps.every(o => state.openAccNames?.has(o.name));
-    state.openAccNames = allOpen ? new Set() : new Set(allOpps.map(o => o.name));
-    renderForecastsTab(bundle);
-  });
 }
 
-applyTheme(localStorage.getItem('chosen1_theme') || 'deep-teal');
+// Always default to the new TOY theme unless the user explicitly picked one of the current valid themes
+const savedTheme = localStorage.getItem('chosen1_theme_v2');
+applyTheme(savedTheme || 'toy-pop');
 bindEvents();
 loadDashboard();

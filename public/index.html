@@ -1,21 +1,42 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="deep-teal">
+<html lang="zh-CN" data-theme="toy-pop">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chosen One · Swiss Decision Lab</title>
+  <title>Chosen One · TOY 博弈实验室</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="shell">
-    <!-- Swiss Top Bar: Brand + Theme Switcher + Primary Dual-Sync CTA -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-index">C1</span>
-        <div>
-          <strong class="brand-name">CHOSEN ONE LAB</strong>
-          <small class="brand-meta" id="account-meta">正在连接账号…</small>
+  <!-- Sticky Neo-Brutalist Top Navbar (inspired by bilibili TOY) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="pixel-logo" aria-hidden="true">
+            <i class="px-c"></i><i class="px-p"></i><i class="px-y"></i>
+            <i class="px-g"></i><i class="px-v"></i><i class="px-c"></i>
+          </span>
+          <div class="brand-text">
+            <strong class="brand-name">CHOSEN ONE <span class="brand-tag">LAB</span></strong>
+            <small class="brand-meta" id="account-meta">正在连接账号…</small>
+          </div>
         </div>
+
+        <nav class="toy-nav" id="main-nav" role="tablist" aria-label="工作区模块">
+          <button type="button" class="swiss-nav-btn active" data-section="lineup">
+            <span class="nav-label">本轮方案</span>
+          </button>
+          <button type="button" class="swiss-nav-btn" data-section="forecasts">
+            <span class="nav-label">对手预测</span>
+            <span class="nav-badge" id="nav-opp-count">11人</span>
+          </button>
+          <button type="button" class="swiss-nav-btn" data-section="pool">
+            <span class="nav-label">球员池</span>
+          </button>
+          <button type="button" class="swiss-nav-btn" data-section="review">
+            <span class="nav-label">复盘排行</span>
+          </button>
+        </nav>
       </div>
 
       <div class="topbar-right">
@@ -26,47 +47,49 @@
         </div>
 
         <div class="theme-switcher" role="group" aria-label="配色主题">
-          <button type="button" class="theme-btn active" data-theme-pick="deep-teal">深青</button>
+          <button type="button" class="theme-btn active" data-theme-pick="toy-pop">TOY</button>
+          <button type="button" class="theme-btn" data-theme-pick="deep-teal">深青</button>
           <button type="button" class="theme-btn" data-theme-pick="cream-yellow">奶油</button>
-          <button type="button" class="theme-btn" data-theme-pick="burgundy">酒红</button>
-          <button type="button" class="theme-btn" data-theme-pick="deep-purple">深紫</button>
         </div>
 
-        <button id="refresh-data" class="btn btn-ghost" type="button" title="刷新最新数据">↻</button>
-        <button id="quick-sync-top" class="btn btn-accent" type="button">同步双联赛 →</button>
+        <button id="refresh-data" class="icon-btn" type="button" title="刷新最新数据">↻</button>
+        <button id="quick-sync-top" class="btn btn-purple" type="button">同步双联赛 →</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Swiss Header Band: Round + Dual-League Switcher + 4-Tab Workspace Navigation -->
-    <section class="workspace-head">
-      <div class="workspace-head-row">
-        <div class="league-strip" id="league-switcher" role="tablist" aria-label="切换联赛"></div>
-        <div class="round-strip" id="round-tabs" role="tablist" aria-label="选择轮次"></div>
+  <div class="shell">
+    <!-- Neo-Brutalist Hero Band + League/Round Switcher -->
+    <section class="hero-band">
+      <div class="hero-top-row">
+        <div class="hero-headline-wrap">
+          <div class="hero-blocks" aria-label="Chosen One 博弈决策实验室">
+            <div class="hero-row">
+              <span class="hblock hb-cyan">把你的</span>
+              <span class="hblock hb-green hb-tilt">博弈</span>
+            </div>
+            <div class="hero-row">
+              <span class="hblock hb-yellow">做成</span>
+              <span class="hblock hb-pink">稳吃撞车池的</span>
+              <span class="hblock hb-white hb-mono">C1</span>
+            </div>
+          </div>
+          <p class="hero-sub">
+            基于异质对手画像与 Top-3 概率预测矩阵的英超 Chosen One 决策工作台。
+          </p>
+        </div>
+
+        <div class="hero-controls">
+          <div class="league-strip" id="league-switcher" role="tablist" aria-label="切换联赛"></div>
+          <div class="round-strip" id="round-tabs" role="tablist" aria-label="选择轮次"></div>
+        </div>
       </div>
-
-      <nav class="swiss-nav" id="main-nav" role="tablist" aria-label="工作区模块">
-        <button type="button" class="swiss-nav-btn active" data-section="lineup">
-          <span class="nav-num">01</span>
-          <span class="nav-label">本轮方案</span>
-        </button>
-        <button type="button" class="swiss-nav-btn" data-section="forecasts">
-          <span class="nav-num">02</span>
-          <span class="nav-label">对手 Top-3 预测</span>
-          <span class="nav-badge" id="nav-opp-count">11人</span>
-        </button>
-        <button type="button" class="swiss-nav-btn" data-section="pool">
-          <span class="nav-num">03</span>
-          <span class="nav-label">球员池与 Top 5</span>
-        </button>
-        <button type="button" class="swiss-nav-btn" data-section="review">
-          <span class="nav-num">04</span>
-          <span class="nav-label">复盘与排行</span>
-        </button>
-      </nav>
     </section>
 
     <div id="loading-banner" class="loading-banner">
-      正在同步 FPL、Elevenify、赔率、WhoScored 与 Chosen 1 双联赛预测矩阵…
+      <canvas id="lego-loading-canvas" class="lego-loading-canvas" aria-label="乐高积木加载进度条"></canvas>
+      <p id="loading-status" class="loading-status">正在同步 FPL、Elevenify、赔率、WhoScored 与 Chosen 1 双联赛预测矩阵…</p>
+      <button id="loading-retry" class="btn btn-yellow btn-sm hidden" type="button">重新加载 ↻</button>
     </div>
 
     <main id="app-content" class="hidden">
@@ -80,99 +103,108 @@
           </div>
           <div class="section-intro-actions">
             <button type="button" id="toggle-tuning-drawer" class="btn btn-outline">⚙ 策略与权重调优</button>
-            <button type="button" id="submit-lineup" class="btn btn-accent">一口气同步双联赛方案 →</button>
+            <button type="button" id="submit-lineup" class="btn btn-purple">一口气同步双联赛方案 →</button>
           </div>
         </div>
 
-        <!-- Collapsible Strategy & Weights Tuning Drawer (keeps default screen clean!) -->
-        <section id="tuning-drawer" class="swiss-box tuning-drawer hidden">
-          <div class="tuning-row">
-            <label class="field">
-              <span>执行策略</span>
-              <select id="strategy-mode">
-                <option value="auto">自动择优（What-If 最高分）</option>
-                <option value="balanced_v1">[S1] 二阶画像均衡方案（分组赛主推）</option>
-                <option value="pool_scavenger">[S2] 分池食腐猎手（大乱斗主推）</option>
-                <option value="whoscored_lane">[S3] WhoScored 三路专杀</option>
-                <option value="blindspot_sniper">[S4] 次热门盲区狙击</option>
-                <option value="ceiling_supersub">[S5] 无上限爆点与 1.5x 奇兵</option>
-                <option value="custom">[CUS] 自定义权重</option>
-              </select>
-            </label>
-            <label class="field field-sm">
-              <span>联赛人数 K</span>
-              <input id="group-size-k" type="number" min="2" max="40" step="1" value="12">
-            </label>
-            <label class="field field-sm">
-              <span>防撞系数 α</span>
-              <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.05" value="1.25">
-            </label>
-            <div class="tuning-apply-wrap">
-              <span id="pending-hint" class="pending-hint hidden">参数已改，点击应用</span>
-              <button id="apply-prefs" class="btn btn-accent" type="button">应用并重算 ↻</button>
-            </div>
+        <!-- Collapsible Strategy & Weights Tuning Drawer -->
+        <section id="tuning-drawer" class="toy-window tuning-drawer hidden">
+          <div class="win-bar tint-lavender">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-badge">策略与权重调优</span>
           </div>
-
-          <div class="weights-grid">
-            <label class="weight-item">
-              <span>FPL 统计 <b id="w-fpl-pct">42%</b></span>
-              <div class="weight-inputs">
-                <input type="range" id="w-fpl" min="0" max="100" step="1">
-                <input type="number" id="w-fpl-num" min="0" max="100" step="1">
+          <div class="win-body">
+            <div class="tuning-row">
+              <label class="field">
+                <span>执行策略</span>
+                <select id="strategy-mode">
+                  <option value="auto">自动择优（What-If 最高分）</option>
+                  <option value="balanced_v1">[S1] 二阶画像均衡方案（分组赛主推）</option>
+                  <option value="pool_scavenger">[S2] 分池食腐猎手（大乱斗主推）</option>
+                  <option value="whoscored_lane">[S3] WhoScored 三路专杀</option>
+                  <option value="blindspot_sniper">[S4] 次热门盲区狙击</option>
+                  <option value="ceiling_supersub">[S5] 无上限爆点与 1.5x 奇兵</option>
+                  <option value="custom">[CUS] 自定义权重</option>
+                </select>
+              </label>
+              <label class="field field-sm">
+                <span>联赛人数 K</span>
+                <input id="group-size-k" type="number" min="2" max="40" step="1" value="12">
+              </label>
+              <label class="field field-sm">
+                <span>防撞系数 α</span>
+                <input id="anti-alpha" type="number" min="0.4" max="5.0" step="0.05" value="1.25">
+              </label>
+              <div class="tuning-apply-wrap">
+                <span id="pending-hint" class="pending-hint hidden">参数已改，点击应用</span>
+                <button id="apply-prefs" class="btn btn-yellow" type="button">应用并重算 ↻</button>
               </div>
-            </label>
-            <label class="weight-item">
-              <span>WhoScored <b id="w-whoscored-pct">28%</b></span>
-              <div class="weight-inputs">
-                <input type="range" id="w-whoscored" min="0" max="100" step="1">
-                <input type="number" id="w-whoscored-num" min="0" max="100" step="1">
-              </div>
-            </label>
-            <label class="weight-item">
-              <span>Elevenify <b id="w-elevenify-pct">18%</b></span>
-              <div class="weight-inputs">
-                <input type="range" id="w-elevenify" min="0" max="100" step="1">
-                <input type="number" id="w-elevenify-num" min="0" max="100" step="1">
-              </div>
-            </label>
-            <label class="weight-item">
-              <span>市场赔率 <b id="w-odds-pct">12%</b></span>
-              <div class="weight-inputs">
-                <input type="range" id="w-odds" min="0" max="100" step="1">
-                <input type="number" id="w-odds-num" min="0" max="100" step="1">
-              </div>
-            </label>
-          </div>
-
-          <div class="constraints-grid">
-            <div class="constraint-col">
-              <label for="must-search">Must Have（锁定必选）</label>
-              <input id="must-search" type="search" placeholder="输入球员名锁定…">
-              <div id="must-results" class="search-dropdown hidden"></div>
-              <div id="must-chips" class="chip-row"></div>
             </div>
-            <div class="constraint-col">
-              <label for="exclude-search">Exclude（排除拉黑）</label>
-              <input id="exclude-search" type="search" placeholder="输入球员名排除…">
-              <div id="exclude-results" class="search-dropdown hidden"></div>
-              <div id="exclude-chips" class="chip-row"></div>
+
+            <div class="weights-grid">
+              <label class="weight-item">
+                <span>FPL 统计 <b id="w-fpl-pct">42%</b></span>
+                <div class="weight-inputs">
+                  <input type="range" id="w-fpl" min="0" max="100" step="1">
+                  <input type="number" id="w-fpl-num" min="0" max="100" step="1">
+                </div>
+              </label>
+              <label class="weight-item">
+                <span>WhoScored <b id="w-whoscored-pct">28%</b></span>
+                <div class="weight-inputs">
+                  <input type="range" id="w-whoscored" min="0" max="100" step="1">
+                  <input type="number" id="w-whoscored-num" min="0" max="100" step="1">
+                </div>
+              </label>
+              <label class="weight-item">
+                <span>Elevenify <b id="w-elevenify-pct">18%</b></span>
+                <div class="weight-inputs">
+                  <input type="range" id="w-elevenify" min="0" max="100" step="1">
+                  <input type="number" id="w-elevenify-num" min="0" max="100" step="1">
+                </div>
+              </label>
+              <label class="weight-item">
+                <span>市场赔率 <b id="w-odds-pct">12%</b></span>
+                <div class="weight-inputs">
+                  <input type="range" id="w-odds" min="0" max="100" step="1">
+                  <input type="number" id="w-odds-num" min="0" max="100" step="1">
+                </div>
+              </label>
+            </div>
+
+            <div class="constraints-grid">
+              <div class="constraint-col">
+                <label for="must-search">Must Have（锁定必选）</label>
+                <input id="must-search" type="search" placeholder="输入球员名锁定…">
+                <div id="must-results" class="search-dropdown hidden"></div>
+                <div id="must-chips" class="chip-row"></div>
+              </div>
+              <div class="constraint-col">
+                <label for="exclude-search">Exclude（排除拉黑）</label>
+                <input id="exclude-search" type="search" placeholder="输入球员名排除…">
+                <div id="exclude-results" class="search-dropdown hidden"></div>
+                <div id="exclude-chips" class="chip-row"></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Airy 3-Column Swiss KPI Strip -->
+        <!-- 3-Column Neo-Brutalist KPI Cards -->
         <div class="kpi-grid-3">
-          <div class="kpi-cell">
+          <div class="kpi-cell kpi-cyan">
+            <span class="kpi-mark mark-cyan"></span>
             <span class="eyebrow">EXPECTED VALUE</span>
             <strong id="kpi-total-ev">—</strong>
             <small id="kpi-base-xp">自身期望 — · GW17+ 无单场上限</small>
           </div>
-          <div class="kpi-cell">
+          <div class="kpi-cell kpi-green">
+            <span class="kpi-mark mark-green"></span>
             <span class="eyebrow">UNIQUE SURVIVAL</span>
             <strong id="kpi-survival">—</strong>
             <small id="kpi-group-k">基于异质对手预测矩阵</small>
           </div>
-          <div class="kpi-cell">
+          <div class="kpi-cell kpi-pink">
+            <span class="kpi-mark mark-pink"></span>
             <span class="eyebrow">GW17 WEIGHTED POOL BONUS</span>
             <strong id="kpi-pool-gain">—</strong>
             <small>撞选人数÷独选人数×得分（含 ≥10 分结界 / ≥15 分闪卡）</small>
@@ -205,44 +237,53 @@
 
       <!-- ==================== 02 · 对手 TOP-3 预测 (FORECASTS) ==================== -->
       <section class="tab-panel hidden" id="panel-forecasts">
-        <div class="section-intro">
-          <div>
-            <p class="eyebrow">02A · FIXTURE COLLISION RADAR</p>
-            <h1 id="forecast-section-title">本轮赛程撞车雷达与玩家全图景预测</h1>
-            <p class="lead" id="forecast-section-sub">上方按赛程查看多人 Top-3 扎堆撞率；下方点开任意玩家手风琴查看其本轮完整 10 场 Top 1–3 预测，点击「画像与历史」弹窗查看深度选人分析。</p>
+        <!-- 02B FIRST: Bilibili "百万爆款 Toy" Style Opponent Prediction Showcase -->
+        <div class="toy-showcase-module">
+          <div class="toy-showcase-head">
+            <div>
+              <p class="eyebrow">OPPONENT SCOUTING SHOWCASE</p>
+              <h1 id="forecast-section-title">同组对手预测巡礼</h1>
+            </div>
+            <p class="toy-showcase-note" id="forecast-section-sub">
+              每张卡片展示该对手本轮命中情况与个人风格，点开下方按钮查看 10 场预测与实际选人详情。
+            </p>
           </div>
-          <div class="forecast-meta-pill" id="forecast-league-pill">—</div>
+
+          <div class="acc-toolbar">
+            <div class="acc-filter-pills" id="opp-style-filters">
+              <button type="button" class="subtab active" data-style-filter="all">全部</button>
+              <button type="button" class="subtab" data-style-filter="cunning">狡诈变招</button>
+              <button type="button" class="subtab" data-style-filter="strong_haul">强队暴分</button>
+              <button type="button" class="subtab" data-style-filter="weak_cold">弱队博冷</button>
+              <button type="button" class="subtab" data-style-filter="chalk">高热追星</button>
+              <button type="button" class="subtab" data-style-filter="mid">中温实力</button>
+              <button type="button" class="subtab" data-style-filter="cold">极寒/两极</button>
+            </div>
+            <div class="acc-controls">
+              <span class="forecast-meta-pill" id="forecast-league-pill">—</span>
+              <button type="button" class="btn btn-outline btn-sm" id="toggle-toy-layout" title="切换横滑轮播或平铺网格">平铺全部</button>
+              <button type="button" class="btn btn-yellow btn-sm" id="pack-all-shares" title="将当前同组所有玩家的 5 列大字号预测对比卡打包为 ZIP 下载">打包分享图 (ZIP)</button>
+            </div>
+          </div>
+
+          <!-- Horizontal 3-Up Carousel (or Grid when toggled) -->
+          <div class="toy-carousel-shell" id="toy-carousel-shell">
+            <button type="button" class="toy-arrow toy-arrow-prev" id="toy-prev" aria-label="看前一批">‹</button>
+            <div class="toy-works-track" id="opp-toy-track" role="region" aria-label="同组对手预测卡片"></div>
+            <button type="button" class="toy-arrow toy-arrow-next" id="toy-next" aria-label="看后一批">›</button>
+          </div>
         </div>
 
         <!-- 02A: 10-Fixture Interactive Selector + Match Collision Hotspot Radar -->
         <div class="radar-module">
-          <div class="fixture-pill-bar" id="forecast-fixture-pills" role="tablist" aria-label="选择赛程查看撞车热点"></div>
-          <div class="radar-banner" id="forecast-radar-banner"></div>
-        </div>
-
-        <!-- 02B: Per-Player Accordion (Full Scouting Profile + All 10 Matches Top 1/2/3 Blueprint) -->
-        <div class="accordion-module">
-          <div class="acc-toolbar">
+          <div class="block-head">
             <div>
-              <p class="eyebrow">02B · PLAYER SCOUTING &amp; 10-MATCH BLUEPRINT</p>
-              <h2 class="acc-heading">同组玩家画像与全 10 场预测手风琴</h2>
-            </div>
-            <div class="acc-controls">
-              <div class="acc-filter-pills" id="opp-style-filters">
-                <button type="button" class="subtab active" data-style-filter="all">全部</button>
-                <button type="button" class="subtab" data-style-filter="cunning">狡诈变招</button>
-                <button type="button" class="subtab" data-style-filter="strong_haul">强队暴分</button>
-                <button type="button" class="subtab" data-style-filter="weak_cold">弱队博冷</button>
-                <button type="button" class="subtab" data-style-filter="chalk">高热追星</button>
-                <button type="button" class="subtab" data-style-filter="mid">中温实力</button>
-                <button type="button" class="subtab" data-style-filter="cold">极寒/两极</button>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="toggle-all-accordions">全部展开</button>
-              <button type="button" class="btn btn-accent btn-sm" id="pack-all-shares" title="将当前同组所有玩家的 5 列大字号预测对比卡打包为 ZIP 下载">一键打包分享图 (ZIP)</button>
+              <p class="eyebrow">FIXTURE COLLISION RADAR</p>
+              <h2>本轮 10 场赛程撞车雷达</h2>
             </div>
           </div>
-
-          <div class="player-acc-list" id="opp-accordion-list"></div>
+          <div class="fixture-pill-bar" id="forecast-fixture-pills" role="tablist" aria-label="选择赛程查看撞车热点"></div>
+          <div class="radar-banner" id="forecast-radar-banner"></div>
         </div>
       </section>
 
@@ -299,8 +340,8 @@
           </div>
 
           <div class="pagination-bar">
-            <button id="cand-prev" class="btn btn-ghost" type="button">← 上一页</button>
-            <button id="cand-next" class="btn btn-ghost" type="button">下一页 →</button>
+            <button id="cand-prev" class="btn btn-outline btn-sm" type="button">← 上一页</button>
+            <button id="cand-next" class="btn btn-outline btn-sm" type="button">下一页 →</button>
           </div>
         </div>
       </section>
@@ -316,13 +357,9 @@
           <span class="forecast-meta-pill" id="whatif-rounds-badge">已追踪 0 轮</span>
         </div>
 
-        <!-- Block A: Clean Opponent Top-3 Forecast Audit -->
         <section class="swiss-box review-block" id="forecast-audit-panel"></section>
-
-        <!-- Block A2: Multi-Model Experiment Branches Directional Observation & Backfill -->
         <section class="swiss-box review-block" id="branch-tracker-panel"></section>
 
-        <!-- Block B: 2-Column Clean Split (What-If 5-Strategy Table + League Standings) -->
         <div class="review-split">
           <section class="swiss-box review-block">
             <div class="block-head">
@@ -364,13 +401,46 @@
     </main>
 
     <footer class="site-footer">
-      <span>CHOSEN ONE LAB · SWISS EDITION</span>
+      <span>CHOSEN ONE LAB · TOY EDITION</span>
       <span id="data-source-footer">Market Value = 0% · GW17+ 人数加权分池 &amp; 无上限引擎</span>
     </footer>
   </div>
 
+  <!-- Signature 5-Color Pixel Footer Stripe (bilibili TOY style) -->
+  <div class="foot-strip" aria-hidden="true">
+    <span class="fs-cyan"></span>
+    <span class="fs-pink"></span>
+    <span class="fs-yellow"></span>
+    <span class="fs-green"></span>
+    <span class="fs-purple"></span>
+  </div>
+
+  <!-- NEW: Opponent 10-Match Prediction vs Actual Detail Dialog (opened from Toy Card CTA) -->
+  <dialog id="opp-forecast-detail-dialog" class="swiss-dialog swiss-dialog-wide">
+    <div class="win-bar tint-ice" id="opp-detail-winbar">
+      <span class="win-dots"><i></i><i></i><i></i></span>
+      <span class="win-badge" id="opp-detail-badge">预测 vs 实际</span>
+    </div>
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow" id="opp-detail-eyebrow">OPPONENT PREDICTION VS ACTUAL</p>
+        <h3 id="opp-detail-title">对手本轮 10 场预测详情</h3>
+      </div>
+      <div class="dialog-head-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="opp-detail-open-share">分享卡片</button>
+        <button type="button" class="btn btn-yellow btn-sm" id="opp-detail-open-profile">画像与历史 →</button>
+        <button type="button" class="icon-btn" id="close-opp-detail">✕</button>
+      </div>
+    </div>
+    <div id="opp-detail-body" class="dialog-body"></div>
+  </dialog>
+
   <!-- Match Detail Dialog (Single Match Breakdown + Lock Must-Have) -->
   <dialog id="detail-dialog" class="swiss-dialog">
+    <div class="win-bar tint-butter">
+      <span class="win-dots"><i></i><i></i><i></i></span>
+      <span class="win-badge">单场决策拆解</span>
+    </div>
     <div class="dialog-head">
       <div>
         <p class="eyebrow" id="detail-eyebrow">MATCH BREAKDOWN</p>
@@ -383,6 +453,10 @@
 
   <!-- Opponent Full Scouting Profile + Historical Picks + Forecast Modal -->
   <dialog id="opp-profile-dialog" class="swiss-dialog swiss-dialog-wide">
+    <div class="win-bar tint-pink">
+      <span class="win-dots"><i></i><i></i><i></i></span>
+      <span class="win-badge">深度画像档案</span>
+    </div>
     <div class="dialog-head">
       <div>
         <p class="eyebrow" id="opp-profile-eyebrow">OPPONENT SCOUTING DOSSIER</p>
@@ -395,6 +469,10 @@
 
   <!-- 5-Column Large-Font Player Forecast Share Card Modal -->
   <dialog id="share-card-dialog" class="swiss-dialog swiss-dialog-share">
+    <div class="win-bar tint-mint">
+      <span class="win-dots"><i></i><i></i><i></i></span>
+      <span class="win-badge">高清分享卡</span>
+    </div>
     <div class="dialog-head">
       <div>
         <p class="eyebrow" id="share-card-eyebrow">5-COLUMN FORECAST SHARE CARD</p>
@@ -407,17 +485,21 @@
         <img id="share-card-preview" alt="5列玩家预测分享图预览">
       </div>
       <div class="dialog-actions share-dialog-actions">
-        <button type="button" class="btn btn-ghost" id="share-pack-all-from-modal">一键打包全部 (ZIP)</button>
+        <button type="button" class="btn btn-outline" id="share-pack-all-from-modal">一键打包全部 (ZIP)</button>
         <div class="share-actions-right">
           <button type="button" class="btn btn-outline" id="share-copy-img">复制图片</button>
-          <button type="button" class="btn btn-accent" id="share-download-png">下载高清 PNG →</button>
+          <button type="button" class="btn btn-yellow" id="share-download-png">下载高清 PNG →</button>
         </div>
       </div>
     </div>
   </dialog>
 
-  <!-- Opponent 10-Match Audit Detail Dialog (keeps Review page airy!) -->
+  <!-- Opponent 10-Match Audit Detail Dialog -->
   <dialog id="audit-opp-dialog" class="swiss-dialog">
+    <div class="win-bar tint-lavender">
+      <span class="win-dots"><i></i><i></i><i></i></span>
+      <span class="win-badge">复盘核对</span>
+    </div>
     <div class="dialog-head">
       <div>
         <p class="eyebrow" id="audit-opp-eyebrow">OPPONENT AUDIT</p>
@@ -430,6 +512,10 @@
 
   <!-- Dual-League Sync Confirmation Dialog -->
   <dialog id="submit-confirm-dialog" class="swiss-dialog">
+    <div class="win-bar tint-ice">
+      <span class="win-dots"><i></i><i></i><i></i></span>
+      <span class="win-badge">双联赛加密同步</span>
+    </div>
     <div class="dialog-head">
       <div>
         <p class="eyebrow">DUAL-LEAGUE TIMELOCK SYNC</p>
@@ -444,8 +530,8 @@
     </div>
     <div id="submit-error" class="error-line"></div>
     <div class="dialog-actions">
-      <button type="button" class="btn btn-ghost" id="cancel-submit">取消</button>
-      <button type="button" class="btn btn-accent" id="confirm-submit-lineup">确认加密并同步</button>
+      <button type="button" class="btn btn-outline" id="cancel-submit">取消</button>
+      <button type="button" class="btn btn-purple" id="confirm-submit-lineup">确认加密并同步</button>
     </div>
   </dialog>
 

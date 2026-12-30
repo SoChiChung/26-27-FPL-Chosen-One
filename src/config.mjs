@@ -67,8 +67,24 @@ export function writeDataJson(relativePath, payload) {
   const fp = path.join(targetRoot, relativePath);
   const dir = path.dirname(fp);
   fs.mkdirSync(dir, { recursive: true });
-  const tmp = `${fp}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  fs.renameSync(tmp, fp);
+  const jsonStr = JSON.stringify(payload, null, 2) + '\n';
+  const nonce = `${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}`;
+  const tmp = `${fp}.${nonce}.tmp`;
+  try {
+    fs.writeFileSync(tmp, jsonStr, 'utf8');
+    fs.renameSync(tmp, fp);
+  } catch (err) {
+    // Windows Defender / indexer / concurrent readers can transiently block renameSync with EPERM/EBUSY
+    try {
+      if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+    } catch {
+      // ignore cleanup error
+    }
+    if (err && (err.code === 'EPERM' || err.code === 'EBUSY' || err.code === 'EACCES')) {
+      fs.writeFileSync(fp, jsonStr, 'utf8');
+    } else {
+      throw err;
+    }
+  }
   return fp;
 }

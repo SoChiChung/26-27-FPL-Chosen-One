@@ -930,7 +930,7 @@
             "179": 457,
             "180": 504
           },
-          "expectedEv": 42.46
+          "expectedEv": 42.45
         },
         "v4_2a_visual_only": {
           "primaryStratId": "balanced_v1",
@@ -946,7 +946,7 @@
             "179": 459,
             "180": 504
           },
-          "expectedEv": 42.59
+          "expectedEv": 42.57
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "balanced_v1",
@@ -962,7 +962,7 @@
             "179": 459,
             "180": 504
           },
-          "expectedEv": 42.98
+          "expectedEv": 42.96
         }
       },
       "metrics": {
@@ -1078,7 +1078,7 @@
             "179": 457,
             "180": 504
           },
-          "expectedEv": 44.44
+          "expectedEv": 44.43
         },
         "v4_2a_visual_only": {
           "primaryStratId": "pool_scavenger",
@@ -1110,7 +1110,7 @@
             "179": 459,
             "180": 112
           },
-          "expectedEv": 49.51
+          "expectedEv": 49.52
         }
       },
       "metrics": {
@@ -1192,7 +1192,7 @@
       "isBrawl": true,
       "event": 19,
       "mode": "live_locked",
-      "lockedAt": "2026-12-30T05:12:05.111Z",
+      "lockedAt": "2026-12-30T05:47:35.222Z",
       "settled": false,
       "branches": {
         "v3_2_baseline": {
@@ -1274,7 +1274,7 @@
       "isBrawl": false,
       "event": 19,
       "mode": "live_locked",
-      "lockedAt": "2026-12-30T05:12:05.785Z",
+      "lockedAt": "2026-12-30T05:47:35.944Z",
       "settled": false,
       "branches": {
         "v3_2_baseline": {
@@ -1349,5 +1349,5 @@
       "metrics": null
     }
   },
-  "updatedAt": "2026-12-30T05:12:05.785Z"
+  "updatedAt": "2026-12-30T05:47:35.944Z"
 }
