@@ -49,7 +49,7 @@ async function main() {
         .map(h => `${h.name}(${h.top3Mentions}人Top3/撞${h.collideProbPct}%)`)
         .join(', ');
       console.log(
-        `    ${mp.homeTeam.abbr} vs ${mp.awayTeam.abbr} -> ${p.name} (${p.teamAbbr}/${p.pos}, own=${p.ownership}%, ${p.top3Mentions}人Top3指向, surv=${p.survivalPct}%, E[X]=${p.expectedOwnPts}, +pool=${p.expectedPoolShare}, EV=${p.ev}) | 预测对手扎堆: ${topHot || '分散'}`
+        `    ${mp.homeTeam.abbr} vs ${mp.awayTeam.abbr} -> ${p.name} (${p.teamAbbr}/${p.pos}, own=${p.ownership}%, ${p.top3Mentions}人Top3指向, surv=${p.survivalPct}%, E[X]=${p.expectedOwnPts}, p10=${p.haul10Pct}%, +pool=${p.expectedPoolShare}, EV=${p.ev}) | 预测对手扎堆: ${topHot || '分散'}`
       );
     }
 

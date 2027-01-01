@@ -6,6 +6,14 @@ const CS_POINTS = { GKP: 4.0, DEF: 4.0, MID: 1.0, FWD: 0.0 };
 const POS_PPG_PRIOR = { GKP: 3.45, DEF: 3.35, MID: 3.55, FWD: 3.65 };
 const POS_XG_SHARE_PRIOR = { GKP: 0.0, DEF: 0.04, MID: 0.14, FWD: 0.27 };
 const POS_XA_SHARE_PRIOR = { GKP: 0.005, DEF: 0.06, MID: 0.16, FWD: 0.10 };
+// Aligned with FPL AI Manager's non_market_shares (strictly 0% Market Value):
+// GKP/DEF lean on macro clean-sheet odds; MID/FWD lean on WhoScored 6-GW attack/lane distribution + FPL form/ep_next.
+const POS_EXPERT_SHARES = {
+  GKP: { fpl: 0.18, elevenify: 0.34, odds: 0.24, whoscored: 0.24 },
+  DEF: { fpl: 0.20, elevenify: 0.28, odds: 0.20, whoscored: 0.32 },
+  MID: { fpl: 0.34, elevenify: 0.16, odds: 0.12, whoscored: 0.38 },
+  FWD: { fpl: 0.38, elevenify: 0.15, odds: 0.11, whoscored: 0.36 },
+};
 
 function clip(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));
@@ -26,10 +34,10 @@ export const STRATEGY_PROFILES = {
     id: 'balanced_v1',
     code: 'S1',
     name: '二阶画像均衡方案',
-    badge: '分组赛主推 · GW17新规',
-    description: 'GW17 无上限 + 人数加权分池模型：结合近轮衰减对手画像，在分散局强抓 0 重叠高分主力冲无上限爆发，在踩踏局稳吃加权撞车池。',
+    badge: '分组赛主推 · 防撞高xP',
+    description: '防撞第一要义 + 融合预计 FPL 分（WhoScored 近6轮分路 × FPL AI Manager）+ 十分率安全垫：坚决避开 3 人以上扎堆火坑，在 0–1 人指向安全区优选高预计分与高十分率主力。',
     weights: { fpl: 0.44, elevenify: 0.16, odds: 0.12, whoscored: 0.28 },
-    antiCollisionAlpha: 1.06,
+    antiCollisionAlpha: 1.08,
     minStartProb: 0.65,
     superSubMultiplier: 1.05,
     modeType: 'balanced',
@@ -50,8 +58,8 @@ export const STRATEGY_PROFILES = {
     id: 'whoscored_lane',
     code: 'S3',
     name: 'WhoScored 三路专杀',
-    badge: 'GW11-16 战术错位',
-    description: '重仓最新 GW11-GW16 三路攻防镜像错位与定位球空霸特征，借无 20 分上限新规放大单场战术克制爆点。',
+    badge: 'GW13-18 战术错位',
+    description: '重仓最新 GW13-GW18 三路攻防镜像错位与定位球空霸特征，结合位置加权预计 FPL 分数与十分率模型放大单场战术克制爆点。',
     weights: { fpl: 0.26, elevenify: 0.12, odds: 0.10, whoscored: 0.52 },
     antiCollisionAlpha: 1.10,
     minStartProb: 0.62,
@@ -175,27 +183,42 @@ export function computeWhoScoredMatchXp({
 
   const ownAttOp = ownTeam.attack?.open_play || {};
   const ownOpShotsPm = toFloat(ownAttOp.shots_pm, lgShotsPm);
+  const ownShotsLane = ownAttOp.shots_by_lane_pm || {};
+  const ownKpLane = ownAttOp.kp_by_lane_pm || {};
   const teamEcosystemMult = clip(Math.pow(ownOpShotsPm / lgShotsPm, 0.30), 0.80, 1.16);
 
   const laneShotMult = {};
   const laneKpMult = {};
+  let teamLaneWeightedSum = 0;
+  let teamLaneWeightDenom = 0;
   for (const attLane of LANES) {
     const defLane = LANE_MIRROR[attLane];
-    const baseS = Math.max(0.6, toFloat(lgShotsLane[defLane], 2.0));
-    const baseK = Math.max(0.6, toFloat(lgKpLane[defLane], 2.2));
-    const concS = toFloat(oppShotsConcLane[defLane], baseS);
-    const concK = toFloat(oppKpConcLane[defLane], baseK);
+    const baseDefS = Math.max(0.6, toFloat(lgShotsLane[defLane], 2.0));
+    const baseDefK = Math.max(0.6, toFloat(lgKpLane[defLane], 2.2));
+    const baseAttS = Math.max(0.6, toFloat(lgShotsLane[attLane], 2.0));
+    const baseAttK = Math.max(0.6, toFloat(lgKpLane[attLane], 2.2));
+    const concS = toFloat(oppShotsConcLane[defLane], baseDefS);
+    const concK = toFloat(oppKpConcLane[defLane], baseDefK);
+    const ownS = toFloat(ownShotsLane[attLane], baseAttS);
+    const ownK = toFloat(ownKpLane[attLane], baseAttK);
+    // Team 6-GW attack-lane funneling × Opponent 6-GW mirrored defensive-lane leakage
+    const ownShotTilt = clip(Math.pow((ownS + 0.8 * baseAttS) / (1.8 * baseAttS), 0.22), 0.88, 1.14);
+    const ownKpTilt = clip(Math.pow((ownK + 0.8 * baseAttK) / (1.8 * baseAttK), 0.22), 0.88, 1.14);
     laneShotMult[attLane] = clip(
-      Math.pow((concS + 0.5 * baseS) / (1.5 * baseS), 0.65) * oppGoalLeakMult,
+      Math.pow((concS + 0.5 * baseDefS) / (1.5 * baseDefS), 0.65) * oppGoalLeakMult * ownShotTilt,
       0.64,
-      1.50
+      1.55
     );
     laneKpMult[attLane] = clip(
-      Math.pow((concK + 0.5 * baseK) / (1.5 * baseK), 0.65) * oppGoalLeakMult,
+      Math.pow((concK + 0.5 * baseDefK) / (1.5 * baseDefK), 0.65) * oppGoalLeakMult * ownKpTilt,
       0.64,
-      1.50
+      1.55
     );
+    const laneVol = Math.max(0.2, ownS + ownK);
+    teamLaneWeightedSum += laneVol * (0.55 * laneShotMult[attLane] + 0.45 * laneKpMult[attLane]);
+    teamLaneWeightDenom += laneVol;
   }
+  const teamLaneSynergy = teamLaneWeightDenom > 0 ? clip(teamLaneWeightedSum / teamLaneWeightDenom, 0.78, 1.32) : 1.0;
 
   const oppSpConc = toFloat(oppDefSp.shots_pm, lgSpShotsPm);
   const spMult = clip(Math.pow((oppSpConc + 1.0) / (lgSpShotsPm + 1.0), 0.65), 0.72, 1.42);
@@ -203,11 +226,11 @@ export function computeWhoScoredMatchXp({
   if (!pWs) {
     const baseDefXp = Math.max(
       1.0,
-      2.0 + csPts - gcPen + bonusRate + dcPtsRate + (pos !== 'DEF' ? 0.20 : 0.08)
+      2.0 + csPts - gcPen + bonusRate + dcPtsRate + (pos !== 'DEF' ? 0.22 * teamLaneSynergy : 0.08 * teamLaneSynergy)
     );
     return {
-      wsXp: clip(0.75 * baseDefXp + 0.25 * fallbackXp, 0.8, 12.5),
-      matchupRatio: 1.0,
+      wsXp: clip(0.72 * baseDefXp + 0.28 * fallbackXp * clip(teamLaneSynergy, 0.90, 1.12), 0.8, 12.5),
+      matchupRatio: Number(teamLaneSynergy.toFixed(3)),
       hasPlayerWs: false,
     };
   }
@@ -1099,7 +1122,9 @@ export function evaluateRoundAllStrategies({
       if ((pos === 'MID' || pos === 'FWD') && fdr >= 4.0 && clubAttPower < 1.05) {
         fdrMult *= 0.80;
       }
-      const yFpl = clip(formBasePpg * fdrMult, 0.9, 12.5);
+      const statFplXp = clip(formBasePpg * fdrMult, 0.9, 12.5);
+      const epNextVal = fplP?.ep_next != null && toFloat(fplP.ep_next, 0) > 0 ? clip(toFloat(fplP.ep_next, 0), 0.5, 13.0) : null;
+      const yFpl = epNextVal != null ? clip(0.76 * statFplXp + 0.24 * epNextVal, 0.9, 12.5) : statFplXp;
 
       const projectFromTeamMacro = (lamInput, pCsInput) => {
         const fdrAttFactor = Math.max(0.52, 1.0 + 0.18 * (3.0 - fdr));
@@ -1321,6 +1346,61 @@ function buildPlayerScoreQuadrature(mu, playProb = 0.8) {
   ];
 }
 
+/**
+ * 平滑右偏 10+ 爆分概率（十分率 p10）与条件 10+ 均分模型：
+ * 结合预计 FPL 得分、位置右偏方差（MID/FWD 爆发尾部 > DEF > GKP）、WhoScored 分路错位、点球权与替补 1.5× 放大效应（替补拿 7 分即 10.5 分破结界），
+ * 精确刻画 GW17+ 规则下「撞选有效分 ≥10 分平分回血」的缓冲价值（同时严格保持反撞车优先）。
+ */
+function computeHaul10Stats({ y90, subCameoChosen1, avail, pos, wsMatchupRatio = 1.0, penaltiesOrder = null }) {
+  const health = clip(toFloat(avail?.health, 0.8), 0, 1);
+  const startP = clip(toFloat(avail?.startProb, 0.5), 0, 1);
+  const subP = clip(toFloat(avail?.subProb, 0.1), 0, 1 - startP);
+  if (health < 0.08 || startP + subP < 0.08) {
+    return { p10: 0, condMean10: 10.5 };
+  }
+  const posSpec = {
+    FWD: { center: 6.35, scale: 1.42, baseLift: 0.18 },
+    MID: { center: 6.50, scale: 1.45, baseLift: 0.12 },
+    DEF: { center: 7.05, scale: 1.50, baseLift: -0.05 },
+    GKP: { center: 7.45, scale: 1.55, baseLift: -0.25 },
+  }[pos] || { center: 6.60, scale: 1.45, baseLift: 0.0 };
+
+  const laneLift = clip((toFloat(wsMatchupRatio, 1.0) - 1.0) * 0.55, -0.18, 0.28);
+  const penLift = penaltiesOrder === 1 ? 0.18 : 0.0;
+
+  // 1) 首发登场破 10 分概率
+  const startLogit = (toFloat(y90, 0) - posSpec.center) / posSpec.scale + posSpec.baseLift + laneLift + penLift;
+  const p10IfStart = 1.0 / (1.0 + Math.exp(-startLogit));
+
+  // 2) 替补登场（1.5x 加成：原分 >= 7 即 10.5 分破结界！）破 10 分概率
+  const subMean15x = Math.max(0, toFloat(subCameoChosen1, 0));
+  const subCenter = pos === 'FWD' || pos === 'MID' ? 5.65 : 6.55;
+  const subLogit = (subMean15x - subCenter) / 1.35 + 0.5 * laneLift;
+  const p10IfSub = subMean15x >= 1.8 ? 1.0 / (1.0 + Math.exp(-subLogit)) : 0.005;
+
+  const p10 = clip(health * (startP * p10IfStart + subP * p10IfSub), 0.001, 0.62);
+  const effMu = health * (startP * toFloat(y90, 0) + subP * subMean15x);
+  const condMean10 = clip(11.1 + 0.52 * Math.max(0, effMu - 3.0) + (pos === 'MID' || pos === 'FWD' ? 0.45 : 0), 10.5, 16.5);
+  return { p10, condMean10 };
+}
+
+function resolvePosAwareWeights(baseW, pos, modeType) {
+  const posW = POS_EXPERT_SHARES[pos];
+  if (!posW || modeType === 'custom') return baseW;
+  // Blend 50% strategy weights + 50% FPL AI Manager position-aware weights (0% market value)
+  const blend = modeType === 'tactical' ? 0.30 : 0.50;
+  const keys = ['fpl', 'elevenify', 'odds', 'whoscored'];
+  const merged = {};
+  let sum = 0;
+  for (const k of keys) {
+    merged[k] = (1 - blend) * (baseW[k] || 0) + blend * (posW[k] || 0);
+    sum += merged[k];
+  }
+  return sum > 1e-6
+    ? Object.fromEntries(keys.map(k => [k, merged[k] / sum]))
+    : baseW;
+}
+
 function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17, mustHaveSet, excludeSet }) {
   const isGw17WeightedRule = Number(eventGw) >= 17;
   const isGw16FullPoolRule = Number(eventGw) === 16;
@@ -1336,11 +1416,12 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17
 
   for (const fx of fixturesEvaluated) {
     const scored = fx.candidates.map(c => {
+      const pw = resolvePosAwareWeights(w, c.pos, strat.modeType);
       const y90 =
-        w.fpl * c.experts90.fpl +
-        w.elevenify * c.experts90.elevenify +
-        w.odds * c.experts90.odds +
-        w.whoscored * c.experts90.whoscored;
+        pw.fpl * c.experts90.fpl +
+        pw.elevenify * c.experts90.elevenify +
+        pw.odds * c.experts90.odds +
+        pw.whoscored * c.experts90.whoscored;
 
       const nonApp90 = Math.max(0.2, y90 - 2.0);
       const subCameoRaw = 1.0 + 0.33 * nonApp90;
@@ -1353,12 +1434,23 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17
       const playProb = clip(c.availability.health * (c.availability.startProb + c.availability.subProb), 0, 1);
       const quad = buildPlayerScoreQuadrature(expectedOwnPts, playProb);
       const expectedCapped10 = quad.reduce((s, q) => s + q.w * Math.min(10.0, q.x), 0);
+      const haul10 = computeHaul10Stats({
+        y90,
+        subCameoChosen1,
+        avail: c.availability,
+        pos: c.pos,
+        wsMatchupRatio: c.wsMatchupRatio,
+        penaltiesOrder: c.penaltiesOrder,
+      });
 
       return {
         ...c,
         y90: Number(y90.toFixed(2)),
         expectedOwnPts: Number(expectedOwnPts.toFixed(2)),
         expectedCapped10,
+        haul10Prob: Number(haul10.p10.toFixed(4)),
+        haul10Pct: Number((haul10.p10 * 100).toFixed(1)),
+        _condMean10: haul10.condMean10,
         _quad: quad,
       };
     });
@@ -1456,12 +1548,31 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17
         reliabilityMult *= 0.80;
       }
 
-      // Mode-specific game-theoretic tactical shaping (strictly driven by Opponent Top-3 Forecast Matrix + GW17 Post-DDL Lessons!):
+      // Mode-specific game-theoretic tactical shaping (v4.3 严格三层优先级：1.先不要撞车 -> 2.安全池提拔高预计FPL分 -> 3.十分率兜底与决胜):
       let tacticalShapeMult = 1.0;
       const cSup = toFloat(cand.teamSupremacy, 0);
       const isColdDefOrGkp = cand.ownership < 1.2 && (cand.pos === 'DEF' || cand.pos === 'GKP');
       const isColdMidCrowdZone = cand.ownership < 1.0 && cand.pos === 'MID';
-      // GW17 实盘教训：10 组 <1% 撞车 100% 全是中场 (Hackney×4/Andrés×3/Longstaff×3/Anthony×3)，而 <1% 铁打后卫/门将 7/7 全独选！
+
+      if (strat.modeType !== 'custom') {
+        // 第一优先级：防撞第一要义！当且仅当自身真实独选存活率跌破安全线 (<56%) 且 >=3 人 Top-3 扎堆（或多人撞车率 >=24%）时规避火坑，不误伤 >=62% 存活的高分次热！
+        if (strat.modeType !== 'ceiling') {
+          if ((trueSurvival < 0.56 && cand.top3Mentions >= 3) || cand.oppCollideProb >= 0.24) {
+            tacticalShapeMult *= 0.86;
+          }
+        }
+        // 第二优先级：在安全池里筛掉 <2.85 分的纯凑数弱旅工兵，提拔 0–1 人指向且融合预计 FPL 分高的优质球员
+        if (cand.expectedOwnPts < 2.85) {
+          tacticalShapeMult *= clip(0.66 + 0.118 * cand.expectedOwnPts, 0.74, 0.998);
+        } else if (cand.top3Mentions <= 1 && trueSurvival >= 0.62 && cand.expectedOwnPts >= 4.0) {
+          tacticalShapeMult *= 1.0 + clip((cand.expectedOwnPts - 3.8) * 0.030, 0, 0.09);
+        }
+        // 第三优先级：在独选存活安全的候选里，用「十分率 p10」做安全垫与平票决胜（独选冲闪卡、万一 2 人小撞拿一半保底）
+        if (cand.top3Mentions <= 1 && trueSurvival >= 0.60) {
+          tacticalShapeMult *= 1.0 + 0.06 * cand.haul10Prob;
+        }
+      }
+
       if (strat.modeType === 'scavenger') {
         const richPoolThreshold = isGw17WeightedRule ? 2.4 : isGw16FullPoolRule ? 4.5 : 0.85;
         const isRichPool =
@@ -1473,46 +1584,50 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17
             !cand.isHipsterMagnet &&
             trueSurvival >= 0.63 &&
             effectiveStartProb >= 0.68 &&
-            cand.expectedOwnPts >= 3.2
+            cand.expectedOwnPts >= 3.5
           ) {
-            tacticalShapeMult *= isColdDefOrGkp ? 1.12 : 1.08;
+            tacticalShapeMult *= isColdDefOrGkp ? 1.08 : 1.07;
           } else if (
             top3Share <= 0.06 &&
             !cand.isHipsterMagnet &&
             trueSurvival >= 0.64 &&
             effectiveStartProb >= 0.64 &&
-            cand.expectedOwnPts >= 2.7
+            cand.expectedOwnPts >= 3.1
           ) {
-            tacticalShapeMult *= isColdDefOrGkp ? 1.07 : 1.03;
+            tacticalShapeMult *= isColdDefOrGkp ? 1.03 : 1.02;
           } else if (top3Share >= 0.22 || cand.isHipsterMagnet || trueSurvival < 0.54) {
-            tacticalShapeMult *= 0.82;
+            tacticalShapeMult *= 0.85;
           }
           if (isColdMidCrowdZone && cand.expectedOwnPts < 3.6) {
             tacticalShapeMult *= 0.94;
           }
         }
       } else if (strat.modeType === 'balanced') {
-        // S1 二阶画像均衡：规避 Osorio(0.1%)×3 / Maddison(1.5%)×4 / Delap(2.4%)×2 式的低持有高热手攻击手撞车，并在强弱悬殊局鼓励 0 指向错位吃池
         if (
           cand.ownership <= 4.5 &&
           (cand.pos === 'MID' || cand.pos === 'FWD') &&
           cand.form >= 4.0 &&
           cand.top3Mentions >= 2
         ) {
-          tacticalShapeMult *= 0.87;
-        } else if (Math.abs(cSup) >= 0.55 && cand.top3Mentions === 0 && trueSurvival >= 0.72 && effectiveStartProb >= 0.70) {
+          tacticalShapeMult *= 0.88;
+        } else if (
+          Math.abs(cSup) >= 0.55 &&
+          cand.top3Mentions === 0 &&
+          trueSurvival >= 0.70 &&
+          effectiveStartProb >= 0.70 &&
+          cand.expectedOwnPts >= 3.5
+        ) {
           tacticalShapeMult *= 1.05;
         }
       } else if (strat.modeType === 'blindspot') {
         if (cand.ownership >= 2.0 && cand.ownership <= 22.0 && cand.top3Mentions <= 1) {
           tacticalShapeMult *= 1.15;
-        } else if (cand.top3Mentions >= 3 || (cand.ownership < 0.8 && cand.isHipsterMagnet)) {
+        } else if (cand.ownership < 0.8 && cand.isHipsterMagnet) {
           tacticalShapeMult *= 0.82;
         } else if (cand.ownership > 30.0) {
           tacticalShapeMult *= 0.78;
         }
       } else if (strat.modeType === 'ceiling') {
-        // S5 无上限爆点：在 GW17 取消 20 分上限后，适度奖励高 y90 爆发上限
         if (cand.y90 >= 5.2) tacticalShapeMult *= 1.08;
       }
 
@@ -1543,21 +1658,20 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17
         cappedIfUnique = uPay;
         flashCardProb = trueSurvival * fProb;
 
-        // GW16/GW17+ 撞选结界（有效分 >=10 分平分）：直接由对手预测矩阵的精确期望人数 ΣP_m(i) 算条件撞选人数 c_i >= 2
+        // GW16/GW17+ 撞选结界（有效分 >=10 分平分）：使用平滑十分率 p10 × 条件 10+ 均分 / 期望撞选总人数
         const pCollideSelf = Math.max(0, 1.0 - trueSurvival);
         const exactExpOpp = cand.expectedOppCount ?? M * cand.oppPickProb;
         const condOtherPickers =
           pCollideSelf > 1e-4 ? Math.max(1.0, exactExpOpp / pCollideSelf) : 1.0;
         const expectedTotalColliders = 1.0 + condOtherPickers;
-        const condBarrierPayoff = cand._quad.reduce(
-          (s, q) => s + q.w * (q.x >= 10.0 ? q.x / expectedTotalColliders : 0),
-          0
-        );
+        const condBarrierPayoff = cand.haul10Prob * (cand._condMean10 / expectedTotalColliders);
         barrierCollideEv = pCollideSelf * condBarrierPayoff;
 
-        const poolWeight = strat.modeType === 'scavenger' ? (isGw17WeightedRule ? 1.12 : 1.22) : 1.0;
+        // GW17+ 规则下：保持反撞车为核心（effectiveSurvival），但在 payoff 内部适度抬高自身预计 FPL 分权重（而非一味拉高分池系数）
+        const ownPtsWeight = strat.modeType === 'balanced' ? 1.10 : strat.modeType === 'scavenger' ? 1.06 : 1.0;
+        const poolWeight = strat.modeType === 'scavenger' ? (isGw17WeightedRule ? 1.06 : 1.22) : 1.0;
         shapedPayoff = isGw17WeightedRule
-          ? cand.expectedOwnPts + poolWeight * expectedPoolShare
+          ? ownPtsWeight * cand.expectedOwnPts + poolWeight * expectedPoolShare
           : Math.min(20.0, cappedIfUnique * (poolWeight > 1 ? 1.0 + 0.08 * (expectedPoolShare / 10) : 1.0));
       } else {
         cappedIfUnique = Math.min(20.0, cand.expectedOwnPts + expectedPoolShare);
@@ -1566,8 +1680,13 @@ function runSingleStrategyOnFixtures({ strat, fixturesEvaluated, K, eventGw = 17
       }
 
       const trueEv = trueSurvival * cappedIfUnique + barrierCollideEv;
+      // 在排序打分中：仅对安全区偶发小撞车（2 人平分 X/2）保留完整结界安全垫；低存活 3+ 人扎堆热门折减结界诱惑，死守不撞车！
+      const rankingBarrierCushion =
+        trueSurvival < 0.56 && cand.top3Mentions >= 3 && strat.modeType !== 'ceiling'
+          ? 0.40 * barrierCollideEv
+          : barrierCollideEv;
       const rankingScore =
-        (effectiveSurvival * shapedPayoff + barrierCollideEv) * reliabilityMult * tacticalShapeMult;
+        (effectiveSurvival * shapedPayoff + rankingBarrierCushion) * reliabilityMult * tacticalShapeMult;
 
       return {
         ...cand,
@@ -1684,6 +1803,7 @@ function summarizeCandidate(c) {
     likelyOpponents: c.likelyOpponents || [],
     survivalPct: Number((c.survivalProb * 100).toFixed(1)),
     expectedPoolShare: c.expectedPoolShare,
+    haul10Pct: c.haul10Pct ?? 0,
     barrierEv: c.barrierEv ?? 0,
     flashCardPct: c.flashCardPct ?? 0,
     ev: c.ev,
@@ -1696,6 +1816,7 @@ function buildPickReason(winner, fx, strat, eventGw = 17) {
     .map(p => `${p.name}(${p.top3Mentions ? `${p.top3Mentions}人Top3/` : ''}撞${p.collideProbPct ?? p.oppPickProbPct}%)`)
     .join('、');
   const tagPart = winner.tacticalTag ? ` · WS「${winner.tacticalTag}」` : '';
+  const haul10Part = winner.haul10Pct >= 10 ? ` · 十分率 ${winner.haul10Pct}%` : '';
   const foilThreshold = Number(eventGw) >= 17 ? 15 : 20;
   const flashPart = winner.flashCardPct >= 10 ? ` · 冲${foilThreshold}分闪卡 ${winner.flashCardPct}%` : '';
   const poolLabel = Number(eventGw) >= 17 ? '加权分池' : Number(eventGw) === 16 ? '全额池' : '分池';
@@ -1703,7 +1824,7 @@ function buildPickReason(winner, fx, strat, eventGw = 17) {
     winner.top3Mentions === 0
       ? ' · 0位对手Top3指向(完全错位)'
       : ` · ${winner.top3Mentions}位对手Top3指向(${(winner.top3TargetedBy || []).slice(0, 2).join(',')})`;
-  return `预测对手扎堆 ${chalkNames || '分散'}${oppAvoidPart}，独选存活 ${(winner.survivalProb * 100).toFixed(0)}%，自身 ${winner.expectedOwnPts.toFixed(1)} + ${poolLabel} +${winner.expectedPoolShare.toFixed(1)}${flashPart}${tagPart} → EV ${winner.ev.toFixed(2)}（${strat.code}）。`;
+  return `预测对手扎堆 ${chalkNames || '分散'}${oppAvoidPart}，独选存活 ${(winner.survivalProb * 100).toFixed(0)}%，预计FPL ${winner.expectedOwnPts.toFixed(1)}${haul10Part} + ${poolLabel} +${winner.expectedPoolShare.toFixed(1)}${flashPart}${tagPart} → EV ${winner.ev.toFixed(2)}（${strat.code}）。`;
 }
 
 /**

@@ -600,5 +600,126 @@ test('v4.2 subtle last-GW standout visual nudge, 0-min DNP filter & cunning post
   assert.ok(fCun.probByPid[14] < fStd.probByPid[14], 'cunning burned chalk player dodges chalk star');
 });
 
+test('v4.3 anti-collision-first priority + WhoScored lane/FPL AI Manager xP + smooth p10 haul rate', () => {
+  const bgSnap = Array.from({ length: 12 }, (_, i) => ({
+    id: 200 + i,
+    code: 200 + i,
+    name: `SquadPlayer${i}`,
+    team: (i % 2) + 1,
+    position: (i % 3) + 2,
+    ownership: 6 + i * 1.5,
+  }));
+  const bgFpl = bgSnap.map(s => ({
+    id: s.id,
+    code: s.code,
+    web_name: s.name,
+    team_id: s.team,
+    team: s.team === 1 ? 'ARS' : 'IPS',
+    element_type: s.position,
+    pos: ['?', 'GKP', 'DEF', 'MID', 'FWD'][s.position],
+    price: 5.5,
+    selected_by_percent: s.ownership,
+    ep_next: 3.5,
+    form: 3.5,
+    points_per_game: 3.5,
+    minutes: 1200,
+    starts: 14,
+    status: 'a',
+  }));
+  const round = {
+    id: '2026-19',
+    event: 19,
+    deadline: Date.now() + 86400_000,
+    snapshot: {
+      teams: [
+        { id: 1, name: 'Arsenal', short: 'ARS' },
+        { id: 2, name: 'Ipswich', short: 'IPS' },
+      ],
+      fixtures: [{ id: 1901, kickoff: '2027-01-02T15:00:00Z', teams: [1, 2] }],
+      players: [
+        { id: 101, code: 101, name: 'ChalkPileupStar', team: 1, position: 3, ownership: 38.0 },
+        { id: 102, code: 102, name: 'SafeLaneSniper', team: 1, position: 3, ownership: 3.2 },
+        { id: 103, code: 103, name: 'ColdTwoPtFiller', team: 2, position: 2, ownership: 0.2 },
+        ...bgSnap,
+      ],
+    },
+  };
+  const fplData = {
+    teams: [
+      { id: 1, short_name: 'ARS', strength_attack_home: 1320, strength_attack_away: 1280 },
+      { id: 2, short_name: 'IPS', strength_attack_home: 1010, strength_attack_away: 990 },
+    ],
+    fixtures: [{ id: 1901, event: 19, team_h: 1, team_a: 2, team_h_difficulty: 2, team_a_difficulty: 5, started: false }],
+    players: [
+      {
+        id: 101, code: 101, web_name: 'ChalkPileupStar', team_id: 1, team: 'ARS', element_type: 3, pos: 'MID',
+        team_att_h: 1.18, team_att_a: 1.12, price: 10.5, selected_by_percent: 38.0, ep_next: 6.8,
+        form: 6.2, points_per_game: 5.9, minutes: 1500, starts: 17, expected_goals: 7.5, expected_assists: 5.5,
+        penalties_order: 1, status: 'a',
+      },
+      {
+        id: 102, code: 102, web_name: 'SafeLaneSniper', team_id: 1, team: 'ARS', element_type: 3, pos: 'MID',
+        team_att_h: 1.18, team_att_a: 1.12, price: 6.5, selected_by_percent: 3.2, ep_next: 5.4,
+        form: 4.9, points_per_game: 4.7, minutes: 1350, starts: 15, expected_goals: 4.8, expected_assists: 4.1,
+        penalties_order: null, status: 'a',
+      },
+      {
+        id: 103, code: 103, web_name: 'ColdTwoPtFiller', team_id: 2, team: 'IPS', element_type: 2, pos: 'DEF',
+        team_att_h: 0.86, team_att_a: 0.82, price: 4.0, selected_by_percent: 0.2, ep_next: 1.8,
+        form: 1.8, points_per_game: 1.9, minutes: 1400, starts: 16, expected_goals: 0.2, expected_assists: 0.3,
+        penalties_order: null, status: 'a',
+      },
+      ...bgFpl,
+    ],
+  };
+  const wsProfile = {
+    league_baseline: {
+      open_play: { shots_by_lane: { 左路: 2.0, 中路: 5.0, 右路: 2.0 }, kp_by_lane: { 左路: 2.2, 中路: 2.0, 右路: 2.2 }, shots_pm: 9.0, sot_pm: 3.3, goals_pm: 1.1, sot_rate: 0.35, goal_per_shot: 0.11 },
+      set_piece: { shots_pm: 3.2, goals_pm: 0.3, goal_per_shot: 0.09 },
+    },
+    teams: {
+      ARS: {
+        attack: { open_play: { shots_pm: 12.5, sot_pm: 4.8, goals_pm: 1.8, shots_by_lane_pm: { 左路: 2.5, 中路: 5.0, 右路: 5.0 }, kp_by_lane_pm: { 左路: 2.0, 中路: 2.5, 右路: 4.8 } }, set_piece: { shots_pm: 4.2, goals_pm: 0.5 } },
+        defense: { open_play: { shots_pm: 6.5, sot_pm: 2.1, goals_pm: 0.6, shots_by_lane_pm: { 左路: 1.5, 中路: 3.5, 右路: 1.5 }, kp_by_lane_pm: { 左路: 1.4, 中路: 1.5, 右路: 1.4 } }, set_piece: { shots_pm: 2.2, goals_pm: 0.15 } },
+      },
+      IPS: {
+        attack: { open_play: { shots_pm: 6.8, sot_pm: 2.2, goals_pm: 0.7, shots_by_lane_pm: { 左路: 2.0, 中路: 3.0, 右路: 1.8 }, kp_by_lane_pm: { 左路: 1.5, 中路: 1.4, 右路: 1.5 } }, set_piece: { shots_pm: 2.4, goals_pm: 0.2 } },
+        defense: { open_play: { shots_pm: 13.8, sot_pm: 5.2, goals_pm: 1.9, shots_by_lane_pm: { 左路: 4.9, 中路: 5.4, 右路: 3.5 }, kp_by_lane_pm: { 左路: 4.6, 中路: 2.8, 右路: 2.4 } }, set_piece: { shots_pm: 4.4, goals_pm: 0.5 } },
+      },
+    },
+    players: {
+      '101': { window_matches: 6, primary_lane: '中路', open_play: { shots: 18, on_target: 8, shots_by_lane: { 左路: 2, 中路: 12, 右路: 4 }, kp: 12, kp_by_lane: { 左路: 2, 中路: 6, 右路: 4 } }, set_piece: { shots: 3, kp: 4 } },
+      '102': { window_matches: 6, primary_lane: '右路', tactical_tag: '右路走廊核(22攻)', open_play: { shots: 13, on_target: 6, shots_by_lane: { 左路: 1, 中路: 2, 右路: 10 }, kp: 12, kp_by_lane: { 左路: 0, 中路: 2, 右路: 10 } }, set_piece: { shots: 1, kp: 2 } },
+    },
+  };
+  // 5 chalk-loving opponents pile onto ChalkPileupStar (#101)
+  const chalkOpps = Array.from({ length: 5 }, (_, i) => ({
+    memberId: `ck${i}`,
+    name: `ChalkFan${i}`,
+    isInActiveLeague: true,
+    hasSamples: true,
+    picksCount: 20,
+    zoneShares: { ultraCold: 0.05, low: 0.05, mid: 0.15, chalk: 0.75 },
+    posBreakdownPct: { GKP: 0, DEF: 10, MID: 75, FWD: 15 },
+  }));
+
+  const evRes = evaluateRoundAllStrategies({
+    round,
+    fplData,
+    oddsData: { byGw: {} },
+    wsProfile,
+    groupSizeK: 6,
+    opponentProfiles: chalkOpps,
+  });
+
+  const s1Match = evRes.strategies.balanced_v1.matchPicks[0];
+  const byId = Object.fromEntries(s1Match.allCandidates.map(c => [c.id, c]));
+  // Smooth p10 haul rate monotonically reflects attacking xP + lane exploit (>20% vs <5% for 2-pt defender)
+  assert.ok(byId[101].haul10Pct > byId[102].haul10Pct && byId[102].haul10Pct > 15, 'SafeLaneSniper has strong p10 haul rate');
+  assert.ok(byId[103].haul10Pct < 6, 'ColdTwoPtFiller has very low p10 haul rate');
+  // Anti-collision first + high safe xP: SafeLaneSniper (#102) beats BOTH 5-person chalk pileup (#101) AND 2-pt cold filler (#103)!
+  assert.equal(s1Match.pick.id, 102);
+});
+
 
 

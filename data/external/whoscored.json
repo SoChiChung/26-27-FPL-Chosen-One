@@ -2,52 +2,52 @@
   "source": "whoscored_lane_profile",
   "metadata": {
     "season": "2026/2027",
-    "round_window": "GW12-GW17",
+    "round_window": "GW13-GW18",
     "rounds": [
-      12,
       13,
       14,
       15,
       16,
-      17
+      17,
+      18
     ],
-    "end_round": 17,
+    "end_round": 18,
     "window_size": 6,
     "next_rounds": [
-      18,
       19,
       20,
       21,
-      22
+      22,
+      23
     ],
-    "source_generated_at": "2026-12-28T22:57:30+08:00",
-    "source_file": "gw12-17",
-    "synced_at": "2026-12-29T04:29:05.358Z",
-    "matched_players": 349,
+    "source_generated_at": "2027-01-01T13:11:04+08:00",
+    "source_file": "gw13-18",
+    "synced_at": "2027-01-01T06:33:06.339Z",
+    "matched_players": 346,
     "unmatched_count": 0
   },
   "league_baseline": {
     "open_play": {
       "shots_by_lane": {
-        "左路": 3.483,
-        "中路": 3.175,
+        "左路": 3.592,
+        "中路": 3.083,
         "右路": 3.508
       },
       "kp_by_lane": {
-        "左路": 2.542,
-        "中路": 2.192,
-        "右路": 2.708
+        "左路": 2.583,
+        "中路": 2.125,
+        "右路": 2.667
       },
-      "shots_pm": 10.1667,
-      "sot_pm": 3.3917,
-      "goals_pm": 1.025,
-      "sot_rate": 0.3336,
-      "goal_per_shot": 0.1008
+      "shots_pm": 10.1833,
+      "sot_pm": 3.475,
+      "goals_pm": 1.0167,
+      "sot_rate": 0.3412,
+      "goal_per_shot": 0.0998
     },
     "set_piece": {
-      "shots_pm": 3.85,
-      "goals_pm": 0.3667,
-      "goal_per_shot": 0.0952
+      "shots_pm": 3.7333,
+      "goals_pm": 0.3833,
+      "goal_per_shot": 0.1027
     }
   },
   "teams": {
@@ -57,50 +57,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 8.67,
-          "kp_pm": 7,
-          "sot_pm": 4,
-          "goals_pm": 1.17,
+          "shots_pm": 9,
+          "kp_pm": 7.5,
+          "sot_pm": 4.5,
+          "goals_pm": 1.33,
           "shots_by_lane_pm": {
-            "左路": 2.67,
-            "中路": 3.17,
-            "右路": 2.83
+            "左路": 3.67,
+            "中路": 3.33,
+            "右路": 2
           },
           "kp_by_lane_pm": {
-            "左路": 2.5,
-            "中路": 2.33,
-            "右路": 2.17
+            "左路": 2.67,
+            "中路": 3,
+            "右路": 1.83
           }
         },
         "set_piece": {
           "shots_pm": 3.5,
           "kp_pm": 2,
-          "sot_pm": 1.83,
-          "goals_pm": 0.83
+          "sot_pm": 1.67,
+          "goals_pm": 0.67
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 10,
-          "kp_pm": 7.33,
-          "sot_pm": 3.17,
-          "goals_pm": 0.83,
+          "shots_pm": 9.17,
+          "kp_pm": 6.5,
+          "sot_pm": 2.33,
+          "goals_pm": 0.5,
           "shots_by_lane_pm": {
-            "左路": 4.17,
+            "左路": 3.67,
             "中路": 2.17,
-            "右路": 3.67
+            "右路": 3.33
           },
           "kp_by_lane_pm": {
-            "左路": 2.67,
-            "中路": 1.83,
+            "左路": 2.33,
+            "中路": 1.33,
             "右路": 2.83
           }
         },
         "set_piece": {
-          "shots_pm": 3.5,
-          "kp_pm": 2.83,
-          "sot_pm": 0.5,
-          "goals_pm": 0.5
+          "shots_pm": 3.17,
+          "kp_pm": 2.33,
+          "sot_pm": 0.67,
+          "goals_pm": 0.67
         }
       }
     },
@@ -110,48 +110,48 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 12,
-          "kp_pm": 8.67,
-          "sot_pm": 4.17,
-          "goals_pm": 2,
+          "shots_pm": 11,
+          "kp_pm": 8.17,
+          "sot_pm": 3.67,
+          "goals_pm": 1.83,
           "shots_by_lane_pm": {
-            "左路": 3.67,
-            "中路": 4,
+            "左路": 3.5,
+            "中路": 3.17,
             "右路": 4.33
           },
           "kp_by_lane_pm": {
-            "左路": 3.5,
-            "中路": 2.17,
-            "右路": 3
+            "左路": 2.83,
+            "中路": 2,
+            "右路": 3.33
           }
         },
         "set_piece": {
-          "shots_pm": 5,
-          "kp_pm": 3,
-          "sot_pm": 1.67,
-          "goals_pm": 0.67
+          "shots_pm": 5.5,
+          "kp_pm": 3.33,
+          "sot_pm": 2,
+          "goals_pm": 0.83
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 9.5,
-          "kp_pm": 6.83,
-          "sot_pm": 2.33,
-          "goals_pm": 0.67,
+          "shots_pm": 10.17,
+          "kp_pm": 8,
+          "sot_pm": 3.17,
+          "goals_pm": 1.17,
           "shots_by_lane_pm": {
-            "左路": 3,
-            "中路": 1.83,
-            "右路": 4.67
+            "左路": 3.5,
+            "中路": 2.17,
+            "右路": 4.5
           },
           "kp_by_lane_pm": {
-            "左路": 1.83,
-            "中路": 1.17,
-            "右路": 3.83
+            "左路": 2.17,
+            "中路": 1.67,
+            "右路": 4.17
           }
         },
         "set_piece": {
-          "shots_pm": 3,
-          "kp_pm": 1.17,
+          "shots_pm": 3.67,
+          "kp_pm": 1.67,
           "sot_pm": 1.17,
           "goals_pm": 0.33
         }
@@ -163,50 +163,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 11.67,
-          "kp_pm": 8.33,
+          "shots_pm": 12.83,
+          "kp_pm": 9.17,
           "sot_pm": 4.17,
-          "goals_pm": 0.5,
+          "goals_pm": 0.33,
           "shots_by_lane_pm": {
             "左路": 4.17,
-            "中路": 3.17,
-            "右路": 4.33
+            "中路": 3.83,
+            "右路": 4.83
           },
           "kp_by_lane_pm": {
-            "左路": 2.5,
+            "左路": 3,
             "中路": 3.5,
-            "右路": 2.33
+            "右路": 2.67
           }
         },
         "set_piece": {
-          "shots_pm": 4.83,
-          "kp_pm": 3,
+          "shots_pm": 5.17,
+          "kp_pm": 3.33,
           "sot_pm": 1,
-          "goals_pm": 0.17
+          "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 6.83,
-          "kp_pm": 4.5,
-          "sot_pm": 2.5,
+          "shots_pm": 6.5,
+          "kp_pm": 4.33,
+          "sot_pm": 2.33,
           "goals_pm": 0.83,
           "shots_by_lane_pm": {
-            "左路": 2.33,
-            "中路": 2.67,
-            "右路": 1.83
+            "左路": 2,
+            "中路": 2.5,
+            "右路": 2
           },
           "kp_by_lane_pm": {
             "左路": 1.17,
-            "中路": 1.67,
-            "右路": 1.67
+            "中路": 1.83,
+            "右路": 1.33
           }
         },
         "set_piece": {
-          "shots_pm": 3.67,
-          "kp_pm": 1.83,
-          "sot_pm": 1.67,
-          "goals_pm": 0.67
+          "shots_pm": 4,
+          "kp_pm": 2.5,
+          "sot_pm": 1.5,
+          "goals_pm": 0.5
         }
       }
     },
@@ -216,49 +216,49 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 10.5,
-          "kp_pm": 7,
-          "sot_pm": 2.83,
-          "goals_pm": 1.33,
+          "shots_pm": 11,
+          "kp_pm": 7.17,
+          "sot_pm": 3.33,
+          "goals_pm": 1.17,
           "shots_by_lane_pm": {
             "左路": 3.5,
-            "中路": 3.67,
+            "中路": 4.17,
             "右路": 3.33
           },
           "kp_by_lane_pm": {
-            "左路": 2.5,
-            "中路": 1.5,
-            "右路": 3
+            "左路": 2.33,
+            "中路": 1.33,
+            "右路": 3.5
           }
         },
         "set_piece": {
-          "shots_pm": 2.83,
-          "kp_pm": 1.83,
-          "sot_pm": 0.33,
+          "shots_pm": 3.17,
+          "kp_pm": 2,
+          "sot_pm": 0.5,
           "goals_pm": 0.17
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 13,
-          "kp_pm": 10.83,
-          "sot_pm": 4.67,
-          "goals_pm": 0.67,
+          "shots_pm": 12.67,
+          "kp_pm": 9.67,
+          "sot_pm": 5,
+          "goals_pm": 0.83,
           "shots_by_lane_pm": {
-            "左路": 4.17,
-            "中路": 4,
-            "右路": 4.83
+            "左路": 4,
+            "中路": 3.5,
+            "右路": 5.17
           },
           "kp_by_lane_pm": {
-            "左路": 3.83,
-            "中路": 3.83,
-            "右路": 3.17
+            "左路": 2.83,
+            "中路": 3.5,
+            "右路": 3.33
           }
         },
         "set_piece": {
-          "shots_pm": 5.5,
-          "kp_pm": 2.5,
-          "sot_pm": 1.17,
+          "shots_pm": 4,
+          "kp_pm": 1.67,
+          "sot_pm": 0.83,
           "goals_pm": 0.33
         }
       }
@@ -269,50 +269,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 15.5,
-          "kp_pm": 11.17,
-          "sot_pm": 4.83,
+          "shots_pm": 13.83,
+          "kp_pm": 10.17,
+          "sot_pm": 4.17,
           "goals_pm": 1.33,
           "shots_by_lane_pm": {
-            "左路": 4,
-            "中路": 6.5,
+            "左路": 3.5,
+            "中路": 5.33,
             "右路": 5
           },
           "kp_by_lane_pm": {
-            "左路": 3.83,
-            "中路": 3.33,
-            "右路": 4
+            "左路": 3.17,
+            "中路": 3.5,
+            "右路": 3.5
           }
         },
         "set_piece": {
-          "shots_pm": 4.83,
+          "shots_pm": 4.67,
           "kp_pm": 2.67,
-          "sot_pm": 1,
-          "goals_pm": 0.33
+          "sot_pm": 1.17,
+          "goals_pm": 0.5
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 6.83,
-          "kp_pm": 4.83,
-          "sot_pm": 2.33,
-          "goals_pm": 0.17,
+          "shots_pm": 8.33,
+          "kp_pm": 5.5,
+          "sot_pm": 2.67,
+          "goals_pm": 0.33,
           "shots_by_lane_pm": {
-            "左路": 2.33,
-            "中路": 1.5,
-            "右路": 3
+            "左路": 2.83,
+            "中路": 2,
+            "右路": 3.5
           },
           "kp_by_lane_pm": {
-            "左路": 1.17,
-            "中路": 2.17,
+            "左路": 1.5,
+            "中路": 2.5,
             "右路": 1.5
           }
         },
         "set_piece": {
-          "shots_pm": 2.5,
-          "kp_pm": 1.17,
-          "sot_pm": 0.5,
-          "goals_pm": 0.17
+          "shots_pm": 1.83,
+          "kp_pm": 1,
+          "sot_pm": 0.33,
+          "goals_pm": 0
         }
       }
     },
@@ -322,50 +322,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 11.67,
-          "kp_pm": 7.67,
-          "sot_pm": 4.5,
-          "goals_pm": 1.67,
+          "shots_pm": 13,
+          "kp_pm": 8.5,
+          "sot_pm": 5.5,
+          "goals_pm": 1.5,
           "shots_by_lane_pm": {
-            "左路": 3.33,
-            "中路": 3.67,
-            "右路": 4.67
+            "左路": 4.17,
+            "中路": 4,
+            "右路": 4.83
           },
           "kp_by_lane_pm": {
-            "左路": 1.67,
-            "中路": 2.33,
-            "右路": 3.67
+            "左路": 2.33,
+            "中路": 2.83,
+            "右路": 3.33
           }
         },
         "set_piece": {
-          "shots_pm": 4.17,
-          "kp_pm": 2.5,
-          "sot_pm": 1.33,
-          "goals_pm": 0.5
+          "shots_pm": 5,
+          "kp_pm": 2.83,
+          "sot_pm": 2,
+          "goals_pm": 1
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 7.5,
-          "kp_pm": 5.5,
-          "sot_pm": 3,
-          "goals_pm": 1.17,
+          "shots_pm": 7,
+          "kp_pm": 5.17,
+          "sot_pm": 2.33,
+          "goals_pm": 0.83,
           "shots_by_lane_pm": {
-            "左路": 1.83,
-            "中路": 3.33,
+            "左路": 2,
+            "中路": 2.67,
             "右路": 2.33
           },
           "kp_by_lane_pm": {
-            "左路": 1.5,
+            "左路": 1.33,
             "中路": 1.67,
-            "右路": 2.33
+            "右路": 2.17
           }
         },
         "set_piece": {
-          "shots_pm": 3,
+          "shots_pm": 2.5,
           "kp_pm": 1.33,
-          "sot_pm": 1,
-          "goals_pm": 0.33
+          "sot_pm": 0.67,
+          "goals_pm": 0.17
         }
       }
     },
@@ -375,49 +375,49 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 9.17,
-          "kp_pm": 5.83,
-          "sot_pm": 2.83,
-          "goals_pm": 0.5,
+          "shots_pm": 10.5,
+          "kp_pm": 6.5,
+          "sot_pm": 3.5,
+          "goals_pm": 0.67,
           "shots_by_lane_pm": {
-            "左路": 2.5,
+            "左路": 3.5,
             "中路": 3.5,
-            "右路": 3.17
+            "右路": 3.5
           },
           "kp_by_lane_pm": {
-            "左路": 2,
-            "中路": 1.5,
+            "左路": 2.33,
+            "中路": 1.83,
             "右路": 2.33
           }
         },
         "set_piece": {
-          "shots_pm": 2.67,
-          "kp_pm": 1.83,
-          "sot_pm": 1.17,
+          "shots_pm": 2.33,
+          "kp_pm": 1.67,
+          "sot_pm": 0.83,
           "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 13,
+          "shots_pm": 12.83,
           "kp_pm": 9.83,
-          "sot_pm": 5.17,
+          "sot_pm": 5.33,
           "goals_pm": 2.33,
           "shots_by_lane_pm": {
-            "左路": 4.33,
-            "中路": 4.83,
-            "右路": 3.83
+            "左路": 4.5,
+            "中路": 5,
+            "右路": 3.33
           },
           "kp_by_lane_pm": {
-            "左路": 3.67,
+            "左路": 4.17,
             "中路": 2.67,
-            "右路": 3.5
+            "右路": 3
           }
         },
         "set_piece": {
-          "shots_pm": 5.67,
+          "shots_pm": 5,
           "kp_pm": 2.67,
-          "sot_pm": 1,
+          "sot_pm": 1.17,
           "goals_pm": 0.33
         }
       }
@@ -428,49 +428,49 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 6,
-          "kp_pm": 4.67,
-          "sot_pm": 2.67,
-          "goals_pm": 1.5,
+          "shots_pm": 5.33,
+          "kp_pm": 4.17,
+          "sot_pm": 2.17,
+          "goals_pm": 1.33,
           "shots_by_lane_pm": {
-            "左路": 2,
-            "中路": 2.33,
-            "右路": 1.67
+            "左路": 1.83,
+            "中路": 2.17,
+            "右路": 1.33
           },
           "kp_by_lane_pm": {
-            "左路": 2.33,
-            "中路": 1,
-            "右路": 1.33
+            "左路": 2.17,
+            "中路": 0.83,
+            "右路": 1.17
           }
         },
         "set_piece": {
-          "shots_pm": 1.5,
-          "kp_pm": 1,
+          "shots_pm": 2,
+          "kp_pm": 1.5,
           "sot_pm": 0.5,
-          "goals_pm": 0.33
+          "goals_pm": 0.17
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 13,
-          "kp_pm": 9.83,
+          "shots_pm": 14.17,
+          "kp_pm": 10.5,
           "sot_pm": 4.33,
-          "goals_pm": 1.33,
+          "goals_pm": 1.17,
           "shots_by_lane_pm": {
-            "左路": 5.5,
-            "中路": 4,
-            "右路": 3.5
+            "左路": 5.83,
+            "中路": 4.67,
+            "右路": 3.67
           },
           "kp_by_lane_pm": {
-            "左路": 4,
+            "左路": 4.5,
             "中路": 2.83,
-            "右路": 3
+            "右路": 3.17
           }
         },
         "set_piece": {
-          "shots_pm": 4.83,
-          "kp_pm": 3.17,
-          "sot_pm": 2.67,
+          "shots_pm": 5.17,
+          "kp_pm": 3.33,
+          "sot_pm": 2.83,
           "goals_pm": 0.67
         }
       }
@@ -482,47 +482,47 @@
       "attack": {
         "open_play": {
           "shots_pm": 8.83,
-          "kp_pm": 7,
-          "sot_pm": 1.83,
+          "kp_pm": 6.83,
+          "sot_pm": 2.17,
           "goals_pm": 0.33,
           "shots_by_lane_pm": {
             "左路": 3.33,
-            "中路": 2.83,
-            "右路": 2.67
+            "中路": 2.67,
+            "右路": 2.83
           },
           "kp_by_lane_pm": {
             "左路": 3.33,
             "中路": 1.33,
-            "右路": 2.33
+            "右路": 2.17
           }
         },
         "set_piece": {
-          "shots_pm": 5.67,
-          "kp_pm": 3.33,
-          "sot_pm": 1.33,
+          "shots_pm": 5.17,
+          "kp_pm": 3.17,
+          "sot_pm": 1,
           "goals_pm": 0.5
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 12.67,
-          "kp_pm": 9.33,
-          "sot_pm": 4.17,
-          "goals_pm": 1.33,
+          "shots_pm": 11.67,
+          "kp_pm": 8.17,
+          "sot_pm": 3.83,
+          "goals_pm": 1.17,
           "shots_by_lane_pm": {
-            "左路": 5.5,
-            "中路": 3.67,
+            "左路": 4.83,
+            "中路": 3.33,
             "右路": 3.5
           },
           "kp_by_lane_pm": {
-            "左路": 3.5,
-            "中路": 3.17,
-            "右路": 2.67
+            "左路": 3,
+            "中路": 2,
+            "右路": 3.17
           }
         },
         "set_piece": {
-          "shots_pm": 3.5,
-          "kp_pm": 2,
+          "shots_pm": 2.5,
+          "kp_pm": 1.33,
           "sot_pm": 0.5,
           "goals_pm": 0.5
         }
@@ -534,49 +534,49 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 7.83,
-          "kp_pm": 5.83,
-          "sot_pm": 3.17,
+          "shots_pm": 8,
+          "kp_pm": 6,
+          "sot_pm": 3,
           "goals_pm": 0.33,
           "shots_by_lane_pm": {
-            "左路": 2.17,
-            "中路": 2,
+            "左路": 2.5,
+            "中路": 1.83,
             "右路": 3.67
           },
           "kp_by_lane_pm": {
-            "左路": 2.67,
+            "左路": 2.83,
             "中路": 1.33,
             "右路": 1.83
           }
         },
         "set_piece": {
-          "shots_pm": 2.67,
+          "shots_pm": 2.5,
           "kp_pm": 1.33,
-          "sot_pm": 1,
+          "sot_pm": 0.83,
           "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 10.5,
-          "kp_pm": 7.17,
-          "sot_pm": 3.83,
+          "shots_pm": 11.17,
+          "kp_pm": 8.33,
+          "sot_pm": 4.17,
           "goals_pm": 2,
           "shots_by_lane_pm": {
-            "左路": 3.33,
-            "中路": 3.83,
-            "右路": 3.33
+            "左路": 3,
+            "中路": 4.5,
+            "右路": 3.67
           },
           "kp_by_lane_pm": {
-            "左路": 2.67,
-            "中路": 2.67,
-            "右路": 1.83
+            "左路": 3,
+            "中路": 3,
+            "右路": 2.33
           }
         },
         "set_piece": {
           "shots_pm": 4.67,
           "kp_pm": 2.67,
-          "sot_pm": 1.5,
+          "sot_pm": 1.33,
           "goals_pm": 0.33
         }
       }
@@ -587,50 +587,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 7.17,
-          "kp_pm": 4.5,
-          "sot_pm": 3.33,
-          "goals_pm": 1,
+          "shots_pm": 6,
+          "kp_pm": 3.67,
+          "sot_pm": 3,
+          "goals_pm": 0.67,
           "shots_by_lane_pm": {
-            "左路": 2.17,
+            "左路": 1.5,
             "中路": 1.5,
-            "右路": 3.5
+            "右路": 3
           },
           "kp_by_lane_pm": {
-            "左路": 1.5,
-            "中路": 2,
+            "左路": 1.33,
+            "中路": 1.33,
             "右路": 1
           }
         },
         "set_piece": {
-          "shots_pm": 3.17,
-          "kp_pm": 1.33,
-          "sot_pm": 1.17,
-          "goals_pm": 0.5
+          "shots_pm": 2.83,
+          "kp_pm": 1,
+          "sot_pm": 1,
+          "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 12.83,
-          "kp_pm": 10.17,
-          "sot_pm": 3.83,
-          "goals_pm": 0.67,
+          "shots_pm": 13.5,
+          "kp_pm": 10.5,
+          "sot_pm": 4,
+          "goals_pm": 1,
           "shots_by_lane_pm": {
-            "左路": 5.5,
+            "左路": 5.83,
             "中路": 3.5,
-            "右路": 3.83
+            "右路": 4.17
           },
           "kp_by_lane_pm": {
-            "左路": 4.83,
-            "中路": 2.67,
-            "右路": 2.67
+            "左路": 5.17,
+            "中路": 2.33,
+            "右路": 3
           }
         },
         "set_piece": {
-          "shots_pm": 5.83,
+          "shots_pm": 6.17,
           "kp_pm": 3.83,
-          "sot_pm": 1.5,
-          "goals_pm": 0.33
+          "sot_pm": 1.67,
+          "goals_pm": 0.5
         }
       }
     },
@@ -640,50 +640,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 7.67,
-          "kp_pm": 6.17,
-          "sot_pm": 1.67,
-          "goals_pm": 0.33,
+          "shots_pm": 6.33,
+          "kp_pm": 5.5,
+          "sot_pm": 1.33,
+          "goals_pm": 0.17,
           "shots_by_lane_pm": {
-            "左路": 3.5,
+            "左路": 2.17,
             "中路": 1.67,
             "右路": 2.5
           },
           "kp_by_lane_pm": {
-            "左路": 2.33,
-            "中路": 2.17,
-            "右路": 1.67
+            "左路": 1.5,
+            "中路": 2.5,
+            "右路": 1.5
           }
         },
         "set_piece": {
-          "shots_pm": 2.83,
+          "shots_pm": 2.5,
           "kp_pm": 1.5,
-          "sot_pm": 0.83,
-          "goals_pm": 0.17
+          "sot_pm": 0.5,
+          "goals_pm": 0
         }
       },
       "defense": {
         "open_play": {
           "shots_pm": 13.33,
-          "kp_pm": 10.17,
-          "sot_pm": 4.67,
+          "kp_pm": 9.67,
+          "sot_pm": 5.17,
           "goals_pm": 1.67,
           "shots_by_lane_pm": {
-            "左路": 2.83,
+            "左路": 2.67,
             "中路": 4.83,
-            "右路": 5.67
+            "右路": 5.83
           },
           "kp_by_lane_pm": {
-            "左路": 3.5,
-            "中路": 2.67,
-            "右路": 4
+            "左路": 3.33,
+            "中路": 2.5,
+            "右路": 3.83
           }
         },
         "set_piece": {
-          "shots_pm": 3.83,
-          "kp_pm": 2.67,
-          "sot_pm": 0.67,
-          "goals_pm": 0.33
+          "shots_pm": 4,
+          "kp_pm": 2.5,
+          "sot_pm": 1,
+          "goals_pm": 0.67
         }
       }
     },
@@ -693,49 +693,49 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 9.33,
-          "kp_pm": 6,
-          "sot_pm": 2.5,
-          "goals_pm": 1,
+          "shots_pm": 8.83,
+          "kp_pm": 5.67,
+          "sot_pm": 2.33,
+          "goals_pm": 1.17,
           "shots_by_lane_pm": {
-            "左路": 4.67,
-            "中路": 2.67,
-            "右路": 2
+            "左路": 4.33,
+            "中路": 2.17,
+            "右路": 2.33
           },
           "kp_by_lane_pm": {
-            "左路": 2.83,
-            "中路": 1.67,
-            "右路": 1.5
+            "左路": 2.5,
+            "中路": 1.33,
+            "右路": 1.83
           }
         },
         "set_piece": {
-          "shots_pm": 3.5,
-          "kp_pm": 1.33,
-          "sot_pm": 1.17,
-          "goals_pm": 0.33
+          "shots_pm": 2.83,
+          "kp_pm": 1.17,
+          "sot_pm": 1.33,
+          "goals_pm": 0.5
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 7.83,
-          "kp_pm": 5.67,
-          "sot_pm": 2.67,
+          "shots_pm": 7.33,
+          "kp_pm": 5.5,
+          "sot_pm": 2.83,
           "goals_pm": 0.67,
           "shots_by_lane_pm": {
-            "左路": 2,
-            "中路": 2,
-            "右路": 3.83
+            "左路": 1.83,
+            "中路": 1.83,
+            "右路": 3.67
           },
           "kp_by_lane_pm": {
-            "左路": 2,
-            "中路": 2,
-            "右路": 1.67
+            "左路": 1.83,
+            "中路": 1.83,
+            "右路": 1.83
           }
         },
         "set_piece": {
-          "shots_pm": 3.33,
-          "kp_pm": 2.5,
-          "sot_pm": 0.83,
+          "shots_pm": 2.83,
+          "kp_pm": 2.17,
+          "sot_pm": 0.5,
           "goals_pm": 0
         }
       }
@@ -746,50 +746,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 14.17,
-          "kp_pm": 10.17,
-          "sot_pm": 4.33,
-          "goals_pm": 0.83,
+          "shots_pm": 14.33,
+          "kp_pm": 10.33,
+          "sot_pm": 5.17,
+          "goals_pm": 1.33,
           "shots_by_lane_pm": {
-            "左路": 6.5,
-            "中路": 3.17,
+            "左路": 6.83,
+            "中路": 3,
             "右路": 4.5
           },
           "kp_by_lane_pm": {
-            "左路": 2.83,
-            "中路": 3.5,
+            "左路": 3.83,
+            "中路": 2.67,
             "右路": 3.83
           }
         },
         "set_piece": {
           "shots_pm": 5.33,
-          "kp_pm": 3.5,
-          "sot_pm": 0.67,
-          "goals_pm": 0.17
+          "kp_pm": 3.33,
+          "sot_pm": 1,
+          "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 10.67,
-          "kp_pm": 7.33,
-          "sot_pm": 3.17,
+          "shots_pm": 10.83,
+          "kp_pm": 7.67,
+          "sot_pm": 3.5,
           "goals_pm": 0.83,
           "shots_by_lane_pm": {
-            "左路": 3.83,
-            "中路": 3.83,
+            "左路": 4.5,
+            "中路": 3.33,
             "右路": 3
           },
           "kp_by_lane_pm": {
-            "左路": 2.5,
-            "中路": 2.67,
-            "右路": 2.17
+            "左路": 2.83,
+            "中路": 3,
+            "右路": 1.83
           }
         },
         "set_piece": {
-          "shots_pm": 4,
-          "kp_pm": 1.83,
-          "sot_pm": 1.17,
-          "goals_pm": 0.17
+          "shots_pm": 4.5,
+          "kp_pm": 2.67,
+          "sot_pm": 1.5,
+          "goals_pm": 0.5
         }
       }
     },
@@ -799,50 +799,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 11.83,
-          "kp_pm": 9.17,
-          "sot_pm": 3.83,
-          "goals_pm": 1.5,
+          "shots_pm": 11.67,
+          "kp_pm": 8.83,
+          "sot_pm": 3.17,
+          "goals_pm": 1.17,
           "shots_by_lane_pm": {
-            "左路": 3.83,
-            "中路": 3.5,
-            "右路": 4.5
+            "左路": 4.17,
+            "中路": 3.67,
+            "右路": 3.83
           },
           "kp_by_lane_pm": {
-            "左路": 2.33,
-            "中路": 3.33,
-            "右路": 3.5
+            "左路": 2.5,
+            "中路": 3,
+            "右路": 3.33
           }
         },
         "set_piece": {
-          "shots_pm": 4,
-          "kp_pm": 2.5,
+          "shots_pm": 3.17,
+          "kp_pm": 1.83,
           "sot_pm": 1.17,
           "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 6.83,
-          "kp_pm": 4.33,
+          "shots_pm": 6.17,
+          "kp_pm": 3.67,
           "sot_pm": 2.5,
-          "goals_pm": 0.83,
+          "goals_pm": 0.67,
           "shots_by_lane_pm": {
-            "左路": 3.33,
-            "中路": 2,
-            "右路": 1.5
+            "左路": 2.5,
+            "中路": 1.67,
+            "右路": 2
           },
           "kp_by_lane_pm": {
-            "左路": 1.83,
-            "中路": 1.5,
-            "右路": 1
+            "左路": 1.17,
+            "中路": 1.33,
+            "右路": 1.17
           }
         },
         "set_piece": {
-          "shots_pm": 3.33,
-          "kp_pm": 1.83,
-          "sot_pm": 1.17,
-          "goals_pm": 0.5
+          "shots_pm": 3.67,
+          "kp_pm": 2,
+          "sot_pm": 0.83,
+          "goals_pm": 0.33
         }
       }
     },
@@ -852,50 +852,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 14.33,
-          "kp_pm": 12.17,
+          "shots_pm": 13,
+          "kp_pm": 10.83,
           "sot_pm": 4.5,
-          "goals_pm": 1,
+          "goals_pm": 1.33,
           "shots_by_lane_pm": {
-            "左路": 5.17,
-            "中路": 4.5,
-            "右路": 4.67
+            "左路": 5.33,
+            "中路": 3.67,
+            "右路": 4
           },
           "kp_by_lane_pm": {
-            "左路": 3.67,
-            "中路": 3.67,
-            "右路": 4.83
+            "左路": 4.17,
+            "中路": 2.83,
+            "右路": 3.83
           }
         },
         "set_piece": {
-          "shots_pm": 5.67,
-          "kp_pm": 4,
-          "sot_pm": 1.33,
+          "shots_pm": 4.33,
+          "kp_pm": 3.17,
+          "sot_pm": 1.17,
           "goals_pm": 0.5
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 9,
-          "kp_pm": 6.33,
-          "sot_pm": 3.67,
-          "goals_pm": 1.5,
+          "shots_pm": 8,
+          "kp_pm": 5.5,
+          "sot_pm": 3.17,
+          "goals_pm": 1,
           "shots_by_lane_pm": {
             "左路": 2.33,
-            "中路": 3.83,
-            "右路": 2.83
+            "中路": 3.33,
+            "右路": 2.33
           },
           "kp_by_lane_pm": {
             "左路": 3,
-            "中路": 1.17,
-            "右路": 2.17
+            "中路": 0.83,
+            "右路": 1.67
           }
         },
         "set_piece": {
           "shots_pm": 2.17,
           "kp_pm": 1.5,
-          "sot_pm": 0.83,
-          "goals_pm": 0.5
+          "sot_pm": 0.67,
+          "goals_pm": 0.33
         }
       }
     },
@@ -905,49 +905,49 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 8.67,
-          "kp_pm": 6.83,
-          "sot_pm": 3.67,
-          "goals_pm": 1.33,
+          "shots_pm": 10,
+          "kp_pm": 8,
+          "sot_pm": 4.33,
+          "goals_pm": 1.5,
           "shots_by_lane_pm": {
-            "左路": 3.33,
-            "中路": 2.5,
+            "左路": 4.17,
+            "中路": 3,
             "右路": 2.83
           },
           "kp_by_lane_pm": {
-            "左路": 2.33,
-            "中路": 1.67,
-            "右路": 2.83
+            "左路": 2.83,
+            "中路": 2,
+            "右路": 3.17
           }
         },
         "set_piece": {
-          "shots_pm": 4.83,
-          "kp_pm": 2.67,
-          "sot_pm": 1,
+          "shots_pm": 4.5,
+          "kp_pm": 2.83,
+          "sot_pm": 1.17,
           "goals_pm": 0.33
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 11.67,
-          "kp_pm": 8.67,
+          "shots_pm": 10.83,
+          "kp_pm": 7.5,
           "sot_pm": 3.67,
-          "goals_pm": 0.67,
+          "goals_pm": 1,
           "shots_by_lane_pm": {
-            "左路": 4.67,
-            "中路": 3.5,
-            "右路": 3.5
+            "左路": 4.17,
+            "中路": 2.67,
+            "右路": 4
           },
           "kp_by_lane_pm": {
-            "左路": 3.5,
-            "中路": 2.83,
-            "右路": 2.33
+            "左路": 3,
+            "中路": 2.5,
+            "右路": 2
           }
         },
         "set_piece": {
-          "shots_pm": 2.5,
-          "kp_pm": 1.67,
-          "sot_pm": 0.33,
+          "shots_pm": 2.67,
+          "kp_pm": 2.33,
+          "sot_pm": 0.67,
           "goals_pm": 0.17
         }
       }
@@ -958,50 +958,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 10.33,
-          "kp_pm": 7.67,
-          "sot_pm": 3.5,
+          "shots_pm": 11.83,
+          "kp_pm": 8,
+          "sot_pm": 4,
           "goals_pm": 1.17,
           "shots_by_lane_pm": {
-            "左路": 3.67,
+            "左路": 4.5,
             "中路": 3.83,
-            "右路": 2.83
+            "右路": 3.5
           },
           "kp_by_lane_pm": {
-            "左路": 2.5,
+            "左路": 2.83,
             "中路": 1.83,
             "右路": 3.33
           }
         },
         "set_piece": {
-          "shots_pm": 3,
-          "kp_pm": 1.67,
+          "shots_pm": 3.5,
+          "kp_pm": 2.67,
           "sot_pm": 0.67,
-          "goals_pm": 0.17
+          "goals_pm": 0
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 9.33,
-          "kp_pm": 6.83,
-          "sot_pm": 2.33,
-          "goals_pm": 0.67,
+          "shots_pm": 9.83,
+          "kp_pm": 7.67,
+          "sot_pm": 2.67,
+          "goals_pm": 0.5,
           "shots_by_lane_pm": {
-            "左路": 3.33,
+            "左路": 3.17,
             "中路": 2.67,
-            "右路": 3.33
+            "右路": 4
           },
           "kp_by_lane_pm": {
             "左路": 2.5,
-            "中路": 1.83,
-            "右路": 2.5
+            "中路": 2.17,
+            "右路": 3
           }
         },
         "set_piece": {
           "shots_pm": 3.83,
-          "kp_pm": 2.5,
-          "sot_pm": 0.83,
-          "goals_pm": 0.67
+          "kp_pm": 2.33,
+          "sot_pm": 1.17,
+          "goals_pm": 0.83
         }
       }
     },
@@ -1011,24 +1011,24 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 7.67,
-          "kp_pm": 5.17,
-          "sot_pm": 2.5,
+          "shots_pm": 7.5,
+          "kp_pm": 5,
+          "sot_pm": 2.33,
           "goals_pm": 0.83,
           "shots_by_lane_pm": {
-            "左路": 2.5,
-            "中路": 2.67,
-            "右路": 2.5
+            "左路": 2.17,
+            "中路": 2.5,
+            "右路": 2.83
           },
           "kp_by_lane_pm": {
-            "左路": 1.83,
-            "中路": 1.67,
-            "右路": 1.67
+            "左路": 1.67,
+            "中路": 1.5,
+            "右路": 1.83
           }
         },
         "set_piece": {
           "shots_pm": 2.67,
-          "kp_pm": 0.83,
+          "kp_pm": 1.17,
           "sot_pm": 0.67,
           "goals_pm": 0.5
         }
@@ -1036,25 +1036,25 @@
       "defense": {
         "open_play": {
           "shots_pm": 10.33,
-          "kp_pm": 7.83,
-          "sot_pm": 2.67,
-          "goals_pm": 1.17,
+          "kp_pm": 7.5,
+          "sot_pm": 2.83,
+          "goals_pm": 1.33,
           "shots_by_lane_pm": {
             "左路": 3.83,
-            "中路": 2.67,
-            "右路": 3.83
+            "中路": 2.17,
+            "右路": 4.33
           },
           "kp_by_lane_pm": {
-            "左路": 3.17,
-            "中路": 1.17,
-            "右路": 3.5
+            "左路": 2.83,
+            "中路": 0.83,
+            "右路": 3.83
           }
         },
         "set_piece": {
-          "shots_pm": 5.5,
+          "shots_pm": 5.33,
           "kp_pm": 3.33,
-          "sot_pm": 1.17,
-          "goals_pm": 0.17
+          "sot_pm": 1,
+          "goals_pm": 0
         }
       }
     },
@@ -1064,50 +1064,50 @@
       "window_matches": 6,
       "attack": {
         "open_play": {
-          "shots_pm": 10.33,
-          "kp_pm": 7.83,
-          "sot_pm": 3,
+          "shots_pm": 10.83,
+          "kp_pm": 7.5,
+          "sot_pm": 3.17,
           "goals_pm": 0.83,
           "shots_by_lane_pm": {
             "左路": 3,
             "中路": 2.67,
-            "右路": 4.67
+            "右路": 5.17
           },
           "kp_by_lane_pm": {
-            "左路": 1.83,
+            "左路": 1.5,
             "中路": 2,
             "右路": 4
           }
         },
         "set_piece": {
-          "shots_pm": 4.33,
-          "kp_pm": 2.33,
-          "sot_pm": 1.17,
-          "goals_pm": 0.17
+          "shots_pm": 4,
+          "kp_pm": 2.17,
+          "sot_pm": 0.83,
+          "goals_pm": 0
         }
       },
       "defense": {
         "open_play": {
-          "shots_pm": 8.67,
-          "kp_pm": 5.5,
-          "sot_pm": 3.17,
+          "shots_pm": 9.83,
+          "kp_pm": 6.33,
+          "sot_pm": 3.67,
           "goals_pm": 0.5,
           "shots_by_lane_pm": {
-            "左路": 2,
-            "中路": 2.83,
-            "右路": 3.83
+            "左路": 3.17,
+            "中路": 3.17,
+            "右路": 3.5
           },
           "kp_by_lane_pm": {
-            "左路": 1.33,
-            "中路": 1.67,
+            "左路": 1.67,
+            "中路": 2.17,
             "右路": 2.5
           }
         },
         "set_piece": {
-          "shots_pm": 2.83,
-          "kp_pm": 1.17,
-          "sot_pm": 0.83,
-          "goals_pm": 0.33
+          "shots_pm": 3,
+          "kp_pm": 1.5,
+          "sot_pm": 1,
+          "goals_pm": 0.5
         }
       }
     }
@@ -1121,13 +1121,13 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球空霸(4射)",
       "open_play": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 1,
           "右路": 0
         },
@@ -1139,9 +1139,9 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 4,
         "goals": 1,
-        "on_target": 1,
+        "on_target": 2,
         "kp": 1
       }
     },
@@ -1152,16 +1152,16 @@
       "team": "ARS",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 0,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 0
         },
         "kp": 0,
         "kp_by_lane": {
@@ -1171,9 +1171,9 @@
         }
       },
       "set_piece": {
-        "shots": 2,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -1209,38 +1209,6 @@
         "kp": 0
       }
     },
-    "7": {
-      "id": 7,
-      "name": "Lewis-Skelly",
-      "ws_name": "Myles Lewis-Skelly",
-      "team": "ARS",
-      "pos": "MID",
-      "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 1,
-        "kp_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
     "8": {
       "id": 8,
       "name": "Calafiori",
@@ -1270,7 +1238,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 0
       }
     },
     "9": {
@@ -1281,20 +1249,20 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "进攻翼卫(8攻)",
       "open_play": {
-        "shots": 3,
-        "goals": 1,
-        "on_target": 2,
+        "shots": 4,
+        "goals": 2,
+        "on_target": 3,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 1,
+          "中路": 2,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 3,
-          "中路": 0,
+          "中路": 1,
           "右路": 0
         }
       },
@@ -1344,7 +1312,7 @@
       "team": "ARS",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
         "shots": 0,
@@ -1355,11 +1323,11 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 1,
-          "右路": 1
+          "右路": 2
         }
       },
       "set_piece": {
@@ -1409,28 +1377,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(15攻)",
+      "tactical_tag": "创造力核心(15传)",
       "open_play": {
-        "shots": 7,
+        "shots": 9,
         "goals": 1,
-        "on_target": 3,
+        "on_target": 5,
         "shots_by_lane": {
-          "左路": 4,
-          "中路": 3,
+          "左路": 5,
+          "中路": 4,
           "右路": 0
         },
-        "kp": 8,
+        "kp": 11,
         "kp_by_lane": {
           "左路": 3,
-          "中路": 4,
-          "右路": 1
+          "中路": 6,
+          "右路": 2
         }
       },
       "set_piece": {
         "shots": 1,
         "goals": 1,
         "on_target": 1,
-        "kp": 3
+        "kp": 4
       }
     },
     "16": {
@@ -1441,27 +1409,27 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(12攻)",
+      "tactical_tag": "右路走廊核(10攻)",
       "open_play": {
-        "shots": 9,
+        "shots": 8,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 3,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 9
+          "右路": 8
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 3
+          "右路": 2
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "kp": 1
       }
     },
@@ -1483,10 +1451,10 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         }
       },
@@ -1539,18 +1507,18 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 5,
+        "shots": 4,
         "goals": 0,
         "on_target": 3,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 3,
+          "左路": 2,
+          "中路": 1,
           "右路": 1
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 2,
           "右路": 1
         }
       },
@@ -1571,18 +1539,18 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 6,
-        "goals": 3,
-        "on_target": 4,
+        "shots": 3,
+        "goals": 2,
+        "on_target": 3,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 3,
-          "右路": 3
+          "中路": 2,
+          "右路": 1
         },
-        "kp": 0,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 2,
           "右路": 0
         }
       },
@@ -1635,26 +1603,26 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 2
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 3
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 2
       }
     },
     "34": {
@@ -1664,14 +1632,14 @@
       "team": "AVL",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 0
         },
@@ -1684,9 +1652,9 @@
       },
       "set_piece": {
         "shots": 3,
-        "goals": 0,
+        "goals": 1,
         "on_target": 2,
-        "kp": 1
+        "kp": 0
       }
     },
     "36": {
@@ -1697,28 +1665,28 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路带刀(9攻)",
+      "tactical_tag": "定位球空霸(4射)",
       "open_play": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 1,
           "右路": 0
         },
-        "kp": 7,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 7,
+          "左路": 5,
           "中路": 0,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
-        "kp": 2
+        "kp": 1
       }
     },
     "37": {
@@ -1747,7 +1715,7 @@
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 1,
         "kp": 0
@@ -1760,29 +1728,29 @@
       "team": "CHE",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": "定位球主罚(5传)",
+      "primary_lane": "左路",
+      "tactical_tag": "定位球主罚(6传)",
       "open_play": {
-        "shots": 8,
-        "goals": 0,
-        "on_target": 4,
+        "shots": 11,
+        "goals": 1,
+        "on_target": 7,
         "shots_by_lane": {
-          "左路": 4,
+          "左路": 7,
           "中路": 3,
           "右路": 1
         },
-        "kp": 7,
+        "kp": 6,
         "kp_by_lane": {
           "左路": 0,
           "中路": 3,
-          "右路": 4
+          "右路": 3
         }
       },
       "set_piece": {
-        "shots": 6,
+        "shots": 4,
         "goals": 1,
         "on_target": 4,
-        "kp": 5
+        "kp": 6
       }
     },
     "41": {
@@ -1824,7 +1792,7 @@
       "team": "CRY",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
         "shots": 0,
@@ -1835,9 +1803,9 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 0
         }
@@ -1856,22 +1824,22 @@
       "team": "MUN",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 5,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 1,
+          "中路": 0,
           "右路": 2
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 1,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         }
       },
       "set_piece": {
@@ -1891,26 +1859,26 @@
       "primary_lane": "右路",
       "tactical_tag": "创造力核心(17传)",
       "open_play": {
-        "shots": 7,
+        "shots": 5,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 2,
-          "右路": 4
+          "中路": 1,
+          "右路": 3
         },
-        "kp": 7,
+        "kp": 6,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 2,
           "右路": 4
         }
       },
       "set_piece": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 10
+        "shots": 2,
+        "goals": 1,
+        "on_target": 1,
+        "kp": 11
       }
     },
     "46": {
@@ -1931,10 +1899,10 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 1
         }
       },
@@ -1955,18 +1923,18 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 0,
           "右路": 0
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 0
         }
       },
@@ -1985,25 +1953,25 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(9攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 9,
-        "goals": 6,
-        "on_target": 6,
+        "shots": 8,
+        "goals": 5,
+        "on_target": 5,
         "shots_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 8
+          "右路": 7
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 1,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -2017,28 +1985,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路走廊核(11攻)",
+      "tactical_tag": "右路走廊核(9攻)",
       "open_play": {
-        "shots": 15,
+        "shots": 12,
         "goals": 0,
-        "on_target": 3,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 6,
-          "中路": 4,
+          "左路": 4,
+          "中路": 3,
           "右路": 5
         },
-        "kp": 10,
+        "kp": 11,
         "kp_by_lane": {
           "左路": 5,
           "中路": 2,
-          "右路": 3
+          "右路": 4
         }
       },
       "set_piece": {
-        "shots": 5,
+        "shots": 4,
         "goals": 1,
         "on_target": 1,
-        "kp": 0
+        "kp": 1
       }
     },
     "54": {
@@ -2059,17 +2027,17 @@
           "中路": 2,
           "右路": 1
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 4,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 3,
+        "goals": 0,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -2169,6 +2137,38 @@
         "kp": 0
       }
     },
+    "66": {
+      "id": 66,
+      "name": "Soler",
+      "ws_name": "Julio Soler",
+      "team": "BOU",
+      "pos": "DEF",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 1,
+          "中路": 0,
+          "右路": 0
+        },
+        "kp": 1,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 1,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 0
+      }
+    },
     "67": {
       "id": 67,
       "name": "Rayan",
@@ -2177,27 +2177,27 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(10攻)",
+      "tactical_tag": "右路走廊核(12攻)",
       "open_play": {
         "shots": 11,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 1,
-          "右路": 8
+          "右路": 9
         },
-        "kp": 6,
+        "kp": 7,
         "kp_by_lane": {
           "左路": 0,
           "中路": 4,
-          "右路": 2
+          "右路": 3
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -2211,25 +2211,25 @@
       "primary_lane": "左路",
       "tactical_tag": "定位球主罚(5传)",
       "open_play": {
-        "shots": 8,
-        "goals": 1,
-        "on_target": 3,
+        "shots": 7,
+        "goals": 0,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 6,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         },
         "kp": 5,
         "kp_by_lane": {
-          "左路": 1,
-          "中路": 3,
+          "左路": 2,
+          "中路": 2,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "kp": 5
       }
     },
@@ -2243,18 +2243,18 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 1,
+          "中路": 0,
           "右路": 1
         }
       },
@@ -2273,28 +2273,60 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "创造力核心(14传)",
+      "tactical_tag": "创造力核心(13传)",
       "open_play": {
         "shots": 7,
-        "goals": 1,
+        "goals": 0,
         "on_target": 2,
         "shots_by_lane": {
-          "左路": 0,
-          "中路": 3,
+          "左路": 1,
+          "中路": 2,
           "右路": 4
         },
-        "kp": 7,
+        "kp": 6,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 3,
+          "中路": 2,
           "右路": 3
         }
       },
       "set_piece": {
+        "shots": 2,
+        "goals": 1,
+        "on_target": 2,
+        "kp": 7
+      }
+    },
+    "71": {
+      "id": 71,
+      "name": "Cook",
+      "ws_name": "Lewis Cook",
+      "team": "BOU",
+      "pos": "MID",
+      "window_matches": 6,
+      "primary_lane": "右路",
+      "tactical_tag": null,
+      "open_play": {
         "shots": 1,
         "goals": 0,
-        "on_target": 1,
-        "kp": 7
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 1
+        },
+        "kp": 1,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 1
+        }
+      },
+      "set_piece": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 1
       }
     },
     "73": {
@@ -2315,15 +2347,15 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 2,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 1
@@ -2339,13 +2371,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
-        "goals": 0,
-        "on_target": 1,
+        "shots": 5,
+        "goals": 1,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 2,
-          "右路": 0
+          "中路": 3,
+          "右路": 1
         },
         "kp": 1,
         "kp_by_lane": {
@@ -2371,26 +2403,26 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 3,
           "中路": 0,
           "右路": 0
         },
         "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
-          "右路": 1
+          "中路": 1,
+          "右路": 0
         }
       },
       "set_piece": {
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "77": {
@@ -2435,18 +2467,18 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 9,
+        "shots": 10,
         "goals": 0,
-        "on_target": 5,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 5,
-          "中路": 1,
-          "右路": 3
+          "左路": 4,
+          "中路": 2,
+          "右路": 4
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 0
         }
       },
@@ -2465,21 +2497,21 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(15攻)",
+      "tactical_tag": "高频开火(19攻)",
       "open_play": {
-        "shots": 8,
+        "shots": 11,
         "goals": 0,
         "on_target": 3,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 3,
+          "中路": 6,
           "右路": 3
         },
-        "kp": 7,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 1,
           "中路": 3,
-          "右路": 3
+          "右路": 4
         }
       },
       "set_piece": {
@@ -2528,8 +2560,8 @@
       "team": "BRE",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "右路",
-      "tactical_tag": null,
+      "primary_lane": "中路",
+      "tactical_tag": "定位球空霸(4射)",
       "open_play": {
         "shots": 1,
         "goals": 0,
@@ -2539,18 +2571,18 @@
           "中路": 0,
           "右路": 1
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 4,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "86": {
@@ -2561,25 +2593,25 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路走廊核(13攻)",
+      "tactical_tag": "左路走廊核(11攻)",
       "open_play": {
-        "shots": 8,
+        "shots": 9,
         "goals": 1,
-        "on_target": 3,
+        "on_target": 4,
         "shots_by_lane": {
           "左路": 7,
           "中路": 1,
-          "右路": 0
+          "右路": 1
         },
-        "kp": 7,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 6,
+          "左路": 4,
           "中路": 0,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "kp": 1
@@ -2611,9 +2643,9 @@
         }
       },
       "set_piece": {
-        "shots": 3,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 2,
+        "goals": 0,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -2625,7 +2657,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": null,
+      "tactical_tag": "进攻翼卫(8攻)",
       "open_play": {
         "shots": 1,
         "goals": 0,
@@ -2635,11 +2667,11 @@
           "中路": 0,
           "右路": 1
         },
-        "kp": 5,
+        "kp": 7,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 2,
-          "右路": 2
+          "中路": 1,
+          "右路": 5
         }
       },
       "set_piece": {
@@ -2691,13 +2723,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 8,
-        "goals": 1,
+        "shots": 9,
+        "goals": 0,
         "on_target": 2,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 4,
-          "右路": 2
+          "中路": 6,
+          "右路": 1
         },
         "kp": 2,
         "kp_by_lane": {
@@ -2731,10 +2763,10 @@
           "中路": 3,
           "右路": 5
         },
-        "kp": 7,
+        "kp": 5,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 1,
           "右路": 4
         }
       },
@@ -2753,7 +2785,7 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球主罚(5传)",
       "open_play": {
         "shots": 2,
         "goals": 0,
@@ -2763,18 +2795,18 @@
           "中路": 0,
           "右路": 2
         },
-        "kp": 6,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 0,
-          "右路": 4
+          "右路": 3
         }
       },
       "set_piece": {
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 4
+        "kp": 5
       }
     },
     "97": {
@@ -2816,7 +2848,7 @@
       "team": "BRE",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
         "shots": 2,
@@ -2827,18 +2859,18 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 0,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
-        "on_target": 0,
-        "kp": 4
+        "on_target": 1,
+        "kp": 3
       }
     },
     "100": {
@@ -2848,22 +2880,22 @@
       "team": "BRE",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 1,
+        "goals": 1,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 1,
           "中路": 0,
-          "右路": 0
+          "右路": 1
         }
       },
       "set_piece": {
@@ -2902,7 +2934,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 2
+        "kp": 1
       }
     },
     "102": {
@@ -2937,6 +2969,38 @@
         "kp": 0
       }
     },
+    "104": {
+      "id": 104,
+      "name": "Onyeka",
+      "ws_name": "Frank Onyeka",
+      "team": "COV",
+      "pos": "MID",
+      "window_matches": 6,
+      "primary_lane": "右路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 1
+        },
+        "kp": 0,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 0
+      }
+    },
     "105": {
       "id": 105,
       "name": "Anthony",
@@ -2948,11 +3012,11 @@
       "tactical_tag": "高频开火(16攻)",
       "open_play": {
         "shots": 14,
-        "goals": 1,
-        "on_target": 4,
+        "goals": 2,
+        "on_target": 6,
         "shots_by_lane": {
-          "左路": 7,
-          "中路": 4,
+          "左路": 6,
+          "中路": 5,
           "右路": 3
         },
         "kp": 2,
@@ -2977,59 +3041,27 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": null,
+      "tactical_tag": "高频开火(14攻)",
       "open_play": {
-        "shots": 6,
+        "shots": 9,
         "goals": 1,
-        "on_target": 2,
+        "on_target": 3,
         "shots_by_lane": {
-          "左路": 0,
-          "中路": 3,
+          "左路": 1,
+          "中路": 5,
           "右路": 3
         },
-        "kp": 4,
+        "kp": 5,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 2,
+          "中路": 3,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
-    "108": {
-      "id": 108,
-      "name": "Wilson",
-      "ws_name": "Callum Wilson",
-      "team": "BRE",
-      "pos": "FWD",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 2,
-        "goals": 2,
-        "on_target": 2,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 2,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 4,
+        "goals": 1,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -3072,22 +3104,22 @@
       "team": "TOT",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 2
+          "右路": 3
         }
       },
       "set_piece": {
@@ -3105,21 +3137,21 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路带刀(8攻)",
+      "tactical_tag": "右路带刀(10攻)",
       "open_play": {
-        "shots": 3,
+        "shots": 4,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 1,
           "中路": 1,
-          "右路": 1
+          "右路": 2
         },
         "kp": 13,
         "kp_by_lane": {
-          "左路": 5,
+          "左路": 4,
           "中路": 1,
-          "右路": 7
+          "右路": 8
         }
       },
       "set_piece": {
@@ -3169,25 +3201,25 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路带刀(13攻)",
+      "tactical_tag": "左路带刀(9攻)",
       "open_play": {
-        "shots": 12,
+        "shots": 10,
         "goals": 0,
         "on_target": 2,
         "shots_by_lane": {
-          "左路": 7,
+          "左路": 5,
           "中路": 4,
           "右路": 1
         },
-        "kp": 6,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 6,
-          "中路": 0,
+          "左路": 4,
+          "中路": 1,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 7
@@ -3225,38 +3257,6 @@
         "kp": 0
       }
     },
-    "120": {
-      "id": 120,
-      "name": "Svoboda",
-      "ws_name": "Michael Svoboda",
-      "team": "BHA",
-      "pos": "DEF",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
     "122": {
       "id": 122,
       "name": "Minteh",
@@ -3264,16 +3264,16 @@
       "team": "BHA",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
         "shots": 2,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 0,
-          "右路": 0
+          "右路": 1
         },
         "kp": 1,
         "kp_by_lane": {
@@ -3297,14 +3297,14 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(15攻)",
+      "tactical_tag": "高频开火(16攻)",
       "open_play": {
-        "shots": 12,
+        "shots": 13,
         "goals": 2,
-        "on_target": 6,
+        "on_target": 7,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 8,
+          "中路": 9,
           "右路": 2
         },
         "kp": 3,
@@ -3329,11 +3329,11 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "创造力核心(17传)",
+      "tactical_tag": "创造力核心(18传)",
       "open_play": {
         "shots": 11,
         "goals": 1,
-        "on_target": 5,
+        "on_target": 4,
         "shots_by_lane": {
           "左路": 2,
           "中路": 7,
@@ -3347,10 +3347,10 @@
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 1,
         "on_target": 1,
-        "kp": 6
+        "kp": 7
       }
     },
     "125": {
@@ -3363,13 +3363,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 10,
+        "shots": 3,
         "goals": 0,
-        "on_target": 4,
+        "on_target": 0,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 6,
-          "右路": 3
+          "中路": 1,
+          "右路": 1
         },
         "kp": 0,
         "kp_by_lane": {
@@ -3393,28 +3393,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "创造力核心(14传)",
+      "tactical_tag": "右路走廊核(17攻)",
       "open_play": {
         "shots": 15,
         "goals": 2,
         "on_target": 4,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 2,
-          "右路": 11
+          "中路": 1,
+          "右路": 12
         },
-        "kp": 11,
+        "kp": 9,
         "kp_by_lane": {
           "左路": 1,
           "中路": 3,
-          "右路": 7
+          "右路": 5
         }
       },
       "set_piece": {
         "shots": 2,
         "goals": 0,
         "on_target": 0,
-        "kp": 3
+        "kp": 2
       }
     },
     "129": {
@@ -3425,21 +3425,21 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(15攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 9,
+        "shots": 7,
         "goals": 1,
-        "on_target": 3,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 3,
-          "中路": 5,
+          "中路": 3,
           "右路": 1
         },
-        "kp": 6,
+        "kp": 2,
         "kp_by_lane": {
-          "左路": 1,
-          "中路": 4,
-          "右路": 1
+          "左路": 0,
+          "中路": 2,
+          "右路": 0
         }
       },
       "set_piece": {
@@ -3459,19 +3459,19 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         }
       },
       "set_piece": {
@@ -3520,16 +3520,16 @@
       "team": "BHA",
       "pos": "FWD",
       "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": "高频开火(12攻)",
+      "primary_lane": "右路",
+      "tactical_tag": "高频开火(13攻)",
       "open_play": {
-        "shots": 9,
+        "shots": 10,
         "goals": 2,
-        "on_target": 3,
+        "on_target": 4,
         "shots_by_lane": {
           "左路": 1,
           "中路": 3,
-          "右路": 5
+          "右路": 6
         },
         "kp": 3,
         "kp_by_lane": {
@@ -3539,9 +3539,9 @@
         }
       },
       "set_piece": {
-        "shots": 4,
-        "goals": 0,
-        "on_target": 2,
+        "shots": 5,
+        "goals": 1,
+        "on_target": 3,
         "kp": 0
       }
     },
@@ -3553,15 +3553,15 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路带刀(7攻)",
+      "tactical_tag": "右路带刀(8攻)",
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 3
         },
         "kp": 5,
         "kp_by_lane": {
@@ -3574,7 +3574,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 2
       }
     },
     "147": {
@@ -3617,7 +3617,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球空霸(4射)",
       "open_play": {
         "shots": 3,
         "goals": 1,
@@ -3635,7 +3635,7 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 4,
         "goals": 1,
         "on_target": 1,
         "kp": 0
@@ -3745,25 +3745,25 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(12攻)",
+      "tactical_tag": "右路走廊核(13攻)",
       "open_play": {
-        "shots": 11,
+        "shots": 14,
         "goals": 1,
-        "on_target": 3,
+        "on_target": 4,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 4,
-          "右路": 6
+          "中路": 6,
+          "右路": 7
         },
-        "kp": 9,
+        "kp": 10,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 2,
           "右路": 6
         }
       },
       "set_piece": {
-        "shots": 5,
+        "shots": 6,
         "goals": 0,
         "on_target": 2,
         "kp": 1
@@ -3776,16 +3776,16 @@
       "team": "MCI",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
-      "tactical_tag": "高频开火(16攻)",
+      "primary_lane": "中路",
+      "tactical_tag": "高频开火(13攻)",
       "open_play": {
-        "shots": 9,
-        "goals": 2,
-        "on_target": 2,
+        "shots": 6,
+        "goals": 1,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 3,
-          "右路": 4
+          "右路": 2
         },
         "kp": 7,
         "kp_by_lane": {
@@ -3798,7 +3798,7 @@
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 3
+        "kp": 2
       }
     },
     "156": {
@@ -3809,25 +3809,25 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "创造力核心(13传)",
+      "tactical_tag": "创造力核心(14传)",
       "open_play": {
-        "shots": 9,
+        "shots": 10,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 8,
-          "中路": 1,
+          "左路": 10,
+          "中路": 0,
           "右路": 0
         },
-        "kp": 8,
+        "kp": 9,
         "kp_by_lane": {
-          "左路": 4,
-          "中路": 1,
-          "右路": 3
+          "左路": 6,
+          "中路": 2,
+          "右路": 1
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "kp": 5
@@ -3883,17 +3883,17 @@
           "中路": 0,
           "右路": 1
         },
-        "kp": 6,
+        "kp": 7,
         "kp_by_lane": {
-          "左路": 2,
+          "左路": 3,
           "中路": 3,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 1,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 3,
+        "goals": 3,
+        "on_target": 3,
         "kp": 0
       }
     },
@@ -3909,21 +3909,21 @@
       "open_play": {
         "shots": 3,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         },
-        "kp": 2,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
-          "右路": 0
+          "中路": 3,
+          "右路": 1
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -3961,38 +3961,6 @@
         "kp": 0
       }
     },
-    "164": {
-      "id": 164,
-      "name": "Quenda",
-      "ws_name": "Geovany Quenda",
-      "team": "CHE",
-      "pos": "MID",
-      "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 1,
-        "shots_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
     "165": {
       "id": 165,
       "name": "João Pedro",
@@ -4019,9 +3987,9 @@
         }
       },
       "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 1,
+        "goals": 1,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -4032,29 +4000,29 @@
       "team": "AVL",
       "pos": "FWD",
       "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": "高频开火(23攻)",
+      "primary_lane": "左路",
+      "tactical_tag": "左路走廊核(9攻)",
       "open_play": {
-        "shots": 17,
+        "shots": 16,
         "goals": 4,
-        "on_target": 6,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 4,
-          "中路": 7,
-          "右路": 6
+          "左路": 5,
+          "中路": 6,
+          "右路": 5
         },
-        "kp": 6,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 4,
-          "中路": 1,
-          "右路": 1
+          "中路": 2,
+          "右路": 2
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
-        "on_target": 0,
-        "kp": 0
+        "on_target": 1,
+        "kp": 1
       }
     },
     "167": {
@@ -4065,21 +4033,21 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(17攻)",
+      "tactical_tag": "高频开火(20攻)",
       "open_play": {
-        "shots": 12,
-        "goals": 2,
-        "on_target": 3,
+        "shots": 14,
+        "goals": 3,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 3,
           "中路": 7,
           "右路": 4
         },
-        "kp": 5,
+        "kp": 6,
         "kp_by_lane": {
           "左路": 2,
           "中路": 1,
-          "右路": 2
+          "右路": 3
         }
       },
       "set_piece": {
@@ -4099,12 +4067,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 8,
-        "goals": 3,
-        "on_target": 6,
+        "shots": 6,
+        "goals": 1,
+        "on_target": 4,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 5,
+          "中路": 3,
           "右路": 2
         },
         "kp": 1,
@@ -4257,59 +4225,27 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(14攻)",
+      "tactical_tag": "高频开火(19攻)",
       "open_play": {
-        "shots": 7,
-        "goals": 0,
-        "on_target": 2,
+        "shots": 11,
+        "goals": 1,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 3,
-          "右路": 3
+          "左路": 2,
+          "中路": 4,
+          "右路": 5
         },
-        "kp": 7,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 3,
           "中路": 4,
-          "右路": 0
+          "右路": 1
         }
       },
       "set_piece": {
         "shots": 1,
         "goals": 1,
         "on_target": 1,
-        "kp": 1
-      }
-    },
-    "184": {
-      "id": 184,
-      "name": "Grimes",
-      "ws_name": "Matt Grimes",
-      "team": "COV",
-      "pos": "MID",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
         "kp": 1
       }
     },
@@ -4323,11 +4259,11 @@
       "primary_lane": "右路",
       "tactical_tag": "右路走廊核(9攻)",
       "open_play": {
-        "shots": 5,
+        "shots": 6,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
           "右路": 4
         },
@@ -4417,15 +4353,15 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(16攻)",
+      "tactical_tag": "高频开火(17攻)",
       "open_play": {
-        "shots": 14,
+        "shots": 15,
         "goals": 2,
         "on_target": 7,
         "shots_by_lane": {
-          "左路": 2,
-          "中路": 8,
-          "右路": 4
+          "左路": 3,
+          "中路": 9,
+          "右路": 3
         },
         "kp": 2,
         "kp_by_lane": {
@@ -4435,9 +4371,73 @@
         }
       },
       "set_piece": {
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 0
+      }
+    },
+    "195": {
+      "id": 195,
+      "name": "Simms",
+      "ws_name": "Ellis Simms",
+      "team": "COV",
+      "pos": "FWD",
+      "window_matches": 6,
+      "primary_lane": "左路",
+      "tactical_tag": null,
+      "open_play": {
         "shots": 0,
         "goals": 0,
         "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        },
+        "kp": 1,
+        "kp_by_lane": {
+          "左路": 1,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 0
+      }
+    },
+    "200": {
+      "id": 200,
+      "name": "Lacroix",
+      "ws_name": "Maxence Lacroix",
+      "team": "CHE",
+      "pos": "DEF",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        },
+        "kp": 0,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 1,
+        "goals": 0,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -4459,11 +4459,11 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 5,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 5
+          "右路": 4
         }
       },
       "set_piece": {
@@ -4544,14 +4544,14 @@
       "team": "EVE",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 1
         },
@@ -4579,26 +4579,26 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 0,
+          "左路": 2,
+          "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 1,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 2,
-        "goals": 1,
-        "on_target": 1,
-        "kp": 3
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 2
       }
     },
     "211": {
@@ -4627,10 +4627,10 @@
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "212": {
@@ -4705,7 +4705,7 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球主罚(5传)",
       "open_play": {
         "shots": 2,
         "goals": 0,
@@ -4715,10 +4715,10 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 1,
+          "中路": 2,
           "右路": 0
         }
       },
@@ -4726,7 +4726,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 3
+        "kp": 5
       }
     },
     "222": {
@@ -4739,12 +4739,12 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 1,
+        "goals": 0,
+        "on_target": 0,
         "shots_by_lane": {
-          "左路": 2,
-          "中路": 1,
+          "左路": 1,
+          "中路": 0,
           "右路": 0
         },
         "kp": 0,
@@ -4755,7 +4755,7 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -4819,10 +4819,42 @@
         }
       },
       "set_piece": {
+        "shots": 1,
+        "goals": 0,
+        "on_target": 1,
+        "kp": 0
+      }
+    },
+    "226": {
+      "id": 226,
+      "name": "Pickford",
+      "ws_name": "Jordan Pickford",
+      "team": "EVE",
+      "pos": "GKP",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        },
+        "kp": 0,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 1
       }
     },
     "229": {
@@ -4835,13 +4867,13 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
           "中路": 1,
-          "右路": 0
+          "右路": 1
         },
         "kp": 2,
         "kp_by_lane": {
@@ -4947,9 +4979,9 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 1,
-        "on_target": 3,
+        "on_target": 2,
         "kp": 0
       }
     },
@@ -4961,7 +4993,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "进攻翼卫(7攻)",
+      "tactical_tag": null,
       "open_play": {
         "shots": 3,
         "goals": 0,
@@ -4971,9 +5003,9 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 4,
+          "左路": 3,
           "中路": 0,
           "右路": 0
         }
@@ -4982,7 +5014,7 @@
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 0
       }
     },
     "236": {
@@ -4993,21 +5025,21 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "高频开火(15攻)",
+      "tactical_tag": "左路走廊核(9攻)",
       "open_play": {
-        "shots": 6,
+        "shots": 7,
         "goals": 1,
-        "on_target": 3,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 3,
+          "左路": 4,
           "中路": 3,
           "右路": 0
         },
-        "kp": 9,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 5,
           "中路": 2,
-          "右路": 2
+          "右路": 1
         }
       },
       "set_piece": {
@@ -5025,21 +5057,21 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(15攻)",
+      "tactical_tag": "右路走廊核(13攻)",
       "open_play": {
         "shots": 12,
         "goals": 0,
         "on_target": 4,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 2,
-          "右路": 9
+          "右路": 8
         },
-        "kp": 7,
+        "kp": 8,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 2,
           "中路": 1,
-          "右路": 6
+          "右路": 5
         }
       },
       "set_piece": {
@@ -5057,7 +5089,7 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "创造力核心(13传)",
+      "tactical_tag": "左路走廊核(9攻)",
       "open_play": {
         "shots": 6,
         "goals": 0,
@@ -5067,9 +5099,9 @@
           "中路": 1,
           "右路": 1
         },
-        "kp": 9,
+        "kp": 7,
         "kp_by_lane": {
-          "左路": 7,
+          "左路": 5,
           "中路": 2,
           "右路": 0
         }
@@ -5078,7 +5110,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 4
+        "kp": 3
       }
     },
     "239": {
@@ -5089,28 +5121,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "定位球主罚(7传)",
+      "tactical_tag": "定位球主罚(6传)",
       "open_play": {
-        "shots": 6,
+        "shots": 4,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 2,
-          "中路": 3,
+          "左路": 1,
+          "中路": 2,
           "右路": 1
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 1
+          "左路": 1,
+          "中路": 1,
+          "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
-        "on_target": 1,
-        "kp": 7
+        "on_target": 0,
+        "kp": 6
       }
     },
     "241": {
@@ -5120,16 +5152,16 @@
       "team": "CRY",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 1,
-          "右路": 2
+          "右路": 1
         },
         "kp": 1,
         "kp_by_lane": {
@@ -5142,7 +5174,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "242": {
@@ -5155,23 +5187,23 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 4,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 4,
           "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
           "右路": 2
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 5,
         "goals": 0,
         "on_target": 0,
         "kp": 2
@@ -5184,29 +5216,29 @@
       "team": "EVE",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
         "shots": 4,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 2,
           "中路": 1,
           "右路": 1
         },
-        "kp": 1,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 1,
-          "右路": 0
+          "右路": 1
         }
       },
       "set_piece": {
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "244": {
@@ -5235,7 +5267,7 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 1,
         "on_target": 1,
         "kp": 0
@@ -5259,10 +5291,10 @@
           "中路": 1,
           "右路": 7
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 2
         }
       },
@@ -5315,11 +5347,11 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 2
         },
@@ -5363,7 +5395,7 @@
         }
       },
       "set_piece": {
-        "shots": 6,
+        "shots": 4,
         "goals": 1,
         "on_target": 1,
         "kp": 0
@@ -5465,11 +5497,43 @@
         "kp": 0
       }
     },
-    "259": {
-      "id": 259,
-      "name": "Diop",
-      "ws_name": "Issa Diop",
-      "team": "IPS",
+    "257": {
+      "id": 257,
+      "name": "Bassey",
+      "ws_name": "Calvin Bassey",
+      "team": "FUL",
+      "pos": "DEF",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        },
+        "kp": 0,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 1,
+        "goals": 1,
+        "on_target": 1,
+        "kp": 0
+      }
+    },
+    "258": {
+      "id": 258,
+      "name": "Castagne",
+      "ws_name": "Timothy Castagne",
+      "team": "FUL",
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
@@ -5482,6 +5546,38 @@
           "左路": 0,
           "中路": 0,
           "右路": 1
+        },
+        "kp": 0,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 0
+      }
+    },
+    "259": {
+      "id": 259,
+      "name": "Diop",
+      "ws_name": "Issa Diop",
+      "team": "IPS",
+      "pos": "DEF",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
         },
         "kp": 0,
         "kp_by_lane": {
@@ -5507,17 +5603,17 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 8,
+        "shots": 7,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 5,
           "中路": 0,
-          "右路": 3
+          "右路": 2
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 1,
           "右路": 2
         }
@@ -5526,7 +5622,7 @@
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 2
+        "kp": 1
       }
     },
     "261": {
@@ -5536,7 +5632,7 @@
       "team": "FUL",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
         "shots": 5,
@@ -5547,9 +5643,9 @@
           "中路": 1,
           "右路": 2
         },
-        "kp": 2,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 2,
           "中路": 0,
           "右路": 2
         }
@@ -5603,12 +5699,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 6,
+        "shots": 5,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 2,
+          "中路": 1,
           "右路": 2
         },
         "kp": 5,
@@ -5619,9 +5715,9 @@
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -5635,11 +5731,11 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
           "右路": 1
         },
@@ -5654,7 +5750,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 3
+        "kp": 2
       }
     },
     "267": {
@@ -5664,7 +5760,7 @@
       "team": "IPS",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
         "shots": 0,
@@ -5675,9 +5771,9 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 1
         }
@@ -5699,13 +5795,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
+        "shots": 1,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 2,
-          "右路": 1
+          "中路": 1,
+          "右路": 0
         },
         "kp": 0,
         "kp_by_lane": {
@@ -5739,9 +5835,9 @@
           "中路": 1,
           "右路": 3
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 0
         }
@@ -5768,8 +5864,8 @@
         "on_target": 2,
         "shots_by_lane": {
           "左路": 3,
-          "中路": 2,
-          "右路": 3
+          "中路": 3,
+          "右路": 2
         },
         "kp": 3,
         "kp_by_lane": {
@@ -5780,8 +5876,8 @@
       },
       "set_piece": {
         "shots": 3,
-        "goals": 1,
-        "on_target": 2,
+        "goals": 0,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -5803,15 +5899,15 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 1,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -5899,9 +5995,9 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 3,
+          "左路": 4,
           "中路": 0,
           "右路": 0
         }
@@ -5921,20 +6017,20 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(11攻)",
+      "tactical_tag": "右路走廊核(10攻)",
       "open_play": {
-        "shots": 12,
+        "shots": 11,
         "goals": 1,
         "on_target": 6,
         "shots_by_lane": {
           "左路": 3,
           "中路": 0,
-          "右路": 9
+          "右路": 8
         },
-        "kp": 5,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 2,
           "右路": 2
         }
       },
@@ -5955,13 +6051,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         },
         "kp": 2,
         "kp_by_lane": {
@@ -5987,12 +6083,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
-        "goals": 1,
-        "on_target": 2,
+        "shots": 2,
+        "goals": 0,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 3,
+          "左路": 0,
+          "中路": 2,
           "右路": 0
         },
         "kp": 0,
@@ -6006,7 +6102,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 3
+        "kp": 2
       }
     },
     "295": {
@@ -6016,7 +6112,7 @@
       "team": "HUL",
       "pos": "FWD",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
         "shots": 2,
@@ -6027,17 +6123,17 @@
           "中路": 1,
           "右路": 1
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 4,
-        "goals": 3,
-        "on_target": 3,
+        "shots": 3,
+        "goals": 2,
+        "on_target": 2,
         "kp": 0
       }
     },
@@ -6145,21 +6241,21 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "进攻翼卫(7攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 6,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 3,
+        "goals": 0,
+        "on_target": 0,
         "shots_by_lane": {
-          "左路": 5,
+          "左路": 2,
           "中路": 1,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         }
       },
       "set_piece": {
@@ -6251,10 +6347,10 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 1,
+          "中路": 2,
           "右路": 0
         }
       },
@@ -6283,10 +6379,10 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 9,
+        "kp": 8,
         "kp_by_lane": {
-          "左路": 7,
-          "中路": 2,
+          "左路": 5,
+          "中路": 3,
           "右路": 0
         }
       },
@@ -6312,14 +6408,14 @@
         "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 2,
-          "右路": 8
+          "中路": 1,
+          "右路": 9
         },
-        "kp": 5,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
           "中路": 2,
-          "右路": 3
+          "右路": 2
         }
       },
       "set_piece": {
@@ -6339,13 +6435,13 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 1,
           "中路": 1,
-          "右路": 1
+          "右路": 0
         },
         "kp": 1,
         "kp_by_lane": {
@@ -6355,9 +6451,9 @@
         }
       },
       "set_piece": {
-        "shots": 1,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -6475,9 +6571,9 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 1
         }
@@ -6496,7 +6592,7 @@
       "team": "LEE",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
         "shots": 0,
@@ -6507,15 +6603,15 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 0
+          "右路": 1
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
         "kp": 0
@@ -6529,25 +6625,25 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "定位球空霸(5射)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
-        "on_target": 3,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 2,
           "右路": 1
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 3
+          "右路": 4
         }
       },
       "set_piece": {
-        "shots": 5,
+        "shots": 3,
         "goals": 0,
         "on_target": 2,
         "kp": 0
@@ -6561,7 +6657,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路带刀(7攻)",
+      "tactical_tag": null,
       "open_play": {
         "shots": 3,
         "goals": 0,
@@ -6571,9 +6667,9 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 4,
+          "左路": 1,
           "中路": 0,
           "右路": 0
         }
@@ -6592,29 +6688,29 @@
       "team": "LEE",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "右路",
-      "tactical_tag": "定位球空霸(4射)",
+      "primary_lane": "左路",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 3,
+        "goals": 1,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 0,
-          "右路": 1
+          "中路": 1,
+          "右路": 2
         },
         "kp": 2,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 2
       }
     },
     "334": {
@@ -6643,7 +6739,7 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
         "kp": 0
@@ -6659,13 +6755,13 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 4,
+        "goals": 2,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 2,
           "中路": 0,
-          "右路": 0
+          "右路": 2
         },
         "kp": 0,
         "kp_by_lane": {
@@ -6678,7 +6774,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 2
+        "kp": 1
       }
     },
     "336": {
@@ -6691,23 +6787,23 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 6,
+        "shots": 5,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 5,
+          "左路": 4,
           "中路": 1,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 3,
+          "左路": 2,
           "中路": 1,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -6731,10 +6827,10 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         }
       },
@@ -6755,23 +6851,23 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 0,
           "右路": 2
         },
         "kp": 4,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 1,
-          "右路": 2
+          "右路": 3
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -6787,17 +6883,17 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
-        "goals": 2,
-        "on_target": 2,
+        "shots": 2,
+        "goals": 0,
+        "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 2,
-          "右路": 0
+          "左路": 0,
+          "中路": 1,
+          "右路": 1
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 1,
           "右路": 0
         }
@@ -6883,12 +6979,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 4,
+          "中路": 3,
           "右路": 0
         },
         "kp": 2,
@@ -6899,7 +6995,7 @@
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -6913,20 +7009,20 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(16攻)",
+      "tactical_tag": "高频开火(14攻)",
       "open_play": {
-        "shots": 11,
+        "shots": 10,
         "goals": 3,
-        "on_target": 5,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 4,
+          "左路": 3,
           "中路": 4,
           "右路": 3
         },
-        "kp": 5,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 3,
+          "中路": 2,
           "右路": 0
         }
       },
@@ -6951,46 +7047,14 @@
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 1
-        },
-        "kp": 1,
-        "kp_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
-    "350": {
-      "id": 350,
-      "name": "A.Becker",
-      "ws_name": "Alisson Becker",
-      "team": "LIV",
-      "pos": "GKP",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
+          "左路": 2,
           "中路": 0,
           "右路": 0
         },
         "kp": 1,
         "kp_by_lane": {
-          "左路": 0,
-          "中路": 1,
+          "左路": 1,
+          "中路": 0,
           "右路": 0
         }
       },
@@ -7027,10 +7091,10 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
-        "kp": 1
+        "kp": 0
       }
     },
     "357": {
@@ -7041,21 +7105,21 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路带刀(7攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 3
         },
-        "kp": 5,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 5
+          "右路": 2
         }
       },
       "set_piece": {
@@ -7137,7 +7201,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "定位球空霸(4射)",
+      "tactical_tag": null,
       "open_play": {
         "shots": 1,
         "goals": 0,
@@ -7155,7 +7219,7 @@
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "kp": 1
@@ -7190,7 +7254,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 3
       }
     },
     "366": {
@@ -7200,26 +7264,26 @@
       "team": "LIV",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": "创造力核心(19传)",
+      "primary_lane": "左路",
+      "tactical_tag": "创造力核心(20传)",
       "open_play": {
         "shots": 10,
-        "goals": 1,
+        "goals": 2,
         "on_target": 8,
         "shots_by_lane": {
-          "左路": 5,
-          "中路": 4,
-          "右路": 1
+          "左路": 6,
+          "中路": 2,
+          "右路": 2
         },
-        "kp": 15,
+        "kp": 16,
         "kp_by_lane": {
-          "左路": 3,
-          "中路": 8,
-          "右路": 4
+          "左路": 6,
+          "中路": 5,
+          "右路": 5
         }
       },
       "set_piece": {
-        "shots": 5,
+        "shots": 4,
         "goals": 0,
         "on_target": 0,
         "kp": 4
@@ -7265,28 +7329,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "创造力核心(18传)",
+      "tactical_tag": "创造力核心(17传)",
       "open_play": {
-        "shots": 12,
-        "goals": 1,
-        "on_target": 5,
+        "shots": 11,
+        "goals": 0,
+        "on_target": 4,
         "shots_by_lane": {
           "左路": 4,
           "中路": 3,
-          "右路": 5
+          "右路": 4
         },
-        "kp": 7,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
-          "右路": 4
+          "中路": 1,
+          "右路": 7
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 5,
         "goals": 0,
         "on_target": 0,
-        "kp": 11
+        "kp": 9
       }
     },
     "369": {
@@ -7299,26 +7363,58 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 5,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
-          "右路": 4
+          "右路": 3
         },
         "kp": 6,
         "kp_by_lane": {
-          "左路": 2,
-          "中路": 1,
+          "左路": 3,
+          "中路": 0,
           "右路": 3
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 1
+      }
+    },
+    "370": {
+      "id": 370,
+      "name": "Chiesa",
+      "ws_name": "Federico Chiesa",
+      "team": "LIV",
+      "pos": "MID",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        },
+        "kp": 0,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 0,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 1,
+        "goals": 1,
+        "on_target": 1,
+        "kp": 0
       }
     },
     "372": {
@@ -7329,25 +7425,25 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(13攻)",
+      "tactical_tag": "高频开火(15攻)",
       "open_play": {
         "shots": 10,
-        "goals": 0,
-        "on_target": 2,
+        "goals": 1,
+        "on_target": 3,
         "shots_by_lane": {
-          "左路": 4,
-          "中路": 5,
+          "左路": 3,
+          "中路": 6,
           "右路": 1
         },
-        "kp": 3,
+        "kp": 5,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 1,
+          "中路": 3,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 1,
         "on_target": 1,
         "kp": 0
@@ -7363,11 +7459,11 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 4,
+        "goals": 1,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 3,
+          "左路": 4,
           "中路": 0,
           "右路": 0
         },
@@ -7379,7 +7475,7 @@
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "kp": 1
@@ -7425,27 +7521,27 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "高频开火(19攻)",
+      "tactical_tag": "高频开火(17攻)",
       "open_play": {
-        "shots": 15,
+        "shots": 13,
         "goals": 0,
-        "on_target": 6,
+        "on_target": 7,
         "shots_by_lane": {
-          "左路": 5,
-          "中路": 5,
+          "左路": 4,
+          "中路": 4,
           "右路": 5
         },
         "kp": 4,
         "kp_by_lane": {
-          "左路": 3,
-          "中路": 1,
+          "左路": 4,
+          "中路": 0,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 6,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "kp": 0
       }
     },
@@ -7459,12 +7555,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 1,
+        "shots": 3,
+        "goals": 1,
+        "on_target": 3,
         "shots_by_lane": {
-          "左路": 0,
-          "中路": 1,
+          "左路": 1,
+          "中路": 2,
           "右路": 0
         },
         "kp": 0,
@@ -7488,53 +7584,21 @@
       "team": "MCI",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 2,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 1,
-          "中路": 1,
-          "右路": 0
-        },
-        "kp": 2,
-        "kp_by_lane": {
-          "左路": 1,
-          "中路": 1,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
-    "388": {
-      "id": 388,
-      "name": "Guéhi",
-      "ws_name": "Marc Guéhi",
-      "team": "MCI",
-      "pos": "DEF",
-      "window_matches": 6,
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 0,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
+          "左路": 2,
+          "中路": 1,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 1,
-          "中路": 0,
+          "左路": 2,
+          "中路": 1,
           "右路": 0
         }
       },
@@ -7552,7 +7616,7 @@
       "team": "MCI",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
         "shots": 0,
@@ -7563,11 +7627,11 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 2
+          "右路": 1
         }
       },
       "set_piece": {
@@ -7616,8 +7680,8 @@
       "team": "MCI",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": "定位球空霸(5射)",
+      "primary_lane": "中路",
+      "tactical_tag": null,
       "open_play": {
         "shots": 1,
         "goals": 0,
@@ -7627,15 +7691,15 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 2,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 5,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -7681,21 +7745,21 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "高频开火(12攻)",
+      "tactical_tag": "高频开火(15攻)",
       "open_play": {
-        "shots": 11,
+        "shots": 13,
         "goals": 0,
         "on_target": 4,
         "shots_by_lane": {
-          "左路": 5,
+          "左路": 6,
           "中路": 3,
-          "右路": 3
+          "右路": 4
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 2
         }
       },
       "set_piece": {
@@ -7734,7 +7798,7 @@
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 2
+        "kp": 0
       }
     },
     "399": {
@@ -7777,20 +7841,20 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "创造力核心(14传)",
+      "tactical_tag": "左路走廊核(10攻)",
       "open_play": {
         "shots": 4,
         "goals": 1,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 4,
           "中路": 0,
           "右路": 0
         },
-        "kp": 10,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 6,
-          "中路": 4,
+          "中路": 2,
           "右路": 0
         }
       },
@@ -7811,19 +7875,19 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 6,
+        "goals": 1,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
-          "中路": 0,
+          "左路": 3,
+          "中路": 1,
           "右路": 2
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 1
+          "右路": 2
         }
       },
       "set_piece": {
@@ -7859,9 +7923,9 @@
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "kp": 2
       }
     },
@@ -7883,10 +7947,10 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 1,
           "右路": 0
         }
       },
@@ -7905,15 +7969,15 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(21攻)",
+      "tactical_tag": "高频开火(19攻)",
       "open_play": {
-        "shots": 17,
-        "goals": 6,
-        "on_target": 8,
+        "shots": 15,
+        "goals": 5,
+        "on_target": 6,
         "shots_by_lane": {
-          "左路": 6,
-          "中路": 7,
-          "右路": 4
+          "左路": 4,
+          "中路": 8,
+          "右路": 3
         },
         "kp": 4,
         "kp_by_lane": {
@@ -7939,17 +8003,17 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 2,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 3,
-          "中路": 1,
+          "左路": 2,
+          "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 3,
+          "左路": 4,
           "中路": 0,
           "右路": 0
         }
@@ -8001,7 +8065,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "进攻翼卫(11攻)",
+      "tactical_tag": "进攻翼卫(9攻)",
       "open_play": {
         "shots": 5,
         "goals": 0,
@@ -8011,18 +8075,18 @@
           "中路": 2,
           "右路": 1
         },
-        "kp": 6,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
-          "右路": 3
+          "中路": 2,
+          "右路": 2
         }
       },
       "set_piece": {
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 0
       }
     },
     "418": {
@@ -8033,7 +8097,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "定位球空霸(9射)",
+      "tactical_tag": "定位球空霸(6射)",
       "open_play": {
         "shots": 5,
         "goals": 0,
@@ -8051,42 +8115,10 @@
         }
       },
       "set_piece": {
-        "shots": 9,
+        "shots": 6,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "kp": 2
-      }
-    },
-    "419": {
-      "id": 419,
-      "name": "Martinez",
-      "ws_name": "Lisandro Martínez",
-      "team": "MUN",
-      "pos": "DEF",
-      "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
       }
     },
     "420": {
@@ -8107,11 +8139,11 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 4
+          "右路": 3
         }
       },
       "set_piece": {
@@ -8193,28 +8225,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "创造力核心(28传)",
+      "tactical_tag": "创造力核心(27传)",
       "open_play": {
         "shots": 20,
-        "goals": 2,
-        "on_target": 6,
+        "goals": 3,
+        "on_target": 8,
         "shots_by_lane": {
-          "左路": 6,
-          "中路": 6,
+          "左路": 7,
+          "中路": 5,
           "右路": 8
         },
-        "kp": 16,
+        "kp": 14,
         "kp_by_lane": {
           "左路": 5,
-          "中路": 5,
-          "右路": 6
+          "中路": 4,
+          "右路": 5
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 1,
-        "on_target": 2,
-        "kp": 12
+        "on_target": 3,
+        "kp": 13
       }
     },
     "427": {
@@ -8225,28 +8257,28 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "创造力核心(14传)",
+      "tactical_tag": "右路走廊核(11攻)",
       "open_play": {
         "shots": 10,
         "goals": 1,
         "on_target": 4,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 4,
-          "右路": 5
+          "右路": 4
         },
-        "kp": 9,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
+          "中路": 1,
           "右路": 7
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
-        "kp": 5
+        "kp": 1
       }
     },
     "428": {
@@ -8259,19 +8291,19 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 2,
         "goals": 2,
         "on_target": 2,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 2,
+          "左路": 0,
+          "中路": 1,
           "右路": 1
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 1,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         }
       },
       "set_piece": {
@@ -8289,19 +8321,19 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "左路走廊核(9攻)",
       "open_play": {
-        "shots": 6,
-        "goals": 0,
-        "on_target": 2,
+        "shots": 8,
+        "goals": 1,
+        "on_target": 3,
         "shots_by_lane": {
-          "左路": 4,
+          "左路": 6,
           "中路": 1,
           "右路": 1
         },
-        "kp": 3,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 3,
           "中路": 1,
           "右路": 1
         }
@@ -8363,18 +8395,18 @@
           "中路": 0,
           "右路": 2
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 0
       }
     },
     "432": {
@@ -8384,26 +8416,26 @@
       "team": "MUN",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         },
-        "kp": 7,
+        "kp": 6,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 2,
+          "中路": 1,
           "右路": 3
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -8419,13 +8451,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 1
+          "右路": 0
         },
         "kp": 0,
         "kp_by_lane": {
@@ -8435,9 +8467,9 @@
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -8449,20 +8481,20 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(14攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 8,
+        "shots": 6,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
           "中路": 4,
-          "右路": 3
+          "右路": 1
         },
-        "kp": 6,
+        "kp": 5,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 5,
+          "中路": 4,
           "右路": 0
         }
       },
@@ -8502,7 +8534,7 @@
         "shots": 1,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "447": {
@@ -8545,7 +8577,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "定位球空霸(4射)",
+      "tactical_tag": null,
       "open_play": {
         "shots": 0,
         "goals": 0,
@@ -8563,7 +8595,7 @@
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "kp": 1
@@ -8577,13 +8609,13 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "进攻翼卫(4攻)",
+      "tactical_tag": "进攻翼卫(5攻)",
       "open_play": {
-        "shots": 3,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 3,
           "中路": 1,
           "右路": 0
         },
@@ -8595,10 +8627,10 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
-        "kp": 5
+        "kp": 4
       }
     },
     "450": {
@@ -8641,25 +8673,25 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": null,
+      "tactical_tag": "高频开火(13攻)",
       "open_play": {
-        "shots": 5,
+        "shots": 8,
         "goals": 1,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
-          "左路": 1,
-          "中路": 3,
+          "左路": 2,
+          "中路": 5,
           "右路": 1
         },
-        "kp": 6,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 2,
+          "左路": 3,
           "中路": 2,
-          "右路": 2
+          "右路": 0
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -8673,20 +8705,20 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路走廊核(17攻)",
+      "tactical_tag": "创造力核心(14传)",
       "open_play": {
-        "shots": 13,
-        "goals": 3,
-        "on_target": 7,
+        "shots": 15,
+        "goals": 4,
+        "on_target": 8,
         "shots_by_lane": {
-          "左路": 8,
-          "中路": 3,
+          "左路": 9,
+          "中路": 4,
           "右路": 2
         },
-        "kp": 11,
+        "kp": 12,
         "kp_by_lane": {
           "左路": 9,
-          "中路": 1,
+          "中路": 2,
           "右路": 1
         }
       },
@@ -8694,7 +8726,7 @@
         "shots": 5,
         "goals": 2,
         "on_target": 2,
-        "kp": 1
+        "kp": 2
       }
     },
     "454": {
@@ -8707,23 +8739,23 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 0
+          "右路": 1
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
         "kp": 3
@@ -8737,21 +8769,21 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(9攻)",
+      "tactical_tag": "高频开火(12攻)",
       "open_play": {
-        "shots": 7,
+        "shots": 6,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 2,
           "右路": 4
         },
-        "kp": 9,
+        "kp": 6,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 2,
-          "右路": 5
+          "中路": 1,
+          "右路": 3
         }
       },
       "set_piece": {
@@ -8768,16 +8800,16 @@
       "team": "NEW",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 4,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 1,
-          "右路": 0
+          "中路": 2,
+          "右路": 1
         },
         "kp": 5,
         "kp_by_lane": {
@@ -8787,7 +8819,7 @@
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -8803,17 +8835,17 @@
       "primary_lane": "右路",
       "tactical_tag": "右路走廊核(10攻)",
       "open_play": {
-        "shots": 8,
+        "shots": 9,
         "goals": 1,
-        "on_target": 4,
+        "on_target": 5,
         "shots_by_lane": {
           "左路": 3,
-          "中路": 1,
+          "中路": 2,
           "右路": 4
         },
-        "kp": 7,
+        "kp": 8,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 1,
           "右路": 6
         }
@@ -8896,21 +8928,21 @@
       "team": "NEW",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
-      "tactical_tag": null,
+      "primary_lane": "左路",
+      "tactical_tag": "高频开火(12攻)",
       "open_play": {
-        "shots": 5,
+        "shots": 7,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 3,
           "中路": 1,
           "右路": 3
         },
-        "kp": 2,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 1,
-          "中路": 0,
+          "左路": 3,
+          "中路": 1,
           "右路": 1
         }
       },
@@ -8992,29 +9024,29 @@
       "team": "NFO",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": null,
+      "primary_lane": "右路",
+      "tactical_tag": "进攻翼卫(8攻)",
       "open_play": {
-        "shots": 1,
+        "shots": 4,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
           "中路": 0,
-          "右路": 0
+          "右路": 3
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 1,
           "中路": 0,
-          "右路": 2
+          "右路": 3
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 1,
-        "kp": 0
+        "kp": 1
       }
     },
     "471": {
@@ -9057,13 +9089,13 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球空霸(4射)",
       "open_play": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
           "右路": 0
         },
@@ -9075,7 +9107,7 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
         "kp": 0
@@ -9088,7 +9120,7 @@
       "team": "NFO",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
         "shots": 1,
@@ -9099,15 +9131,15 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -9121,19 +9153,19 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "左路带刀(8攻)",
       "open_play": {
-        "shots": 2,
+        "shots": 4,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 2,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 3,
-        "kp_by_lane": {
           "左路": 3,
+          "中路": 0,
+          "右路": 1
+        },
+        "kp": 5,
+        "kp_by_lane": {
+          "左路": 5,
           "中路": 0,
           "右路": 0
         }
@@ -9157,24 +9189,24 @@
       "open_play": {
         "shots": 16,
         "goals": 1,
-        "on_target": 6,
+        "on_target": 7,
         "shots_by_lane": {
           "左路": 9,
-          "中路": 4,
-          "右路": 3
+          "中路": 5,
+          "右路": 2
         },
-        "kp": 10,
+        "kp": 9,
         "kp_by_lane": {
-          "左路": 5,
+          "左路": 4,
           "中路": 2,
           "右路": 3
         }
       },
       "set_piece": {
-        "shots": 6,
-        "goals": 1,
-        "on_target": 1,
-        "kp": 8
+        "shots": 5,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 9
       }
     },
     "481": {
@@ -9184,29 +9216,29 @@
       "team": "MCI",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
-      "tactical_tag": null,
+      "primary_lane": "中路",
+      "tactical_tag": "高频开火(12攻)",
       "open_play": {
         "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
-          "右路": 2
+          "右路": 1
         },
-        "kp": 7,
+        "kp": 9,
         "kp_by_lane": {
-          "左路": 1,
-          "中路": 3,
+          "左路": 2,
+          "中路": 4,
           "右路": 3
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
-        "kp": 3
+        "kp": 2
       }
     },
     "482": {
@@ -9280,15 +9312,15 @@
       "team": "NFO",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 0,
         "shots_by_lane": {
-          "左路": 0,
-          "中路": 2,
+          "左路": 1,
+          "中路": 0,
           "右路": 0
         },
         "kp": 1,
@@ -9302,7 +9334,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 1
+        "kp": 3
       }
     },
     "488": {
@@ -9323,10 +9355,10 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 1
         }
       },
@@ -9334,7 +9366,7 @@
         "shots": 0,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 2
       }
     },
     "489": {
@@ -9363,9 +9395,9 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -9411,17 +9443,17 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 5,
+        "goals": 0,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 3,
-          "右路": 0
+          "中路": 4,
+          "右路": 1
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 1,
           "右路": 1
         }
@@ -9473,25 +9505,25 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "定位球空霸(4射)",
+      "tactical_tag": "定位球空霸(5射)",
       "open_play": {
-        "shots": 7,
+        "shots": 8,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 1,
-          "右路": 6
+          "右路": 7
         },
-        "kp": 6,
+        "kp": 8,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
-          "右路": 6
+          "中路": 1,
+          "右路": 7
         }
       },
       "set_piece": {
-        "shots": 4,
+        "shots": 5,
         "goals": 0,
         "on_target": 1,
         "kp": 1
@@ -9537,7 +9569,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "进攻翼卫(5攻)",
+      "tactical_tag": null,
       "open_play": {
         "shots": 0,
         "goals": 0,
@@ -9547,9 +9579,9 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 5,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 4,
+          "左路": 3,
           "中路": 1,
           "右路": 0
         }
@@ -9571,17 +9603,17 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 0,
           "右路": 0
         }
@@ -9600,16 +9632,16 @@
       "team": "BHA",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "中路",
       "tactical_tag": "定位球空霸(4射)",
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         },
         "kp": 2,
         "kp_by_lane": {
@@ -9665,15 +9697,15 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "右路走廊核(13攻)",
+      "tactical_tag": "右路走廊核(12攻)",
       "open_play": {
-        "shots": 10,
+        "shots": 9,
         "goals": 1,
         "on_target": 4,
         "shots_by_lane": {
           "左路": 1,
           "中路": 1,
-          "右路": 8
+          "右路": 7
         },
         "kp": 5,
         "kp_by_lane": {
@@ -9699,18 +9731,18 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 5,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 4,
+          "左路": 5,
           "中路": 0,
           "右路": 0
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 0
         }
       },
@@ -9729,13 +9761,13 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(12攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 8,
-        "goals": 3,
-        "on_target": 6,
+        "shots": 7,
+        "goals": 2,
+        "on_target": 5,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 3,
           "右路": 3
         },
@@ -9747,9 +9779,9 @@
         }
       },
       "set_piece": {
-        "shots": 5,
-        "goals": 1,
-        "on_target": 1,
+        "shots": 3,
+        "goals": 0,
+        "on_target": 0,
         "kp": 2
       }
     },
@@ -9771,38 +9803,6 @@
           "中路": 1,
           "右路": 1
         },
-        "kp": 1,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 1,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 2,
-        "goals": 0,
-        "on_target": 1,
-        "kp": 1
-      }
-    },
-    "519": {
-      "id": 519,
-      "name": "Gallagher",
-      "ws_name": "Conor Gallagher",
-      "team": "TOT",
-      "pos": "MID",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
         "kp": 0,
         "kp_by_lane": {
           "左路": 0,
@@ -9811,7 +9811,7 @@
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 1
@@ -9824,15 +9824,15 @@
       "team": "TOT",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 2,
         "goals": 1,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 0,
+          "中路": 1,
           "右路": 1
         },
         "kp": 0,
@@ -9891,19 +9891,19 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 4,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 1,
           "中路": 0,
-          "右路": 1
+          "右路": 3
         },
-        "kp": 1,
+        "kp": 0,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 0
         }
       },
       "set_piece": {
@@ -9952,16 +9952,16 @@
       "team": "TOT",
       "pos": "FWD",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "右路",
       "tactical_tag": "高频开火(12攻)",
       "open_play": {
         "shots": 8,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 3,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 4,
-          "右路": 2
+          "中路": 3,
+          "右路": 3
         },
         "kp": 4,
         "kp_by_lane": {
@@ -9985,7 +9985,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "进攻翼卫(11攻)",
+      "tactical_tag": "右路带刀(7攻)",
       "open_play": {
         "shots": 6,
         "goals": 0,
@@ -9995,11 +9995,11 @@
           "中路": 3,
           "右路": 3
         },
-        "kp": 5,
+        "kp": 4,
         "kp_by_lane": {
-          "左路": 1,
-          "中路": 1,
-          "右路": 3
+          "左路": 0,
+          "中路": 0,
+          "右路": 4
         }
       },
       "set_piece": {
@@ -10038,7 +10038,7 @@
         "shots": 3,
         "goals": 1,
         "on_target": 1,
-        "kp": 4
+        "kp": 5
       }
     },
     "536": {
@@ -10081,7 +10081,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球空霸(4射)",
       "open_play": {
         "shots": 1,
         "goals": 1,
@@ -10091,18 +10091,18 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 2,
+          "中路": 1,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 4,
         "goals": 0,
         "on_target": 0,
-        "kp": 0
+        "kp": 1
       }
     },
     "541": {
@@ -10111,38 +10111,6 @@
       "ws_name": "Thomas Meunier",
       "team": "SUN",
       "pos": "DEF",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
-    "542": {
-      "id": 542,
-      "name": "E.Le Fée",
-      "ws_name": "Enzo Le Fée",
-      "team": "SUN",
-      "pos": "MID",
       "window_matches": 6,
       "primary_lane": "中路",
       "tactical_tag": null,
@@ -10208,16 +10176,16 @@
       "team": "SUN",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
         "shots": 4,
         "goals": 1,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 1,
           "中路": 1,
-          "右路": 1
+          "右路": 2
         },
         "kp": 2,
         "kp_by_lane": {
@@ -10227,7 +10195,7 @@
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -10259,7 +10227,7 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -10275,11 +10243,11 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 3,
+          "左路": 2,
           "中路": 0,
           "右路": 0
         },
@@ -10307,13 +10275,13 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 0,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 0
+          "右路": 2
         },
         "kp": 1,
         "kp_by_lane": {
@@ -10403,13 +10371,13 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 9,
+        "shots": 8,
         "goals": 2,
         "on_target": 2,
         "shots_by_lane": {
           "左路": 3,
           "中路": 3,
-          "右路": 3
+          "右路": 2
         },
         "kp": 0,
         "kp_by_lane": {
@@ -10435,19 +10403,19 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
-        "goals": 0,
-        "on_target": 2,
+        "shots": 6,
+        "goals": 1,
+        "on_target": 3,
         "shots_by_lane": {
-          "左路": 3,
+          "左路": 5,
           "中路": 1,
           "右路": 0
         },
         "kp": 3,
         "kp_by_lane": {
           "左路": 2,
-          "中路": 0,
-          "右路": 1
+          "中路": 1,
+          "右路": 0
         }
       },
       "set_piece": {
@@ -10475,10 +10443,10 @@
           "中路": 0,
           "右路": 1
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 2,
           "右路": 0
         }
       },
@@ -10539,11 +10507,11 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 1
+          "右路": 2
         }
       },
       "set_piece": {
@@ -10563,12 +10531,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 5,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 3,
+          "中路": 2,
           "右路": 1
         },
         "kp": 1,
@@ -10593,7 +10561,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "定位球空霸(7射)",
+      "tactical_tag": "定位球空霸(6射)",
       "open_play": {
         "shots": 3,
         "goals": 1,
@@ -10603,47 +10571,15 @@
           "中路": 3,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 2,
+          "左路": 3,
           "中路": 2,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 7,
-        "goals": 0,
-        "on_target": 1,
-        "kp": 0
-      }
-    },
-    "567": {
-      "id": 567,
-      "name": "Horníček",
-      "ws_name": "Lukás Hornícek",
-      "team": "NEW",
-      "pos": "GKP",
-      "window_matches": 6,
-      "primary_lane": "中路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 0,
-        "kp_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 1,
+        "shots": 6,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -10763,9 +10699,9 @@
           "中路": 2,
           "右路": 2
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 1,
           "右路": 0
         }
@@ -10784,7 +10720,7 @@
       "team": "HUL",
       "pos": "GKP",
       "window_matches": 6,
-      "primary_lane": "中路",
+      "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
         "shots": 0,
@@ -10795,10 +10731,10 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         }
       },
@@ -10841,38 +10777,6 @@
         "kp": 0
       }
     },
-    "576": {
-      "id": 576,
-      "name": "Stroud",
-      "ws_name": "Elliot Stroud",
-      "team": "HUL",
-      "pos": "MID",
-      "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 1,
-        "goals": 0,
-        "on_target": 1,
-        "shots_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 1,
-        "kp_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 1
-      }
-    },
     "579": {
       "id": 579,
       "name": "Araujo",
@@ -10899,7 +10803,7 @@
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -10915,13 +10819,13 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
-          "右路": 1
+          "右路": 2
         },
         "kp": 5,
         "kp_by_lane": {
@@ -10931,10 +10835,10 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
-        "kp": 2
+        "kp": 3
       }
     },
     "581": {
@@ -11043,23 +10947,23 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 2,
-          "中路": 1,
-          "右路": 1
+          "左路": 1,
+          "中路": 0,
+          "右路": 2
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 2,
           "中路": 1,
-          "右路": 1
+          "右路": 0
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "kp": 3
@@ -11136,16 +11040,16 @@
       "team": "HUL",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "右路",
+      "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 3,
         "goals": 1,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
           "中路": 1,
-          "右路": 2
+          "右路": 1
         },
         "kp": 2,
         "kp_by_lane": {
@@ -11168,28 +11072,28 @@
       "team": "IPS",
       "pos": "MID",
       "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": "高频开火(17攻)",
+      "primary_lane": "中路",
+      "tactical_tag": "高频开火(14攻)",
       "open_play": {
-        "shots": 12,
+        "shots": 10,
         "goals": 0,
-        "on_target": 3,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 6,
-          "中路": 4,
-          "右路": 2
-        },
-        "kp": 5,
-        "kp_by_lane": {
           "左路": 2,
+          "中路": 5,
+          "右路": 3
+        },
+        "kp": 4,
+        "kp_by_lane": {
+          "左路": 1,
           "中路": 2,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "kp": 2
       }
     },
@@ -11267,12 +11171,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "shots_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 0,
           "右路": 0
         },
         "kp": 0,
@@ -11283,7 +11187,7 @@
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -11296,38 +11200,6 @@
       "team": "LEE",
       "pos": "DEF",
       "window_matches": 6,
-      "primary_lane": "左路",
-      "tactical_tag": null,
-      "open_play": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
-        "shots_by_lane": {
-          "左路": 0,
-          "中路": 0,
-          "右路": 0
-        },
-        "kp": 1,
-        "kp_by_lane": {
-          "左路": 1,
-          "中路": 0,
-          "右路": 0
-        }
-      },
-      "set_piece": {
-        "shots": 2,
-        "goals": 0,
-        "on_target": 0,
-        "kp": 0
-      }
-    },
-    "599": {
-      "id": 599,
-      "name": "Cherif",
-      "ws_name": "Sidiki Cherif",
-      "team": "COV",
-      "pos": "FWD",
-      "window_matches": 6,
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
@@ -11339,17 +11211,17 @@
           "中路": 1,
           "右路": 0
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 0,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 0,
-        "goals": 0,
-        "on_target": 0,
+        "shots": 2,
+        "goals": 1,
+        "on_target": 1,
         "kp": 0
       }
     },
@@ -11363,12 +11235,12 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 5,
+        "shots": 6,
         "goals": 0,
         "on_target": 1,
         "shots_by_lane": {
           "左路": 3,
-          "中路": 2,
+          "中路": 3,
           "右路": 0
         },
         "kp": 1,
@@ -11395,18 +11267,18 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 8,
+        "shots": 7,
         "goals": 0,
-        "on_target": 4,
+        "on_target": 3,
         "shots_by_lane": {
           "左路": 2,
-          "中路": 1,
+          "中路": 0,
           "右路": 5
         },
-        "kp": 3,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 1,
+          "中路": 2,
           "右路": 2
         }
       },
@@ -11435,15 +11307,15 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 1,
+        "kp": 2,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 0,
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -11459,23 +11331,23 @@
       "primary_lane": "右路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 1,
           "右路": 1
         },
-        "kp": 2,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 1,
+          "左路": 0,
           "中路": 0,
           "右路": 1
         }
       },
       "set_piece": {
-        "shots": 5,
+        "shots": 4,
         "goals": 0,
         "on_target": 1,
         "kp": 0
@@ -11491,12 +11363,12 @@
       "primary_lane": "中路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 2,
+        "shots": 3,
         "goals": 0,
-        "on_target": 0,
+        "on_target": 1,
         "shots_by_lane": {
           "左路": 1,
-          "中路": 0,
+          "中路": 1,
           "右路": 1
         },
         "kp": 1,
@@ -11539,7 +11411,7 @@
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
         "on_target": 1,
         "kp": 0
@@ -11595,9 +11467,9 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 0,
+        "kp": 1,
         "kp_by_lane": {
-          "左路": 0,
+          "左路": 1,
           "中路": 0,
           "右路": 0
         }
@@ -11649,21 +11521,21 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "左路走廊核(10攻)",
       "open_play": {
-        "shots": 6,
+        "shots": 8,
         "goals": 1,
-        "on_target": 1,
+        "on_target": 2,
         "shots_by_lane": {
-          "左路": 5,
+          "左路": 7,
           "中路": 0,
           "右路": 1
         },
-        "kp": 4,
+        "kp": 5,
         "kp_by_lane": {
-          "左路": 2,
-          "中路": 0,
-          "右路": 2
+          "左路": 3,
+          "中路": 1,
+          "右路": 1
         }
       },
       "set_piece": {
@@ -11681,7 +11553,7 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": null,
+      "tactical_tag": "定位球空霸(7射)",
       "open_play": {
         "shots": 1,
         "goals": 0,
@@ -11691,17 +11563,17 @@
           "中路": 0,
           "右路": 1
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
           "左路": 0,
           "中路": 0,
-          "右路": 3
+          "右路": 2
         }
       },
       "set_piece": {
-        "shots": 3,
+        "shots": 7,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 2,
         "kp": 1
       }
     },
@@ -11713,19 +11585,19 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "左路走廊核(9攻)",
       "open_play": {
-        "shots": 5,
+        "shots": 9,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 5,
         "shots_by_lane": {
-          "左路": 5,
+          "左路": 7,
           "中路": 0,
-          "右路": 0
+          "右路": 2
         },
-        "kp": 3,
+        "kp": 2,
         "kp_by_lane": {
-          "左路": 3,
+          "左路": 2,
           "中路": 0,
           "右路": 0
         }
@@ -11777,21 +11649,21 @@
       "pos": "FWD",
       "window_matches": 6,
       "primary_lane": "中路",
-      "tactical_tag": "高频开火(12攻)",
+      "tactical_tag": "高频开火(14攻)",
       "open_play": {
-        "shots": 10,
+        "shots": 11,
         "goals": 3,
-        "on_target": 4,
+        "on_target": 5,
         "shots_by_lane": {
-          "左路": 2,
+          "左路": 3,
           "中路": 4,
           "右路": 4
         },
-        "kp": 2,
+        "kp": 3,
         "kp_by_lane": {
           "左路": 0,
           "中路": 2,
-          "右路": 0
+          "右路": 1
         }
       },
       "set_piece": {
@@ -11827,7 +11699,7 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -11883,10 +11755,10 @@
           "中路": 2,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 5,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 3,
+          "中路": 5,
           "右路": 0
         }
       },
@@ -11907,11 +11779,11 @@
       "primary_lane": "左路",
       "tactical_tag": null,
       "open_play": {
-        "shots": 4,
+        "shots": 3,
         "goals": 0,
         "on_target": 2,
         "shots_by_lane": {
-          "左路": 4,
+          "左路": 3,
           "中路": 0,
           "右路": 0
         },
@@ -11969,19 +11841,19 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": "左路走廊核(9攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 8,
-        "goals": 1,
-        "on_target": 5,
+        "shots": 6,
+        "goals": 0,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 5,
+          "左路": 3,
           "中路": 3,
           "右路": 0
         },
-        "kp": 4,
+        "kp": 3,
         "kp_by_lane": {
-          "左路": 4,
+          "左路": 3,
           "中路": 0,
           "右路": 0
         }
@@ -12043,11 +11915,11 @@
           "中路": 0,
           "右路": 0
         },
-        "kp": 3,
+        "kp": 1,
         "kp_by_lane": {
           "左路": 0,
-          "中路": 2,
-          "右路": 1
+          "中路": 1,
+          "右路": 0
         }
       },
       "set_piece": {
@@ -12065,15 +11937,15 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "右路",
-      "tactical_tag": "高频开火(12攻)",
+      "tactical_tag": null,
       "open_play": {
-        "shots": 5,
+        "shots": 4,
         "goals": 2,
-        "on_target": 3,
+        "on_target": 2,
         "shots_by_lane": {
           "左路": 1,
           "中路": 1,
-          "右路": 3
+          "右路": 2
         },
         "kp": 7,
         "kp_by_lane": {
@@ -12147,7 +12019,7 @@
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
         "on_target": 0,
         "kp": 0
@@ -12161,27 +12033,27 @@
       "pos": "MID",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "高频开火(13攻)",
       "open_play": {
-        "shots": 7,
+        "shots": 9,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 4,
         "shots_by_lane": {
-          "左路": 4,
+          "左路": 7,
           "中路": 0,
-          "右路": 3
+          "右路": 2
         },
-        "kp": 2,
+        "kp": 4,
         "kp_by_lane": {
           "左路": 1,
-          "中路": 1,
+          "中路": 3,
           "右路": 0
         }
       },
       "set_piece": {
-        "shots": 1,
+        "shots": 0,
         "goals": 0,
-        "on_target": 1,
+        "on_target": 0,
         "kp": 0
       }
     },
@@ -12193,27 +12065,27 @@
       "pos": "DEF",
       "window_matches": 6,
       "primary_lane": "左路",
-      "tactical_tag": null,
+      "tactical_tag": "进攻翼卫(8攻)",
       "open_play": {
-        "shots": 1,
+        "shots": 2,
         "goals": 0,
         "on_target": 0,
         "shots_by_lane": {
-          "左路": 1,
+          "左路": 2,
           "中路": 0,
           "右路": 0
         },
-        "kp": 5,
+        "kp": 6,
         "kp_by_lane": {
-          "左路": 3,
+          "左路": 4,
           "中路": 0,
           "右路": 2
         }
       },
       "set_piece": {
-        "shots": 2,
+        "shots": 1,
         "goals": 0,
-        "on_target": 2,
+        "on_target": 1,
         "kp": 1
       }
     },
@@ -12276,6 +12148,38 @@
       },
       "set_piece": {
         "shots": 0,
+        "goals": 0,
+        "on_target": 0,
+        "kp": 0
+      }
+    },
+    "693": {
+      "id": 693,
+      "name": "Ezenwata",
+      "ws_name": "Chizaram Ezenwata",
+      "team": "CHE",
+      "pos": "FWD",
+      "window_matches": 6,
+      "primary_lane": "中路",
+      "tactical_tag": null,
+      "open_play": {
+        "shots": 3,
+        "goals": 0,
+        "on_target": 1,
+        "shots_by_lane": {
+          "左路": 0,
+          "中路": 3,
+          "右路": 0
+        },
+        "kp": 1,
+        "kp_by_lane": {
+          "左路": 0,
+          "中路": 1,
+          "右路": 0
+        }
+      },
+      "set_piece": {
+        "shots": 1,
         "goals": 0,
         "on_target": 0,
         "kp": 0

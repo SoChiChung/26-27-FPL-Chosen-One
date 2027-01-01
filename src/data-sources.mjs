@@ -143,6 +143,7 @@ export async function loadFplData({ refresh = false } = {}) {
         team_att_a: Number((toFloat(tObj.strength_attack_away, meanAtt) / Math.max(1, meanAtt)).toFixed(4)),
         price: Number((toFloat(p.now_cost, 50) / 10).toFixed(1)),
         selected_by_percent: toFloat(p.selected_by_percent, 0),
+        ep_next: p.ep_next != null ? toFloat(p.ep_next, 0) : null,
         form: toFloat(p.form, 0),
         points_per_game: toFloat(p.points_per_game, 0),
         total_points: toFloat(p.total_points, 0),

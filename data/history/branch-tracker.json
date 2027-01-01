@@ -21,12 +21,12 @@
             "144": 647,
             "145": 95,
             "146": 572,
-            "147": 459,
+            "147": 445,
             "148": 368,
-            "149": 411,
+            "149": 481,
             "150": 533
           },
-          "expectedEv": 39.55
+          "expectedEv": 39.65
         },
         "v4_1_strong_weak": {
           "primaryStratId": "balanced_v1",
@@ -37,76 +37,76 @@
             "144": 647,
             "145": 95,
             "146": 572,
-            "147": 567,
+            "147": 445,
             "148": 368,
             "149": 481,
             "150": 533
           },
-          "expectedEv": 39.26
+          "expectedEv": 39.7
         },
         "v4_2a_visual_only": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "141": 31,
-            "142": 127,
-            "143": 53,
-            "144": 647,
-            "145": 95,
-            "146": 277,
-            "147": 567,
-            "148": 368,
-            "149": 391,
-            "150": 533
-          },
-          "expectedEv": 39.18
-        },
-        "v4_2_cunning_visual": {
-          "primaryStratId": "balanced_v1",
-          "picks": {
-            "141": 31,
+            "141": 557,
             "142": 127,
             "143": 53,
             "144": 647,
             "145": 95,
             "146": 503,
-            "147": 567,
+            "147": 445,
             "148": 368,
-            "149": 391,
+            "149": 481,
             "150": 533
           },
-          "expectedEv": 39.17
+          "expectedEv": 39.85
+        },
+        "v4_2_cunning_visual": {
+          "primaryStratId": "balanced_v1",
+          "picks": {
+            "141": 557,
+            "142": 127,
+            "143": 53,
+            "144": 647,
+            "145": 95,
+            "146": 503,
+            "147": 445,
+            "148": 368,
+            "149": 481,
+            "150": 533
+          },
+          "expectedEv": 39.85
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 70,
-          "avgNll": 3.593,
+          "avgNll": 3.584,
           "avgBrier": 0.975,
           "top1HitRatePct": 4.3,
           "top3HitRatePct": 12.9,
-          "top5HitRatePct": 18.6,
+          "top5HitRatePct": 24.3,
           "collisionRecallPct": 10,
           "actualCollisionsCount": 10,
           "predictedHotspotHits": 1,
           "primaryStratId": "balanced_v1",
-          "simPoints": 39.3,
-          "simRank": 3,
+          "simPoints": 45.3,
+          "simRank": 1,
           "roomSize": 8,
           "uniqueHits": 7,
-          "regretVsTop": 5.8
+          "regretVsTop": 0
         },
         "v4_1_strong_weak": {
           "evaluated": 70,
-          "avgNll": 3.585,
+          "avgNll": 3.577,
           "avgBrier": 0.975,
-          "top1HitRatePct": 5.7,
+          "top1HitRatePct": 4.3,
           "top3HitRatePct": 14.3,
-          "top5HitRatePct": 22.9,
-          "collisionRecallPct": 10,
+          "top5HitRatePct": 18.6,
+          "collisionRecallPct": 0,
           "actualCollisionsCount": 10,
-          "predictedHotspotHits": 1,
+          "predictedHotspotHits": 0,
           "primaryStratId": "balanced_v1",
-          "simPoints": 43.3,
+          "simPoints": 45.3,
           "simRank": 1,
           "roomSize": 8,
           "uniqueHits": 7,
@@ -114,37 +114,37 @@
         },
         "v4_2a_visual_only": {
           "evaluated": 70,
-          "avgNll": 3.581,
-          "avgBrier": 0.974,
-          "top1HitRatePct": 5.7,
+          "avgNll": 3.567,
+          "avgBrier": 0.975,
+          "top1HitRatePct": 4.3,
           "top3HitRatePct": 12.9,
-          "top5HitRatePct": 18.6,
+          "top5HitRatePct": 22.9,
           "collisionRecallPct": 10,
           "actualCollisionsCount": 10,
           "predictedHotspotHits": 1,
           "primaryStratId": "balanced_v1",
-          "simPoints": 48.3,
+          "simPoints": 50.3,
           "simRank": 1,
           "roomSize": 8,
-          "uniqueHits": 8,
+          "uniqueHits": 7,
           "regretVsTop": 0
         },
         "v4_2_cunning_visual": {
           "evaluated": 70,
-          "avgNll": 3.589,
+          "avgNll": 3.573,
           "avgBrier": 0.975,
-          "top1HitRatePct": 5.7,
+          "top1HitRatePct": 2.9,
           "top3HitRatePct": 12.9,
-          "top5HitRatePct": 20,
+          "top5HitRatePct": 24.3,
           "collisionRecallPct": 10,
           "actualCollisionsCount": 10,
           "predictedHotspotHits": 1,
           "primaryStratId": "balanced_v1",
-          "simPoints": 42.3,
-          "simRank": 2,
+          "simPoints": 50.3,
+          "simRank": 1,
           "roomSize": 8,
-          "uniqueHits": 8,
-          "regretVsTop": 1.8
+          "uniqueHits": 7,
+          "regretVsTop": 0
         }
       }
     },
@@ -165,134 +165,134 @@
           "picks": {
             "141": 31,
             "142": 639,
-            "143": 91,
-            "144": 153,
-            "145": 650,
+            "143": 656,
+            "144": 647,
+            "145": 580,
             "146": 642,
             "147": 459,
-            "148": 331,
-            "149": 391,
-            "150": 536
+            "148": 332,
+            "149": 159,
+            "150": 474
           },
-          "expectedEv": 32.89
+          "expectedEv": 34.31
         },
         "v4_1_strong_weak": {
           "primaryStratId": "pool_scavenger",
           "picks": {
             "141": 31,
             "142": 639,
-            "143": 91,
-            "144": 153,
-            "145": 650,
+            "143": 656,
+            "144": 647,
+            "145": 580,
             "146": 642,
             "147": 300,
-            "148": 331,
-            "149": 391,
-            "150": 536
+            "148": 332,
+            "149": 159,
+            "150": 474
           },
-          "expectedEv": 32.64
+          "expectedEv": 33.67
         },
         "v4_2a_visual_only": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "141": 31,
+            "141": 557,
             "142": 639,
-            "143": 91,
+            "143": 656,
             "144": 153,
             "145": 650,
-            "146": 642,
+            "146": 499,
             "147": 300,
             "148": 368,
             "149": 391,
             "150": 167
           },
-          "expectedEv": 34.11
+          "expectedEv": 34.93
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "141": 31,
+            "141": 557,
             "142": 639,
-            "143": 91,
+            "143": 656,
             "144": 153,
             "145": 650,
-            "146": 642,
+            "146": 499,
             "147": 300,
             "148": 368,
             "149": 391,
             "150": 167
           },
-          "expectedEv": 34.52
+          "expectedEv": 35.35
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 132,
-          "avgNll": 3.765,
-          "avgBrier": 0.98,
+          "avgNll": 3.789,
+          "avgBrier": 0.981,
           "top1HitRatePct": 7.6,
-          "top3HitRatePct": 14.4,
-          "top5HitRatePct": 19.7,
+          "top3HitRatePct": 15.9,
+          "top5HitRatePct": 20.5,
           "collisionRecallPct": 12.5,
           "actualCollisionsCount": 24,
           "predictedHotspotHits": 3,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 30.3,
-          "simRank": 5,
+          "simPoints": 13.2,
+          "simRank": 11,
           "roomSize": 15,
-          "uniqueHits": 9,
-          "regretVsTop": 17.8
+          "uniqueHits": 6,
+          "regretVsTop": 35.1
         },
         "v4_1_strong_weak": {
           "evaluated": 132,
-          "avgNll": 3.732,
-          "avgBrier": 0.977,
+          "avgNll": 3.758,
+          "avgBrier": 0.978,
           "top1HitRatePct": 7.6,
           "top3HitRatePct": 13.6,
-          "top5HitRatePct": 18.2,
+          "top5HitRatePct": 18.9,
           "collisionRecallPct": 12.5,
           "actualCollisionsCount": 24,
           "predictedHotspotHits": 3,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 28.3,
-          "simRank": 5,
+          "simPoints": 11.2,
+          "simRank": 11,
           "roomSize": 15,
-          "uniqueHits": 9,
-          "regretVsTop": 19.8
+          "uniqueHits": 6,
+          "regretVsTop": 37.1
         },
         "v4_2a_visual_only": {
           "evaluated": 132,
-          "avgNll": 3.75,
-          "avgBrier": 0.978,
+          "avgNll": 3.78,
+          "avgBrier": 0.98,
           "top1HitRatePct": 8.3,
-          "top3HitRatePct": 13.6,
+          "top3HitRatePct": 12.9,
           "top5HitRatePct": 18.9,
           "collisionRecallPct": 16.7,
           "actualCollisionsCount": 24,
           "predictedHotspotHits": 4,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 21,
-          "simRank": 11,
+          "simPoints": 26.2,
+          "simRank": 8,
           "roomSize": 15,
-          "uniqueHits": 8,
-          "regretVsTop": 27.1
+          "uniqueHits": 9,
+          "regretVsTop": 21.9
         },
         "v4_2_cunning_visual": {
           "evaluated": 132,
-          "avgNll": 3.766,
-          "avgBrier": 0.979,
-          "top1HitRatePct": 8.3,
+          "avgNll": 3.797,
+          "avgBrier": 0.98,
+          "top1HitRatePct": 7.6,
           "top3HitRatePct": 12.9,
-          "top5HitRatePct": 19.7,
+          "top5HitRatePct": 20.5,
           "collisionRecallPct": 16.7,
           "actualCollisionsCount": 24,
           "predictedHotspotHits": 4,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 21,
-          "simRank": 11,
+          "simPoints": 26.2,
+          "simRank": 8,
           "roomSize": 15,
-          "uniqueHits": 8,
-          "regretVsTop": 27.1
+          "uniqueHits": 9,
+          "regretVsTop": 21.9
         }
       }
     },
@@ -313,134 +313,134 @@
           "picks": {
             "151": 31,
             "152": 64,
-            "153": 105,
+            "153": 106,
             "154": 639,
-            "155": 151,
+            "155": 154,
             "156": 331,
             "157": 368,
             "158": 572,
-            "159": 246,
-            "160": 536
+            "159": 167,
+            "160": 153
           },
-          "expectedEv": 65.52
+          "expectedEv": 69.74
         },
         "v4_1_strong_weak": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "151": 31,
+            "151": 426,
             "152": 64,
-            "153": 105,
-            "154": 639,
-            "155": 151,
+            "153": 106,
+            "154": 328,
+            "155": 154,
             "156": 331,
             "157": 368,
-            "158": 572,
-            "159": 472,
-            "160": 536
+            "158": 388,
+            "159": 474,
+            "160": 153
           },
-          "expectedEv": 65.36
+          "expectedEv": 69.77
         },
         "v4_2a_visual_only": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "151": 31,
+            "151": 426,
             "152": 64,
             "153": 87,
             "154": 639,
-            "155": 151,
+            "155": 154,
             "156": 336,
             "157": 368,
-            "158": 391,
-            "159": 486,
-            "160": 545
+            "158": 384,
+            "159": 474,
+            "160": 153
           },
-          "expectedEv": 69.17
+          "expectedEv": 72.42
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "151": 31,
+            "151": 426,
             "152": 64,
             "153": 87,
             "154": 639,
-            "155": 151,
+            "155": 154,
             "156": 336,
             "157": 368,
             "158": 391,
-            "159": 486,
-            "160": 545
+            "159": 474,
+            "160": 153
           },
-          "expectedEv": 70.43
+          "expectedEv": 73.91
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 90,
-          "avgNll": 3.337,
+          "avgNll": 3.346,
           "avgBrier": 0.967,
-          "top1HitRatePct": 7.8,
-          "top3HitRatePct": 21.1,
+          "top1HitRatePct": 6.7,
+          "top3HitRatePct": 22.2,
           "top5HitRatePct": 33.3,
           "collisionRecallPct": 15.4,
           "actualCollisionsCount": 13,
           "predictedHotspotHits": 2,
           "primaryStratId": "balanced_v1",
-          "simPoints": 60,
+          "simPoints": 59,
           "simRank": 7,
           "roomSize": 10,
-          "uniqueHits": 7,
-          "regretVsTop": 19
+          "uniqueHits": 6,
+          "regretVsTop": 19.5
         },
         "v4_1_strong_weak": {
           "evaluated": 90,
-          "avgNll": 3.353,
+          "avgNll": 3.358,
           "avgBrier": 0.965,
+          "top1HitRatePct": 6.7,
+          "top3HitRatePct": 24.4,
+          "top5HitRatePct": 33.3,
+          "collisionRecallPct": 30.8,
+          "actualCollisionsCount": 13,
+          "predictedHotspotHits": 4,
+          "primaryStratId": "balanced_v1",
+          "simPoints": 50.5,
+          "simRank": 7,
+          "roomSize": 10,
+          "uniqueHits": 5,
+          "regretVsTop": 28
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 90,
+          "avgNll": 3.32,
+          "avgBrier": 0.963,
           "top1HitRatePct": 7.8,
-          "top3HitRatePct": 23.3,
-          "top5HitRatePct": 30,
+          "top3HitRatePct": 22.2,
+          "top5HitRatePct": 36.7,
           "collisionRecallPct": 23.1,
           "actualCollisionsCount": 13,
           "predictedHotspotHits": 3,
           "primaryStratId": "balanced_v1",
-          "simPoints": 59,
-          "simRank": 8,
+          "simPoints": 42.5,
+          "simRank": 9,
           "roomSize": 10,
-          "uniqueHits": 7,
-          "regretVsTop": 20
-        },
-        "v4_2a_visual_only": {
-          "evaluated": 90,
-          "avgNll": 3.308,
-          "avgBrier": 0.962,
-          "top1HitRatePct": 8.9,
-          "top3HitRatePct": 25.6,
-          "top5HitRatePct": 37.8,
-          "collisionRecallPct": 15.4,
-          "actualCollisionsCount": 13,
-          "predictedHotspotHits": 2,
-          "primaryStratId": "balanced_v1",
-          "simPoints": 60.5,
-          "simRank": 6,
-          "roomSize": 10,
-          "uniqueHits": 8,
-          "regretVsTop": 16.5
+          "uniqueHits": 5,
+          "regretVsTop": 36
         },
         "v4_2_cunning_visual": {
           "evaluated": 90,
-          "avgNll": 3.3,
-          "avgBrier": 0.961,
-          "top1HitRatePct": 8.9,
-          "top3HitRatePct": 25.6,
-          "top5HitRatePct": 36.7,
-          "collisionRecallPct": 15.4,
+          "avgNll": 3.312,
+          "avgBrier": 0.962,
+          "top1HitRatePct": 7.8,
+          "top3HitRatePct": 22.2,
+          "top5HitRatePct": 35.6,
+          "collisionRecallPct": 23.1,
           "actualCollisionsCount": 13,
-          "predictedHotspotHits": 2,
+          "predictedHotspotHits": 3,
           "primaryStratId": "balanced_v1",
-          "simPoints": 60.5,
-          "simRank": 6,
+          "simPoints": 44.5,
+          "simRank": 8,
           "roomSize": 10,
-          "uniqueHits": 8,
-          "regretVsTop": 16.5
+          "uniqueHits": 5,
+          "regretVsTop": 34
         }
       }
     },
@@ -460,134 +460,134 @@
           "primaryStratId": "pool_scavenger",
           "picks": {
             "151": 31,
-            "152": 91,
-            "153": 105,
+            "152": 64,
+            "153": 634,
             "154": 639,
             "155": 151,
             "156": 331,
             "157": 112,
             "158": 572,
-            "159": 246,
+            "159": 474,
             "160": 153
           },
-          "expectedEv": 92.64
+          "expectedEv": 95.46
         },
         "v4_1_strong_weak": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "151": 31,
+            "151": 426,
             "152": 64,
-            "153": 105,
+            "153": 634,
             "154": 639,
             "155": 151,
             "156": 331,
-            "157": 496,
+            "157": 112,
             "158": 572,
-            "159": 246,
+            "159": 474,
             "160": 153
           },
-          "expectedEv": 91.89
+          "expectedEv": 95.37
         },
         "v4_2a_visual_only": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "151": 31,
-            "152": 184,
+            "151": 426,
+            "152": 64,
             "153": 87,
             "154": 639,
             "155": 151,
             "156": 336,
             "157": 496,
             "158": 387,
-            "159": 471,
+            "159": 474,
             "160": 153
           },
-          "expectedEv": 98.88
+          "expectedEv": 97.67
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "151": 31,
-            "152": 184,
+            "151": 426,
+            "152": 64,
             "153": 87,
             "154": 639,
             "155": 151,
             "156": 336,
             "157": 496,
             "158": 387,
-            "159": 471,
+            "159": 474,
             "160": 153
           },
-          "expectedEv": 99.69
+          "expectedEv": 98.31
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 170,
-          "avgNll": 3.287,
-          "avgBrier": 0.953,
-          "top1HitRatePct": 7.1,
-          "top3HitRatePct": 30,
+          "avgNll": 3.293,
+          "avgBrier": 0.955,
+          "top1HitRatePct": 5.9,
+          "top3HitRatePct": 27.6,
           "top5HitRatePct": 40,
-          "collisionRecallPct": 33.3,
+          "collisionRecallPct": 30.6,
           "actualCollisionsCount": 36,
-          "predictedHotspotHits": 12,
+          "predictedHotspotHits": 11,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 72.5,
-          "simRank": 8,
+          "simPoints": 91.5,
+          "simRank": 1,
           "roomSize": 18,
-          "uniqueHits": 6,
-          "regretVsTop": 14.5
+          "uniqueHits": 7,
+          "regretVsTop": 0
         },
         "v4_1_strong_weak": {
           "evaluated": 170,
-          "avgNll": 3.293,
-          "avgBrier": 0.952,
-          "top1HitRatePct": 10,
-          "top3HitRatePct": 31.8,
-          "top5HitRatePct": 39.4,
-          "collisionRecallPct": 27.8,
+          "avgNll": 3.299,
+          "avgBrier": 0.953,
+          "top1HitRatePct": 8.8,
+          "top3HitRatePct": 27.6,
+          "top5HitRatePct": 38.8,
+          "collisionRecallPct": 25,
           "actualCollisionsCount": 36,
-          "predictedHotspotHits": 10,
+          "predictedHotspotHits": 9,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 73.5,
-          "simRank": 7,
+          "simPoints": 85.5,
+          "simRank": 4,
           "roomSize": 18,
           "uniqueHits": 6,
-          "regretVsTop": 13.5
+          "regretVsTop": 3
         },
         "v4_2a_visual_only": {
           "evaluated": 170,
-          "avgNll": 3.242,
-          "avgBrier": 0.947,
-          "top1HitRatePct": 11.2,
-          "top3HitRatePct": 32.4,
-          "top5HitRatePct": 45.3,
-          "collisionRecallPct": 36.1,
+          "avgNll": 3.243,
+          "avgBrier": 0.949,
+          "top1HitRatePct": 9.4,
+          "top3HitRatePct": 30,
+          "top5HitRatePct": 44.7,
+          "collisionRecallPct": 30.6,
           "actualCollisionsCount": 36,
-          "predictedHotspotHits": 13,
+          "predictedHotspotHits": 11,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 106,
+          "simPoints": 91,
           "simRank": 1,
           "roomSize": 18,
-          "uniqueHits": 9,
+          "uniqueHits": 7,
           "regretVsTop": 0
         },
         "v4_2_cunning_visual": {
           "evaluated": 170,
           "avgNll": 3.242,
-          "avgBrier": 0.947,
-          "top1HitRatePct": 10.6,
-          "top3HitRatePct": 32.9,
-          "top5HitRatePct": 44.1,
-          "collisionRecallPct": 36.1,
+          "avgBrier": 0.948,
+          "top1HitRatePct": 8.8,
+          "top3HitRatePct": 30.6,
+          "top5HitRatePct": 44.7,
+          "collisionRecallPct": 33.3,
           "actualCollisionsCount": 36,
-          "predictedHotspotHits": 13,
+          "predictedHotspotHits": 12,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 106,
+          "simPoints": 91,
           "simRank": 1,
           "roomSize": 18,
-          "uniqueHits": 9,
+          "uniqueHits": 7,
           "regretVsTop": 0
         }
       }
@@ -607,136 +607,136 @@
         "v3_2_baseline": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "161": 385,
-            "162": 110,
+            "161": 53,
+            "162": 151,
             "163": 31,
             "164": 230,
             "165": 504,
             "166": 572,
-            "167": 87,
+            "167": 106,
             "168": 167,
             "169": 449,
             "170": 112
           },
-          "expectedEv": 45.47
+          "expectedEv": 47.97
         },
         "v4_1_strong_weak": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "161": 53,
-            "162": 110,
+            "161": 334,
+            "162": 151,
             "163": 31,
             "164": 230,
             "165": 504,
-            "166": 572,
-            "167": 87,
-            "168": 480,
-            "169": 449,
-            "170": 112
+            "166": 368,
+            "167": 106,
+            "168": 429,
+            "169": 453,
+            "170": 515
           },
-          "expectedEv": 44.64
+          "expectedEv": 48.97
         },
         "v4_2a_visual_only": {
           "primaryStratId": "balanced_v1",
           "picks": {
             "161": 334,
-            "162": 151,
+            "162": 154,
             "163": 31,
             "164": 230,
             "165": 504,
             "166": 368,
-            "167": 87,
-            "168": 472,
+            "167": 86,
+            "168": 429,
             "169": 449,
             "170": 112
           },
-          "expectedEv": 47.3
+          "expectedEv": 50.87
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "balanced_v1",
           "picks": {
             "161": 334,
-            "162": 151,
+            "162": 154,
             "163": 31,
             "164": 230,
             "165": 504,
             "166": 368,
-            "167": 87,
-            "168": 472,
+            "167": 86,
+            "168": 429,
             "169": 449,
             "170": 112
           },
-          "expectedEv": 47.64
+          "expectedEv": 51.14
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 110,
-          "avgNll": 3.457,
-          "avgBrier": 0.97,
+          "avgNll": 3.453,
+          "avgBrier": 0.971,
           "top1HitRatePct": 4.5,
           "top3HitRatePct": 14.5,
-          "top5HitRatePct": 28.2,
-          "collisionRecallPct": 27.8,
+          "top5HitRatePct": 30,
+          "collisionRecallPct": 16.7,
           "actualCollisionsCount": 18,
-          "predictedHotspotHits": 5,
+          "predictedHotspotHits": 3,
           "primaryStratId": "balanced_v1",
-          "simPoints": 49.3,
-          "simRank": 1,
+          "simPoints": 37.8,
+          "simRank": 7,
           "roomSize": 12,
-          "uniqueHits": 7,
-          "regretVsTop": 0
+          "uniqueHits": 5,
+          "regretVsTop": 11.4
         },
         "v4_1_strong_weak": {
           "evaluated": 110,
-          "avgNll": 3.46,
+          "avgNll": 3.455,
           "avgBrier": 0.969,
           "top1HitRatePct": 4.5,
           "top3HitRatePct": 17.3,
           "top5HitRatePct": 26.4,
-          "collisionRecallPct": 27.8,
+          "collisionRecallPct": 16.7,
           "actualCollisionsCount": 18,
-          "predictedHotspotHits": 5,
+          "predictedHotspotHits": 3,
           "primaryStratId": "balanced_v1",
-          "simPoints": 51.9,
-          "simRank": 1,
+          "simPoints": 37.7,
+          "simRank": 8,
           "roomSize": 12,
-          "uniqueHits": 7,
-          "regretVsTop": 0
+          "uniqueHits": 4,
+          "regretVsTop": 13.3
         },
         "v4_2a_visual_only": {
           "evaluated": 110,
-          "avgNll": 3.421,
-          "avgBrier": 0.966,
-          "top1HitRatePct": 7.3,
-          "top3HitRatePct": 20,
-          "top5HitRatePct": 28.2,
-          "collisionRecallPct": 27.8,
+          "avgNll": 3.414,
+          "avgBrier": 0.967,
+          "top1HitRatePct": 5.5,
+          "top3HitRatePct": 19.1,
+          "top5HitRatePct": 30,
+          "collisionRecallPct": 22.2,
           "actualCollisionsCount": 18,
-          "predictedHotspotHits": 5,
+          "predictedHotspotHits": 4,
           "primaryStratId": "balanced_v1",
-          "simPoints": 57.9,
-          "simRank": 1,
+          "simPoints": 44.5,
+          "simRank": 3,
           "roomSize": 12,
-          "uniqueHits": 7,
-          "regretVsTop": 0
+          "uniqueHits": 4,
+          "regretVsTop": 10.5
         },
         "v4_2_cunning_visual": {
           "evaluated": 110,
-          "avgNll": 3.429,
+          "avgNll": 3.421,
           "avgBrier": 0.967,
-          "top1HitRatePct": 7.3,
-          "top3HitRatePct": 18.2,
+          "top1HitRatePct": 4.5,
+          "top3HitRatePct": 19.1,
           "top5HitRatePct": 28.2,
-          "collisionRecallPct": 27.8,
+          "collisionRecallPct": 22.2,
           "actualCollisionsCount": 18,
-          "predictedHotspotHits": 5,
+          "predictedHotspotHits": 4,
           "primaryStratId": "balanced_v1",
-          "simPoints": 57.9,
-          "simRank": 1,
+          "simPoints": 44.5,
+          "simRank": 3,
           "roomSize": 12,
-          "uniqueHits": 7,
-          "regretVsTop": 0
+          "uniqueHits": 4,
+          "regretVsTop": 10.5
         }
       }
     },
@@ -755,8 +755,8 @@
         "v3_2_baseline": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "161": 331,
-            "162": 110,
+            "161": 34,
+            "162": 151,
             "163": 31,
             "164": 246,
             "165": 504,
@@ -766,13 +766,13 @@
             "169": 449,
             "170": 112
           },
-          "expectedEv": 46.56
+          "expectedEv": 49.08
         },
         "v4_1_strong_weak": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "161": 331,
-            "162": 110,
+            "161": 34,
+            "162": 151,
             "163": 31,
             "164": 536,
             "165": 504,
@@ -780,111 +780,111 @@
             "167": 300,
             "168": 167,
             "169": 449,
-            "170": 112
+            "170": 515
           },
-          "expectedEv": 46.03
+          "expectedEv": 48.79
         },
         "v4_2a_visual_only": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "161": 331,
+            "161": 336,
             "162": 151,
             "163": 31,
-            "164": 553,
+            "164": 542,
             "165": 504,
-            "166": 579,
+            "166": 368,
             "167": 300,
-            "168": 486,
+            "168": 472,
             "169": 449,
             "170": 522
           },
-          "expectedEv": 51.78
+          "expectedEv": 55.17
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "161": 331,
+            "161": 336,
             "162": 151,
             "163": 31,
-            "164": 246,
+            "164": 542,
             "165": 504,
-            "166": 282,
+            "166": 368,
             "167": 300,
-            "168": 486,
+            "168": 472,
             "169": 449,
             "170": 522
           },
-          "expectedEv": 52.04
+          "expectedEv": 56.26
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 174,
-          "avgNll": 3.487,
-          "avgBrier": 0.967,
-          "top1HitRatePct": 5.2,
+          "avgNll": 3.49,
+          "avgBrier": 0.966,
+          "top1HitRatePct": 3.4,
           "top3HitRatePct": 16.7,
-          "top5HitRatePct": 25.3,
+          "top5HitRatePct": 26.4,
+          "collisionRecallPct": 21.9,
+          "actualCollisionsCount": 32,
+          "predictedHotspotHits": 7,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 56.2,
+          "simRank": 3,
+          "roomSize": 19,
+          "uniqueHits": 7,
+          "regretVsTop": 8.2
+        },
+        "v4_1_strong_weak": {
+          "evaluated": 174,
+          "avgNll": 3.433,
+          "avgBrier": 0.962,
+          "top1HitRatePct": 5.2,
+          "top3HitRatePct": 17.8,
+          "top5HitRatePct": 27,
+          "collisionRecallPct": 28.1,
+          "actualCollisionsCount": 32,
+          "predictedHotspotHits": 9,
+          "primaryStratId": "pool_scavenger",
+          "simPoints": 54.2,
+          "simRank": 3,
+          "roomSize": 19,
+          "uniqueHits": 6,
+          "regretVsTop": 10.2
+        },
+        "v4_2a_visual_only": {
+          "evaluated": 174,
+          "avgNll": 3.432,
+          "avgBrier": 0.963,
+          "top1HitRatePct": 5.2,
+          "top3HitRatePct": 17.8,
+          "top5HitRatePct": 27.6,
           "collisionRecallPct": 25,
           "actualCollisionsCount": 32,
           "predictedHotspotHits": 8,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 58.7,
+          "simPoints": 56.3,
           "simRank": 3,
           "roomSize": 19,
-          "uniqueHits": 7,
-          "regretVsTop": 5
-        },
-        "v4_1_strong_weak": {
-          "evaluated": 174,
-          "avgNll": 3.431,
-          "avgBrier": 0.963,
-          "top1HitRatePct": 5.7,
-          "top3HitRatePct": 16.7,
-          "top5HitRatePct": 25.9,
-          "collisionRecallPct": 28.1,
-          "actualCollisionsCount": 32,
-          "predictedHotspotHits": 9,
-          "primaryStratId": "pool_scavenger",
-          "simPoints": 63.7,
-          "simRank": 1,
-          "roomSize": 19,
-          "uniqueHits": 7,
-          "regretVsTop": 0
-        },
-        "v4_2a_visual_only": {
-          "evaluated": 174,
-          "avgNll": 3.425,
-          "avgBrier": 0.964,
-          "top1HitRatePct": 5.2,
-          "top3HitRatePct": 15.5,
-          "top5HitRatePct": 24.7,
-          "collisionRecallPct": 28.1,
-          "actualCollisionsCount": 32,
-          "predictedHotspotHits": 9,
-          "primaryStratId": "pool_scavenger",
-          "simPoints": 55.7,
-          "simRank": 3,
-          "roomSize": 19,
-          "uniqueHits": 8,
+          "uniqueHits": 6,
           "regretVsTop": 4.8
         },
         "v4_2_cunning_visual": {
           "evaluated": 174,
-          "avgNll": 3.423,
+          "avgNll": 3.43,
           "avgBrier": 0.964,
           "top1HitRatePct": 4,
-          "top3HitRatePct": 16.1,
+          "top3HitRatePct": 17.2,
           "top5HitRatePct": 24.7,
-          "collisionRecallPct": 25,
+          "collisionRecallPct": 21.9,
           "actualCollisionsCount": 32,
-          "predictedHotspotHits": 8,
+          "predictedHotspotHits": 7,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 55.2,
+          "simPoints": 56.3,
           "simRank": 3,
           "roomSize": 19,
-          "uniqueHits": 8,
-          "regretVsTop": 5.3
+          "uniqueHits": 6,
+          "regretVsTop": 4.8
         }
       }
     },
@@ -898,7 +898,7 @@
       "mode": "live_locked",
       "lockedAt": "2026-12-29T06:24:30.337Z",
       "settled": true,
-      "roundFinal": false,
+      "roundFinal": true,
       "branches": {
         "v3_2_baseline": {
           "primaryStratId": "balanced_v1",
@@ -914,7 +914,7 @@
             "179": 457,
             "180": 504
           },
-          "expectedEv": 43.1
+          "expectedEv": 47.57
         },
         "v4_1_strong_weak": {
           "primaryStratId": "balanced_v1",
@@ -930,7 +930,7 @@
             "179": 457,
             "180": 504
           },
-          "expectedEv": 42.45
+          "expectedEv": 47.09
         },
         "v4_2a_visual_only": {
           "primaryStratId": "balanced_v1",
@@ -946,7 +946,7 @@
             "179": 459,
             "180": 504
           },
-          "expectedEv": 42.57
+          "expectedEv": 48.06
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "balanced_v1",
@@ -962,77 +962,77 @@
             "179": 459,
             "180": 504
           },
-          "expectedEv": 42.96
+          "expectedEv": 47.91
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 100,
-          "avgNll": 3.337,
+          "avgNll": 3.326,
           "avgBrier": 0.955,
           "top1HitRatePct": 12,
           "top3HitRatePct": 29,
-          "top5HitRatePct": 38,
+          "top5HitRatePct": 41,
           "collisionRecallPct": 21.1,
           "actualCollisionsCount": 19,
           "predictedHotspotHits": 4,
           "primaryStratId": "balanced_v1",
-          "simPoints": 16.3,
-          "simRank": 2,
+          "simPoints": 42.6,
+          "simRank": 7,
           "roomSize": 11,
-          "uniqueHits": 2,
-          "regretVsTop": 2.4
+          "uniqueHits": 5,
+          "regretVsTop": 14.2
         },
         "v4_1_strong_weak": {
           "evaluated": 100,
-          "avgNll": 3.368,
+          "avgNll": 3.355,
           "avgBrier": 0.956,
-          "top1HitRatePct": 14,
+          "top1HitRatePct": 13,
           "top3HitRatePct": 23,
-          "top5HitRatePct": 34,
+          "top5HitRatePct": 36,
           "collisionRecallPct": 21.1,
           "actualCollisionsCount": 19,
           "predictedHotspotHits": 4,
           "primaryStratId": "balanced_v1",
-          "simPoints": 16.3,
-          "simRank": 2,
+          "simPoints": 43.6,
+          "simRank": 7,
           "roomSize": 11,
-          "uniqueHits": 2,
-          "regretVsTop": 2.4
+          "uniqueHits": 5,
+          "regretVsTop": 22.7
         },
         "v4_2a_visual_only": {
           "evaluated": 100,
-          "avgNll": 3.302,
+          "avgNll": 3.303,
           "avgBrier": 0.953,
-          "top1HitRatePct": 7,
-          "top3HitRatePct": 27,
-          "top5HitRatePct": 35,
+          "top1HitRatePct": 9,
+          "top3HitRatePct": 26,
+          "top5HitRatePct": 38,
           "collisionRecallPct": 31.6,
           "actualCollisionsCount": 19,
           "predictedHotspotHits": 6,
           "primaryStratId": "balanced_v1",
-          "simPoints": 16.3,
-          "simRank": 2,
+          "simPoints": 50.2,
+          "simRank": 3,
           "roomSize": 11,
-          "uniqueHits": 2,
-          "regretVsTop": 2.4
+          "uniqueHits": 8,
+          "regretVsTop": 15.8
         },
         "v4_2_cunning_visual": {
           "evaluated": 100,
-          "avgNll": 3.299,
-          "avgBrier": 0.952,
-          "top1HitRatePct": 8,
+          "avgNll": 3.3,
+          "avgBrier": 0.953,
+          "top1HitRatePct": 9,
           "top3HitRatePct": 26,
-          "top5HitRatePct": 34,
+          "top5HitRatePct": 37,
           "collisionRecallPct": 31.6,
           "actualCollisionsCount": 19,
           "predictedHotspotHits": 6,
           "primaryStratId": "balanced_v1",
-          "simPoints": 16.3,
-          "simRank": 2,
+          "simPoints": 50.2,
+          "simRank": 3,
           "roomSize": 11,
-          "uniqueHits": 2,
-          "regretVsTop": 2.4
+          "uniqueHits": 8,
+          "regretVsTop": 15.8
         }
       }
     },
@@ -1046,7 +1046,7 @@
       "mode": "live_locked",
       "lockedAt": "2026-12-29T06:24:30.875Z",
       "settled": true,
-      "roundFinal": false,
+      "roundFinal": true,
       "branches": {
         "v3_2_baseline": {
           "primaryStratId": "pool_scavenger",
@@ -1062,7 +1062,7 @@
             "179": 457,
             "180": 504
           },
-          "expectedEv": 43.59
+          "expectedEv": 47.1
         },
         "v4_1_strong_weak": {
           "primaryStratId": "pool_scavenger",
@@ -1078,7 +1078,7 @@
             "179": 457,
             "180": 504
           },
-          "expectedEv": 44.43
+          "expectedEv": 47.73
         },
         "v4_2a_visual_only": {
           "primaryStratId": "pool_scavenger",
@@ -1094,7 +1094,7 @@
             "179": 459,
             "180": 112
           },
-          "expectedEv": 48.66
+          "expectedEv": 51.9
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "pool_scavenger",
@@ -1110,77 +1110,77 @@
             "179": 459,
             "180": 112
           },
-          "expectedEv": 49.52
+          "expectedEv": 52.82
         }
       },
       "metrics": {
         "v3_2_baseline": {
           "evaluated": 180,
-          "avgNll": 3.46,
-          "avgBrier": 0.963,
-          "top1HitRatePct": 7.8,
-          "top3HitRatePct": 17.8,
-          "top5HitRatePct": 27.8,
+          "avgNll": 3.472,
+          "avgBrier": 0.964,
+          "top1HitRatePct": 7.2,
+          "top3HitRatePct": 18.3,
+          "top5HitRatePct": 29.4,
           "collisionRecallPct": 18.2,
           "actualCollisionsCount": 33,
           "predictedHotspotHits": 6,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 13.7,
-          "simRank": 4,
+          "simPoints": 40.5,
+          "simRank": 7,
           "roomSize": 19,
-          "uniqueHits": 3,
-          "regretVsTop": 8.5
+          "uniqueHits": 8,
+          "regretVsTop": 27.3
         },
         "v4_1_strong_weak": {
           "evaluated": 180,
-          "avgNll": 3.406,
-          "avgBrier": 0.957,
-          "top1HitRatePct": 10,
-          "top3HitRatePct": 21.7,
-          "top5HitRatePct": 29.4,
+          "avgNll": 3.418,
+          "avgBrier": 0.959,
+          "top1HitRatePct": 7.8,
+          "top3HitRatePct": 21.1,
+          "top5HitRatePct": 28.9,
           "collisionRecallPct": 21.2,
           "actualCollisionsCount": 33,
           "predictedHotspotHits": 7,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 13.7,
+          "simPoints": 48.5,
           "simRank": 4,
           "roomSize": 19,
-          "uniqueHits": 3,
-          "regretVsTop": 8.5
+          "uniqueHits": 9,
+          "regretVsTop": 19.3
         },
         "v4_2a_visual_only": {
           "evaluated": 180,
-          "avgNll": 3.394,
-          "avgBrier": 0.957,
+          "avgNll": 3.408,
+          "avgBrier": 0.959,
           "top1HitRatePct": 7.8,
-          "top3HitRatePct": 21.1,
-          "top5HitRatePct": 31.1,
+          "top3HitRatePct": 20,
+          "top5HitRatePct": 28.9,
           "collisionRecallPct": 24.2,
           "actualCollisionsCount": 33,
           "predictedHotspotHits": 8,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 7.9,
-          "simRank": 8,
+          "simPoints": 41.1,
+          "simRank": 6,
           "roomSize": 19,
-          "uniqueHits": 2,
-          "regretVsTop": 15.1
+          "uniqueHits": 8,
+          "regretVsTop": 27.5
         },
         "v4_2_cunning_visual": {
           "evaluated": 180,
-          "avgNll": 3.389,
-          "avgBrier": 0.957,
-          "top1HitRatePct": 8.3,
-          "top3HitRatePct": 21.1,
-          "top5HitRatePct": 31.1,
-          "collisionRecallPct": 21.2,
+          "avgNll": 3.402,
+          "avgBrier": 0.959,
+          "top1HitRatePct": 7.8,
+          "top3HitRatePct": 20.6,
+          "top5HitRatePct": 28.3,
+          "collisionRecallPct": 24.2,
           "actualCollisionsCount": 33,
-          "predictedHotspotHits": 7,
+          "predictedHotspotHits": 8,
           "primaryStratId": "pool_scavenger",
-          "simPoints": 7.9,
-          "simRank": 8,
+          "simPoints": 41.1,
+          "simRank": 6,
           "roomSize": 19,
-          "uniqueHits": 2,
-          "regretVsTop": 15.1
+          "uniqueHits": 8,
+          "regretVsTop": 27.5
         }
       }
     },
@@ -1192,76 +1192,76 @@
       "isBrawl": true,
       "event": 19,
       "mode": "live_locked",
-      "lockedAt": "2026-12-30T06:05:14.216Z",
+      "lockedAt": "2027-01-01T06:43:18.049Z",
       "settled": false,
       "branches": {
         "v3_2_baseline": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "181": 267,
-            "182": 47,
+            "181": 300,
+            "182": 64,
             "183": 202,
             "184": 426,
             "185": 151,
             "186": 331,
-            "187": 656,
+            "187": 91,
             "188": 112,
-            "189": 650,
-            "190": 501
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 45.83,
-          "avgSurvivalPct": 68.2
+          "expectedEv": 49.21,
+          "avgSurvivalPct": 66.4
         },
         "v4_1_strong_weak": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "181": 267,
-            "182": 47,
+            "181": 300,
+            "182": 64,
             "183": 202,
             "184": 426,
             "185": 151,
             "186": 331,
-            "187": 656,
+            "187": 91,
             "188": 112,
-            "189": 650,
-            "190": 501
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 46.1,
-          "avgSurvivalPct": 68.5
+          "expectedEv": 50.23,
+          "avgSurvivalPct": 67.9
         },
         "v4_2a_visual_only": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "181": 592,
-            "182": 34,
-            "183": 203,
+            "181": 10,
+            "182": 64,
+            "183": 202,
             "184": 504,
-            "185": 151,
+            "185": 154,
             "186": 331,
-            "187": 656,
+            "187": 91,
             "188": 112,
-            "189": 254,
-            "190": 553
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 56.66,
-          "avgSurvivalPct": 73.8
+          "expectedEv": 54.79,
+          "avgSurvivalPct": 66.9
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "pool_scavenger",
           "picks": {
-            "181": 592,
-            "182": 34,
-            "183": 203,
-            "184": 417,
-            "185": 151,
+            "181": 10,
+            "182": 64,
+            "183": 202,
+            "184": 504,
+            "185": 154,
             "186": 331,
-            "187": 656,
+            "187": 91,
             "188": 112,
-            "189": 254,
-            "190": 553
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 58.71,
-          "avgSurvivalPct": 76.7
+          "expectedEv": 56.52,
+          "avgSurvivalPct": 67.4
         }
       },
       "metrics": null
@@ -1274,80 +1274,80 @@
       "isBrawl": false,
       "event": 19,
       "mode": "live_locked",
-      "lockedAt": "2026-12-30T06:05:13.538Z",
+      "lockedAt": "2027-01-01T06:43:17.672Z",
       "settled": false,
       "branches": {
         "v3_2_baseline": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "181": 31,
-            "182": 53,
-            "183": 105,
+            "181": 15,
+            "182": 45,
+            "183": 106,
             "184": 504,
-            "185": 151,
-            "186": 332,
+            "185": 154,
+            "186": 330,
             "187": 368,
-            "188": 391,
-            "189": 650,
-            "190": 533
+            "188": 112,
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 44.41,
-          "avgSurvivalPct": 65.2
+          "expectedEv": 49.56,
+          "avgSurvivalPct": 63.2
         },
         "v4_1_strong_weak": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "181": 31,
-            "182": 53,
-            "183": 105,
+            "181": 15,
+            "182": 45,
+            "183": 106,
             "184": 504,
-            "185": 151,
-            "186": 332,
+            "185": 154,
+            "186": 598,
             "187": 368,
-            "188": 391,
-            "189": 650,
-            "190": 533
+            "188": 112,
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 44.69,
-          "avgSurvivalPct": 65.5
+          "expectedEv": 49.7,
+          "avgSurvivalPct": 63.3
         },
         "v4_2a_visual_only": {
           "primaryStratId": "balanced_v1",
           "picks": {
             "181": 15,
-            "182": 566,
-            "183": 105,
+            "182": 53,
+            "183": 95,
             "184": 504,
-            "185": 151,
+            "185": 154,
             "186": 331,
-            "187": 372,
-            "188": 112,
-            "189": 254,
-            "190": 539
+            "187": 368,
+            "188": 391,
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 48.23,
-          "avgSurvivalPct": 71.9
+          "expectedEv": 51.41,
+          "avgSurvivalPct": 66.8
         },
         "v4_2_cunning_visual": {
           "primaryStratId": "balanced_v1",
           "picks": {
-            "181": 10,
-            "182": 566,
-            "183": 105,
+            "181": 15,
+            "182": 61,
+            "183": 95,
             "184": 504,
-            "185": 151,
+            "185": 154,
             "186": 331,
-            "187": 372,
-            "188": 112,
-            "189": 254,
-            "190": 539
+            "187": 368,
+            "188": 391,
+            "189": 474,
+            "190": 536
           },
-          "expectedEv": 49.52,
-          "avgSurvivalPct": 74.9
+          "expectedEv": 52.04,
+          "avgSurvivalPct": 69.4
         }
       },
       "metrics": null
     }
   },
-  "updatedAt": "2026-12-30T06:05:14.216Z"
+  "updatedAt": "2027-01-01T06:43:18.049Z"
 }

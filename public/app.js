@@ -450,13 +450,13 @@ function renderRecommendedPage(bundle) {
             ${playerAvatarHtml(p, 'avatar')}
             <div>
               <div class="rec-name">${escapeHtml(p.name)}</div>
-              <div class="rec-sub">${escapeHtml(p.teamAbbr)} · ${escapeHtml(p.pos)} · ${p.ownership}%</div>
+              <div class="rec-sub">${escapeHtml(p.teamAbbr)} · ${escapeHtml(p.pos)} · ${p.ownership}%${p.haul10Pct != null ? ` · 十分率 ${p.haul10Pct}%` : ''}</div>
             </div>
           </div>
           <div class="rec-metrics">
             <div class="rec-metric is-ev"><small>综合 EV</small><b>${p.ev.toFixed(2)}</b></div>
             <div class="rec-metric is-surv"><small>独选存活</small><b>${p.survivalPct}%</b></div>
-            <div class="rec-metric"><small>自身 E[X]</small><b>${p.expectedOwnPts.toFixed(1)}</b></div>
+            <div class="rec-metric"><small>预计 FPL</small><b>${p.expectedOwnPts.toFixed(1)}</b></div>
             <div class="rec-metric"><small>${poolLabel}</small><b>+${p.expectedPoolShare.toFixed(1)}</b></div>
           </div>
           <div class="rec-foot">
